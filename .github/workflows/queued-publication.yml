@@ -1,0 +1,40 @@
+name: Publish reviewed daily queue
+on:
+  schedule:
+    - cron: '0 0,1 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/queued-publication.yml'
+      - 'scripts/queued_publication.py'
+      - 'tests/test_queued_publication.py'
+permissions:
+  contents: read
+concurrency:
+  group: reviewed-daily-publication
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s tests -p test_queued_publication.py -v
+  publish:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+      - name: Apply only due reviewed changes
+        env:
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: python3 -B scripts/queued_publication.py --apply
