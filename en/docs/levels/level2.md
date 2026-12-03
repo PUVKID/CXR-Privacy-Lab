@@ -1,5 +1,10 @@
 # LEVEL 2 - Explorer
 
+| Revision | Same-level details |
+|---|---|
+| 15차 | [LEVEL 2](../round15.md#reading-level-2) |
+
+
 [Project home](../../README.md) · [한국어](../../../docs/읽기안내/레벨2.md)
 
 [LEVEL 1](level1.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)

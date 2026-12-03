@@ -18,6 +18,14 @@ Revision 13 covers source and CPU checks; revision 14 covers the viewer. Neither
 | 13차 | [Read](docs/round13.md) |
 | 14차 | [Read](docs/round14.md) |
 
+
+## Round15 · integrated manager utility source
+
+| Revision | Files | Details | Comparison |
+|---|---|---|---|
+| 15차 | [Source](../15차/) | [LEVEL 1–5](docs/round15.md) | [Compare](../15차/docs/차수비교.md) |
+
+
 <details>
 <summary>Earlier revision descriptions</summary>
 
