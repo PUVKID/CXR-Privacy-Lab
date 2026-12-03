@@ -8,6 +8,13 @@
       "not_before": "2026-12-04T09:00:00+09:00",
       "payload_commit": "c0326bc652cd28a975c79b843152d07e4e99b2a2",
       "payload_sha256": "1817c0736b2397d763107c14ee78196cb415f4827da94228f31a1eaad23d4496"
+    },
+    {
+      "id": "cxr15-manager-tools",
+      "date": "2026-12-11",
+      "not_before": "2026-12-11T09:00:00+09:00",
+      "payload_commit": "bfe8499007f750583aeb8b69afeb9cc47724f616",
+      "payload_sha256": "e2ac8ca524f27465a0d91386422fd7e488f5f1e4ec234abf24d6bfcd35cb74a3"
     }
   ]
 }
