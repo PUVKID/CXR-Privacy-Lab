@@ -1,0 +1,1477 @@
+diff --git "a/13\354\260\250/README.md" "b/13\354\260\250/README.md"
+new file mode 100644
+index 0000000..26cd63d
+--- /dev/null
++++ "b/13\354\260\250/README.md"
+@@ -0,0 +1,13 @@
++# 13차 · 41조건 독립 학습 저장본
++
++[English](../en/docs/round13.md)
++
++| 읽기 수준 | 설명 |
++|---|---|
++| [LEVEL 1 - Beginner](docs/차수설명.md#reading-level-1) | 문제·결과 |
++| [LEVEL 2 - Explorer](docs/차수설명.md#reading-level-2) | 자료·순서 |
++| [LEVEL 3 - Practitioner](docs/차수설명.md#reading-level-3) | 구현·실행 조건 |
++| [LEVEL 4 - Advanced](docs/차수설명.md#reading-level-4) | 실패·경계 |
++| [LEVEL 5 - Expert](docs/차수설명.md#reading-level-5) | 설계·해석 한계 |
++
++[코드 구조](docs/code-map.md) · [직전 비교](docs/차수비교.md)
+diff --git "a/13\354\260\250/docs/code-map.md" "b/13\354\260\250/docs/code-map.md"
+new file mode 100644
+index 0000000..6933751
+--- /dev/null
++++ "b/13\354\260\250/docs/code-map.md"
+@@ -0,0 +1,29 @@
++# 13차 코드 구조 / Source map
++
++| 파일 / File | 진입점 / Entry points | 사본 / Copy |
++|---|---|---|
++| [src/cxr13/__init__.py](../src/cxr13/__init__.py) | UI, adapter, tests or licensed font asset | 원본 동일 / unchanged |
++| [src/cxr13/core.py](../src/cxr13/core.py) | `utc`, `sha`, `digest_object`, `atomic_bytes`, `atomic_json`, `read_json`, `rel`, `stage_file`, `stage_id`, `conditions`, `code_fingerprint`, `experiment_fingerprint`, `validate_root`, `should_stop`, `require_running`, `Log`, `init_run_state`, `update_state` | 원본 동일 / unchanged |
++| [src/cxr13/dashboard.py](../src/cxr13/dashboard.py) | `fmt`, `bar`, `gpu_info`, `render`, `_manager_live`, `do_resume`, `main` | 원본 동일 / unchanged |
++| [src/cxr13/datasets.py](../src/cxr13/datasets.py) | `assert_ready`, `PairDataset`, `RetrievalDataset`, `rnp`, `retrieval_mining_order` | 원본 동일 / unchanged |
++| [src/cxr13/evaluate.py](../src/cxr13/evaluate.py) | `bootstrap`, `verification_metrics`, `retrieval_metrics`, `EvalVerificationDataset`, `_verification`, `_retrieval`, `preserve_partial_evaluation`, `evaluate` | 원본 동일 / unchanged |
++| [src/cxr13/faiss_local.py](../src/cxr13/faiss_local.py) | `validate_result`, `_preserve_error`, `flat_l2_search` | 원본 동일 / unchanged |
++| [src/cxr13/faiss_worker.py](../src/cxr13/faiss_worker.py) | `main` | 원본 동일 / unchanged |
++| [src/cxr13/imagenet.py](../src/cxr13/imagenet.py) | `validate_legacy_bytes`, `_expected_spec`, `validate_state`, `convert_legacy_bytes`, `safe_imagenet_weights` | 원본 동일 / unchanged |
++| [src/cxr13/integrity.py](../src/cxr13/integrity.py) | `checked_file`, `load_record`, `condition_folder`, `phase_bindings`, `evaluation_binding`, `check_binding`, `_number`, `validate_metrics`, `validate_evaluation`, `validate_condition_complete` | 원본 동일 / unchanged |
++| [src/cxr13/levels.py](../src/cxr13/levels.py) | `apply`, `samples`, `distortion`, `choose`, `calibrate` | 원본 동일 / unchanged |
++| [src/cxr13/materialize.py](../src/cxr13/materialize.py) | `inventory_db`, `check_ready`, `save_image`, `representatives`, `prepare_condition`, `check_manifest_files` | 원본 동일 / unchanged |
++| [src/cxr13/model.py](../src/cxr13/model.py) | `_preserve_running_bn`, `ResNetFeatures`, `VerificationNet`, `PoolConcat`, `RetrievalNet` | 원본 동일 / unchanged |
++| [src/cxr13/pipeline.py](../src/cxr13/pipeline.py) | `exclusive_manager`, `_import_deps`, `init_imagenet`, `preflight`, `condition_completed`, `run` | 원본 동일 / unchanged |
++| [src/cxr13/protocol.py](../src/cxr13/protocol.py) | `download_official`, `pairs`, `csv_rows`, `who`, `load` | 원본 동일 / unchanged |
++| [src/cxr13/report.py](../src/cxr13/report.py) | `_read_jsonl`, `collect_confirmed`, `write_reports` | 원본 동일 / unchanged |
++| [src/cxr13/train.py](../src/cxr13/train.py) | `seed_everything`, `capture_rng_state`, `restore_rng_state`, `memory_state`, `restore_memory`, `validate_phase_record`, `phase_binding`, `validate_checkpoint`, `sync_history`, `seal_phase`, `atomic_torch`, `checkpoint_state`, `save_last`, `gpu_gate`, `_loader`, `author_parameter_name`, `_optimizer`, `_cbm`, `_retrieval_validation`, `transactional_validation`, `_verification_validation`, `train_phase` | 원본 동일 / unchanged |
++| [src/run13.py](../src/run13.py) | `main` | 원본 동일 / unchanged |
++| [src/tests/__init__.py](../src/tests/__init__.py) | UI, adapter, tests or licensed font asset | 원본 동일 / unchanged |
++| [src/tests/test_calibration_resume.py](../src/tests/test_calibration_resume.py) | `TestCalibrationResume` | 원본 동일 / unchanged |
++| [src/tests/test_dashboard_state.py](../src/tests/test_dashboard_state.py) | `TestDashboardState` | 원본 동일 / unchanged |
++| [src/tests/test_evaluation_repairs.py](../src/tests/test_evaluation_repairs.py) | `EvaluationRepairs`, `RetrievalRepairs` | 원본 동일 / unchanged |
++| [src/tests/test_preflight_repairs.py](../src/tests/test_preflight_repairs.py) | `TestPreflightRepairs` | 원본 동일 / unchanged |
++| [src/tests/test_preparation_repairs.py](../src/tests/test_preparation_repairs.py) | `TestPreparationRepairs` | 원본 동일 / unchanged |
++| [src/tests/test_suite.py](../src/tests/test_suite.py) | `TestResearchCore` | 원본 동일 / unchanged |
++| [src/tests/test_training_repairs.py](../src/tests/test_training_repairs.py) | `memory`, `binding`, `TrainingRepairTests` | 원본 동일 / unchanged |
+diff --git "a/13\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md" "b/13\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md"
+new file mode 100644
+index 0000000..363f70a
+--- /dev/null
++++ "b/13\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md"
+@@ -0,0 +1,11 @@
++# 10차 → 13차
++
++| 구분 / Item | 이전 / Previous | 이번 / Current |
++|---|---|---|
++| 기준 / Baseline | 10차 | 13차 |
++| 범위 / Scope | 이전 공개 조건·설명 / earlier public source | 41조건 독립 학습 저장본 / Saved 41-condition independent-training source |
++| 결과 / Results | 이전 차수의 당시 근거 / historical evidence | 새 학습 결과 아님 / no new training result |
++
++13차 앞의 로컬 11·12차는 실행 오류·보류 사본이며 완성 실험으로 번호를 합치지 않았습니다. / Local revisions 11 and 12 remain blocked/preparatory copies, not completed experiments.
++
++[전체 실제 변경 / Full diff](../../docs/changes/cxr13-14-full.md)
+diff --git "a/13\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md" "b/13\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md"
+new file mode 100644
+index 0000000..3e04aae
+--- /dev/null
++++ "b/13\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md"
+@@ -0,0 +1,68 @@
++# 13차 · 41조건 독립 학습 저장본
++
++[English](../../en/docs/round13.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++**실제 학습 결과와 소스 검증을 구분합니다.**
++
++| 항목 | 동작과 조건 | 의미와 한계 |
++|---|---|---|
++| 문제 | X-ray 두 장의 동일 환자 판별과 갤러리 검색 | 공격 성공이 높으면 해당 공격에 더 재식별됨 |
++| 조건 | 원본 1 + 블러 20 + 모자이크 20 = 41 | 강도별 ImageNet 초기값과 seed 3에서 독립 학습 |
++| 저장본 | 소스 수정·CPU 범위 검증 | 이 차수에서 실제 학습을 시작하지 않음 |
++| 해석 | 오류·미측정도 상태로 보존 | 없는 성능을 0이나 성공으로 표시하지 않음 |
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++**실제 학습 결과와 소스 검증을 구분합니다.**
++
++| 항목 | 동작과 조건 | 의미와 한계 |
++|---|---|---|
++| 자료 | NIH 학습·내부 평가, COVID 외부 시험 | COVID를 학습·보정에 사용하지 않음 |
++| 처리 | NIH 훈련 표본으로 nMSE 강도 보정 → 준비 → 판별 → 검색 출력부 → 검색 전체 → 평가 | 같은 nMSE가 같은 프라이버시는 아님 |
++| 검색 | 정확한 자기 영상 인덱스 제외 | 최근접 첫 항목을 무조건 제거하는 저자식은 보조 비교 |
++| 분리 | 영상 분리·환자 분리·중복 검사는 별개 | NIH·COVID 결과를 하나의 정확도로 섞지 않음 |
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++**실제 학습 결과와 소스 검증을 구분합니다.**
++
++| 항목 | 동작과 조건 | 의미와 한계 |
++|---|---|---|
++| 구현 | src/cxr13의 준비·학습·평가·봉인 모듈과 tests | 공개 사본은 Python 소스 부분집합 |
++| 원본 실행 경계 | Windows 13차 원본은 특정 E 연구 폴더로 실행 위치 제한 | 이 제한을 제거하지 않음; 설치 ZIP·내장 PS·사적 실행 환경 미포함 |
++| 재개 | 같은 조건의 모델·optimizer·scheduler·AMP·CBM·RNG 복원 | 다른 조건 체크포인트와 소스·환경 변경 거절 |
++| 검사 | 변경별 CPU·합성 검사 근거를 구분 | 48/48 최종 일괄 통과나 CUDA 성공으로 확대하지 않음 |
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++**실제 학습 결과와 소스 검증을 구분합니다.**
++
++| 항목 | 동작과 조건 | 의미와 한계 |
++|---|---|---|
++| 완료 계약 | READY·조건·초기값·선행 가중치·history·평가 봉인 | 파일 존재만으로 완료 아님 |
++| 수리 | Torch 부모와 FAISS 자식 분리 | OMP 중복 허용 우회 없이 실제 FAISS IndexFlatL2 유지 |
++| 평가 | AUC·정확도·특이도·재현율·정밀도·F1, P@1·mAP@R·R-Precision | 유효 질의·갤러리·환자·singleton 분모 구분 |
++| 실패 | 타임아웃·자식 오류·손상 파일·불일치 결과 거절 | 원 실패를 기록하고 성공으로 합치지 않음 |
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++**실제 학습 결과와 소스 검증을 구분합니다.**
++
++| 항목 | 동작과 조건 | 의미와 한계 |
++|---|---|---|
++| 판별 | Siamese ResNet50, 256 입력, RNP, Adam 1e−4, BCE logits, batch32, 최대100/patience5 | validation 고정50,000쌍; 저자 RNP의 매 에폭 재생성과 차이 |
++| 검색 | ResNet50, 입력1024, 연결 Max/Avg5×5, embedding128, CBM128, block8 | SGD/OneCycle, 출력부30→전체50에폭 |
++| 평가 수치형 | FP32·batch32 임베딩 평가 | 학습 mixed precision과 분리 |
++| 재현 한계 | 고정 저자 커밋 880168f564afa07936a8d8fb3b868b140ab937d9와 논문 비교 | 현대 Torch/CUDA/FAISS의 비트 동일성·논문 숫자 재현 미입증 |
+diff --git "a/13\354\260\250/src/cxr13/__init__.py" "b/13\354\260\250/src/cxr13/__init__.py"
+new file mode 100644
+index 0000000..e9fd250
+--- /dev/null
++++ "b/13\354\260\250/src/cxr13/__init__.py"
+@@ -0,0 +1,2 @@
++"""CXR13, standalone research reimplementation. No prior-round source imports."""
++__version__ = '12.0.0'
+diff --git "a/13\354\260\250/src/cxr13/core.py" "b/13\354\260\250/src/cxr13/core.py"
+new file mode 100644
+index 0000000..66f763c
+--- /dev/null
++++ "b/13\354\260\250/src/cxr13/core.py"
+@@ -0,0 +1,148 @@
++"""Immutable study contract, safe paths, logging, and state integrity."""
++from __future__ import annotations
++import csv, hashlib, json, os, random, re, sys, time, uuid
++from datetime import datetime, timezone
++from pathlib import Path, PurePosixPath
++
++AUTHOR = '880168f564afa07936a8d8fb3b868b140ab937d9'
++AUTHOR_URL = 'https://raw.githubusercontent.com/kaipackhaeuser/CXR-Patient-ReID/' + AUTHOR + '/'
++IMAGENET_URL = 'https://download.pytorch.org/models/resnet50-19c8e357.pth'
++IMAGENET_SHA256 = '19c8e3572231adff6824a2da93fd67b5986919a2e65f8b6007eab4edee220097'
++ROOT_NAME = '13차'
++SCHEMA = 13001
++SEED = 3
++BATCH = 32
++VERIFICATION_EPOCHS = 100
++RETRIEVAL_PHASE1_EPOCHS = 30
++RETRIEVAL_PHASE2_EPOCHS = 50
++NIH_TRAIN = 75708
++NIH_VAL = 10816
++NIH_TEST = 25596
++
++# SHA256 values of manifests from the original author's fixed commit.
++OFFICIAL_FILES = {
++ 'PatientVerification/train_val_list.txt':'61fbe896321c1c1c8b75f3e4f3a08e4fef6486d95ef8a667c31d4d60dca6cb81',
++ 'PatientVerification/test_list.txt':'38ca5ef7f756092946f57c1a59faca882ed589a1ab1f72590b45dc06c6d5e1cc',
++ 'PatientVerification/image_pairs/pairs_training.txt':'58d2083346f545d2101e3b0cab6fc28c6671fa89f9de148a50fed241da4fa68d',
++ 'PatientVerification/image_pairs/pairs_validation.txt':'e22535919654ed1b17d600e91bfca2642b732d70779f64204d2ab0c3134b1049',
++ 'PatientVerification/image_pairs/pairs_testing.txt':'74da57c146cd8f4b183be8057201059bc990cdaeb15b9db712d359b4b4aa6310',
++ 'PatientVerification/image_pairs/pairs_testing_covid19.txt':'0daf9bd09e27a4c1ded08c89be6afd613364294dc3a289b691e0601b2dc81f55',
++ 'PatientRetrieval/csv_files/train.csv':'75d5e9d337187cd8dbc962303d42469f741ace47a46e9b0bc63ba748ea5708b7',
++ 'PatientRetrieval/csv_files/validation.csv':'16dfad3c6c3128b3c8f8388ffab4ea02121ba1a7b72d26bca72be361449a0541',
++ 'PatientRetrieval/csv_files/validation_single_files.csv':'5de86add746a61d580fe1dcaf1a8b0922bff319d204ca9c529852042cdf2ea3b',
++ 'PatientRetrieval/csv_files/test.csv':'a24e78afe49b71466999ad844a5d4b059c3ff20bcc0a43d46c33fe788d21718d',
++ 'PatientRetrieval/csv_files/test_single_files.csv':'606f539d7f1f1543cbe982f363fcc6743a468d795b4f4937cc5490969f84f452',
++ 'PatientRetrieval/csv_files/covid_data.csv':'7b4eeb1f8bbd8aa98946138069d886f634d0fef2f5deb2b2392fa5d7c25b1a7f',
++}
++
++
++def utc(): return datetime.now(timezone.utc).isoformat()
++
++def sha(path:Path)->str:
++ h=hashlib.sha256()
++ with Path(path).open('rb') as f:
++  for block in iter(lambda:f.read(4*1024*1024),b''):h.update(block)
++ return h.hexdigest()
++
++def digest_object(value)->str:
++ return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode('utf-8')).hexdigest()
++
++def atomic_bytes(path:Path,contents:bytes):
++ path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
++ tmp=path.with_name(path.name+'.'+uuid.uuid4().hex+'.tmp')
++ try:
++  with tmp.open('xb') as f:
++   f.write(contents);f.flush();os.fsync(f.fileno())
++  os.replace(tmp,path)
++ finally:
++  tmp.unlink(missing_ok=True)
++
++def atomic_json(path,value):
++ atomic_bytes(Path(path),(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode('utf-8'))
++
++def read_json(path, default=None):
++ p=Path(path)
++ if not p.is_file():return default
++ return json.loads(p.read_text(encoding='utf-8-sig'))
++
++def rel(name:str)->Path:
++ """Reject paths that could escape stage directory on Windows and POSIX."""
++ name=str(name).replace('\\','/')
++ p=PurePosixPath(name)
++ if p.is_absolute() or not name or ':' in name or any(seg in ('','..','.') for seg in name.split('/')):
++  raise ValueError('Unsafe manifest filename: '+repr(name))
++ return Path(*p.parts)
++
++def stage_file(stage:Path, dataset:str, name:str, mode:str):
++ p=rel(name)
++ return stage/dataset/(str(p)+('.png' if mode!='original' else ''))
++
++def stage_id(mode,level=0):
++ if mode=='original':return 'original_000'
++ if mode not in ('blur','mosaic') or not 1<=level<=20:raise ValueError('mode/level')
++ return '%s_%03d'%(mode,level)
++
++def conditions(levels):
++ if len(levels)!=20:raise ValueError('Requires 20 paired levels')
++ result=[{'id':'original_000','mode':'original','level':0,'strength':0.0}]
++ for row in levels:
++  lv=row['level']
++  result.extend([{'id':stage_id('blur',lv),'mode':'blur','level':lv,'strength':row['blur_sigma'],'calibration':row},
++                 {'id':stage_id('mosaic',lv),'mode':'mosaic','level':lv,'strength':row['mosaic_tile'],'calibration':row}])
++ if len(result)!=41 or len({p['id'] for p in result})!=41:raise AssertionError('Condition plan invalid')
++ return result
++
++def code_fingerprint(root):
++ base=root/'src'
++ files=sorted(base.rglob('*.py'))
++ if not files:raise FileNotFoundError('No program source')
++ return digest_object({str(p.relative_to(base)).replace('\\','/'):sha(p) for p in files})
++
++def experiment_fingerprint(root,levels):
++ return digest_object({'author':AUTHOR,'schema':SCHEMA,'source':code_fingerprint(root),
++                       'manifests':OFFICIAL_FILES,'levels':levels,'seed':SEED,
++                       'batch_size':BATCH,'verification_epochs':VERIFICATION_EPOCHS,
++                       'retrieval_epochs':[RETRIEVAL_PHASE1_EPOCHS,RETRIEVAL_PHASE2_EPOCHS],
++                       'runtime':(read_json(root/'work/preflight.json') or {}).get('env')})
++
++def validate_root(root):
++ root=Path(root).resolve()
++ if root.name != ROOT_NAME or root.parent.name!='흉부 엑스레이 환자 재식별 실험':
++  raise ValueError('Only E:\\2026\\흉부 엑스레이 환자 재식별 실험\\13차 is supported')
++ if os.name=='nt' and root!=Path('E:/2026/흉부 엑스레이 환자 재식별 실험/13차').resolve():
++  raise ValueError('13차 실행 위치는 E:/2026/흉부 엑스레이 환자 재식별 실험/13차로 고정됩니다')
++ return root
++
++def should_stop(root,cond=None):
++ if (root/'work/STOP_REQUESTED').is_file():return True
++ if cond and (root/'work/runs'/cond/'STOP_REQUESTED').is_file():return True
++ return False
++
++def require_running(root,cond=None):
++ if should_stop(root,cond):raise KeyboardInterrupt('CXR13 cooperative stop requested')
++
++class Log:
++ def __init__(self,root):
++  self.path=root/'work/logs/pipeline.log';self.path.parent.mkdir(parents=True,exist_ok=True)
++ def __call__(self,*items):
++  line=f'[{utc()}] '+ ' '.join(map(str,items))
++  print(line,flush=True)
++  with self.path.open('a',encoding='utf-8') as f:f.write(line+'\n')
++
++
++def init_run_state(root, plan, fingerprint):
++ path=root/'work/queue/state.json'
++ existing=read_json(path)
++ if existing:
++  if existing.get('schema')!=SCHEMA or existing.get('fingerprint')!=fingerprint:
++   raise RuntimeError('Existing 13차 state has different code/config; refusing to overwrite')
++  ids=[r['id'] for r in existing['conditions']]
++  if ids!=[r['id'] for r in plan]:raise RuntimeError('Existing experiment plan differs')
++  return existing
++ state={'schema':SCHEMA,'created':utc(),'fingerprint':fingerprint,'status':'ready',
++        'current':None,'conditions':[{**c,'status':'pending','error':None} for c in plan]}
++ atomic_json(path,state);return state
++
++
++def update_state(root,state):
++ state['updated']=utc();atomic_json(root/'work/queue/state.json',state)
+diff --git "a/13\354\260\250/src/cxr13/dashboard.py" "b/13\354\260\250/src/cxr13/dashboard.py"
+new file mode 100644
+index 0000000..731ac0e
+--- /dev/null
++++ "b/13\354\260\250/src/cxr13/dashboard.py"
+@@ -0,0 +1,155 @@
++"""Premium-style Korean PowerShell terminal readout. Q closes viewer ONLY."""
++from __future__ import annotations
++import json,os,subprocess,sys,time,math
++from datetime import datetime,timedelta,timezone
++from pathlib import Path
++from .core import read_json,atomic_json
++
++KST=timezone(timedelta(hours=9))
++
++def fmt(v,pct=False):
++ if v is None:return '--'
++ try:
++  value=float(v)
++  if not math.isfinite(value):return '--'
++  return (f'{value*100:.1f}%' if pct else f'{value:.6g}')
++ except (ValueError,TypeError):return '--'
++
++
++def bar(done,total,width=55):
++ completed=min(width,int(width*max(0,done)/max(1,total)))
++ return '█'*completed+'░'*(width-completed)
++
++def gpu_info():
++ try:
++  s=subprocess.check_output(['nvidia-smi','--query-gpu=utilization.gpu,memory.used,memory.total,temperature.gpu',
++                             '--format=csv,noheader,nounits'],timeout=5,stderr=subprocess.DEVNULL)
++  return [c.strip() for c in s.decode('utf-8','replace').splitlines()[0].split(',')]
++ except Exception:return []
++
++def render(root,stats,last):
++ state=read_json(root/'work/queue/state.json') or {}
++ items=state.get('conditions',[])
++ rows={x['id']:x for x in items}
++ completed=sum(v.get('status')=='completed' for v in items)
++ active=state.get('current')
++ if not active:
++  active=next((c['id'] for c in items if c.get('status') in ('training','evaluating','materializing','failed')),None)
++ current=rows.get(active) if active else None
++ p=read_json(root/'work/progress.json') or {}
++ expected_phase=('materializing' if current and current.get('status')=='materializing' else (current or {}).get('phase'))
++ # 다른 조건·단계 또는 종료된 실행의 마지막 수치를 현재 학습으로 표시하지 않습니다.
++ if state.get('status')!='running' or p.get('condition')!=active or p.get('phase')!=expected_phase:p={} 
++ lines=[];add=lines.append
++ def divider():add('─'*102)
++ add('╔'+'═'*102+'╗')
++ add('║   C X R 1 3  ·  독립 재식별 연구 실시간 PowerShell 대시보드'.ljust(102)+'║')
++ add('╚'+'═'*102+'╝')
++ add('  '+datetime.now(KST).strftime('%Y-%m-%d %H:%M:%S KST')+
++     '  | NIH 학습·검증 + COVID-19 외부시험  |  다른 차수 모델/소스 미사용')
++ divider()
++ add(' 01  전체:  '+bar(completed,41,55)+'  '+str(completed)+'/41 완료')
++ counts={s:sum(x.get('status')==s for x in items) for s in ('pending','materializing','training','evaluating','completed','failed')}
++ add('     '+ '  '.join(f'{k}: {v}' for k,v in counts.items()))
++ divider()
++ add(' 02  현재 실험  '+str(active or '없음')+'  / 전체 상태 '+str(state.get('status','미실행')))
++ add('     저장된 관측 기록입니다. 이 화면은 학습 프로세스 생존을 증명하지 않습니다.')
++ add('     현재 단계 '+str(p.get('phase','--'))+'  |  epoch '+str(p.get('epoch','--'))+' / '+str(p.get('epochs','--'))+
++     '  |  step '+str(p.get('step',p.get('done','--')))+' / '+str(p.get('steps',p.get('total','--'))))
++ add('     '+bar(p.get('step',p.get('done',0)) or 0,p.get('steps',p.get('total',0)) or 1,70))
++ add('     LOSS '+fmt(p.get('loss'))+'   LR '+fmt(p.get('learning_rate'))+'   전체 스텝 '+str(p.get('global_step','--')))
++ if last is not None and p.get('global_step') is not None and last[0]==active:
++  dt=time.monotonic()-last[2]
++  inc=p['global_step']-last[1]
++  if dt>0 and inc>0:add(f'     최근 {dt:.1f}초 관측 처리량: {inc/dt:.3f} 배치/초')
++ divider()
++ add(' 03  원본 논문 평가: AUC / Accuracy / FAISS P@1 / mAP@R / R-Precision')
++ if active:
++  ev=read_json(root/'work/runs'/active/'evaluation_results.json') or {}
++  for name in ('NIH','COVID19'):
++   v=ev.get(name,{}).get('verification',{});r=ev.get(name,{}).get('retrieval',{});custom=r.get('custom_attack_failure',{})
++   add(f'     {name:<7} AUC {fmt(v.get("auc"))} / ACC {fmt(v.get("accuracy"),True)}'
++       f' | Search P@1 {fmt(r.get("precision_at_1"),True)} / mAP@R {fmt(r.get("map_at_r"))}')
++   add(f'             1순위 공격 실패율 {fmt(custom.get("attack_failure_at_1_pct"))}점'
++       f' | chance 보정 {fmt(custom.get("chance_adjusted_attack_failure_at_1_pct"))}점'
++       f' | 해당 공격 실패율 · 익명성 보증 아님')
++ divider()
++ add(' 04  블러 vs 모자이크 각 20단계 · 원영상 변형 완료 후 학습')
++ add('     단계  블러 σ      타일 크기     보정 nMSE차이%  블러 상태    모자이크 상태  NIH P@1(블러/모자이크)')
++ levels=(read_json(root/'work/calibration/levels.json') or {}).get('pairs',[])
++ for level in levels:
++  n=level['level'];bi=f'blur_{n:03d}';mi=f'mosaic_{n:03d}'
++  b=rows.get(bi,{});m=rows.get(mi,{})
++  def p1(cid):return (read_json(root/'work/runs'/cid/'evaluation_results.json') or {}).get('NIH',{}).get('retrieval',{}).get('precision_at_1')
++  add(f'     {n:02d}   {level["blur_sigma"]:8.4f}   {level["mosaic_tile"]:11d}       {level["calibration_gap_pct"]:6.2f}    '
++      f'{b.get("status","대기")[:10]:10s}  {m.get("status","대기")[:10]:10s}    {fmt(p1(bi))}/{fmt(p1(mi))}')
++ divider()
++ if stats:
++  add(f' 05  RTX4090 실제 GPU: 이용 {stats[0]}%  VRAM {stats[1]}/{stats[2]} MiB  온도 {stats[3]}°C')
++ else:add(' 05  GPU 계측 대기/실패')
++ add(' 06  산출물: 학습데이터/조건별 · 대표사진/조건별 · 개별그래프/조건별 · 결과그래프/ · 결과조회/')
++ divider()
++ add(' [P] 현재 단계 체크포인트 중단 요청  [R] 자체 결과에서 재개  [Q] 화면만 종료')
++ add(' ※ 저장된 성능만 표시. 백분율은 소수 첫째 자리 반올림입니다. 공격 실패율은 비식별화 보증이 아닙니다.')
++ return '\n'.join(lines),(active,p.get('global_step',0),time.monotonic()),state
++
++
++def _manager_live(root):
++ if os.name!='nt':return False
++ cmd=("@(Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | "
++      "Where-Object {$_.CommandLine -like '*13차*run13.py*run*'} | "
++      "Select-Object -ExpandProperty ProcessId) | ConvertTo-Json -Compress")
++ try:
++  out=subprocess.check_output(['powershell.exe','-NoProfile','-NonInteractive','-Command',cmd],timeout=12)
++  return bool(out.strip() and out.strip()!=b'[]' and out.strip()!=b'null')
++ except Exception:raise RuntimeError('Cannot verify existing 13차 manager; refuse resume')
++
++
++def do_resume(root,state):
++ if _manager_live(root):return '학습 관리자가 이미 실행 중입니다.'
++ if state.get('status') not in ('stopped','failed','ready'):
++  return '중지/실패/준비 상태만 재개할 수 있습니다.'
++ errors=[str(v.get('error','')).lower() for v in state.get('conditions',[]) if v.get('status')=='failed']
++ if any(any(t in err for t in ('outofmemory','out of memory','nan','floatingpointerror')) for err in errors):
++  return 'GPU OOM/NaN 원인을 수정하지 않아 재개를 막았습니다.'
++ (root/'work/STOP_REQUESTED').unlink(missing_ok=True)
++ for m in (root/'work/runs').glob('*/STOP_REQUESTED') if (root/'work/runs').exists() else []:
++  m.unlink(missing_ok=True)
++ program=root/'src/run13.py'
++ logs=root/'work/logs';logs.mkdir(parents=True,exist_ok=True)
++ f=(logs/'manager_resume.log').open('ab')
++ try:
++  p=subprocess.Popen([sys.executable,'-B','-X','utf8','-u',str(program),'run','--root',str(root)],
++      cwd=root,stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT,
++      creationflags=(subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0))
++ finally:f.close()
++ return f'13차 관리자를 PID {p.pid}로 재개 요청했습니다.'
++
++
++def main(root):
++ if os.name=='nt':
++  os.system('')
++  try:import msvcrt
++  except ImportError:msvcrt=None
++ else:msvcrt=None
++ prev=None;info=[];last_gpu=0;message=''
++ while True:
++  if time.monotonic()-last_gpu>3:
++   info=gpu_info();last_gpu=time.monotonic()
++  view,prev,state=render(root,info,prev)
++  print('\033[H\033[2J'+view+'\n'+(message or ''),flush=True)
++  message=''
++  start=time.monotonic()
++  while time.monotonic()-start<2:
++   if msvcrt and msvcrt.kbhit():
++    key=msvcrt.getwch().lower()
++    if key=='q':return
++    if key=='p':
++     (root/'work/STOP_REQUESTED').parent.mkdir(parents=True,exist_ok=True)
++     (root/'work/STOP_REQUESTED').touch(exist_ok=True)
++     message='다음 배치에서 저장 후 중단을 요청했습니다.'
++    if key=='r':
++     try:message=do_resume(root,state)
++     except Exception as e:message='재개 거부: '+str(e)
++    break
++   time.sleep(.1)
+diff --git "a/13\354\260\250/src/cxr13/datasets.py" "b/13\354\260\250/src/cxr13/datasets.py"
+new file mode 100644
+index 0000000..ef384d1
+--- /dev/null
++++ "b/13\354\260\250/src/cxr13/datasets.py"
+@@ -0,0 +1,124 @@
++"""Only reads verified materialized stage images, never shared original data for learning."""
++from __future__ import annotations
++from collections import Counter
++import hashlib, math, random
++from pathlib import Path
++import numpy as np
++import torch
++from PIL import Image
++from torch.utils.data import Dataset
++from torchvision import transforms
++from .core import stage_file, read_json
++
++MEAN=[.485,.456,.406];STD=[.229,.224,.225]
++
++
++def assert_ready(folder,mode):
++ info=read_json(folder/'READY.json')
++ if not info or info.get('mode')!=mode:raise RuntimeError('Unverified transformed stage: '+str(folder))
++ return info
++
++class PairDataset(Dataset):
++ def __init__(self,folder,mode,pairs,dataset='NIH_ChestXray14'):
++  assert_ready(folder,mode)
++  self.folder=folder;self.mode=mode;self.pairs=pairs;self.dataset=dataset
++  self.transforms=transforms.Compose([transforms.Resize((256,256)),transforms.ToTensor(),transforms.Normalize(MEAN,STD)])
++ def __len__(self):return len(self.pairs)
++ def __getitem__(self,index):
++  left,right,label=self.pairs[index]
++  ims=[]
++  for name in (left,right):
++   path=stage_file(self.folder,self.dataset,name,self.mode)
++   with Image.open(path) as opened:ims.append(self.transforms(opened.convert('RGB')))
++  return ims[0],ims[1],torch.tensor(float(label),dtype=torch.float32)
++
++class RetrievalDataset(Dataset):
++ def __init__(self,folder,mode,rows,dataset='NIH_ChestXray14',augment=False,epoch=0):
++  assert_ready(folder,mode)
++  self.folder=folder;self.mode=mode;self.rows=rows;self.dataset=dataset;self.augment=augment;self.epoch=epoch
++  self._visits={}
++  ops=([transforms.ColorJitter(brightness=.4,saturation=0,contrast=.4,hue=0)] if augment else [])
++  # Original NIH images are 1024x1024; no additional resize in retrieval.
++  self.t=transforms.Compose(ops+[transforms.ToTensor(),transforms.Normalize(MEAN,STD)])
++ def __len__(self):return len(self.rows)
++ def __getitem__(self,index):
++  # 학습 로더는 절대 표본 위치를 전달하여 작업자·재개 시점과 무관한 새 추출을 재현합니다.
++  if isinstance(index,tuple):
++   index,draw=index
++  else:
++   draw=self._visits.get(index,0);self._visits[index]=draw+1
++  name,pid=self.rows[index];path=stage_file(self.folder,self.dataset,name,self.mode)
++  with Image.open(path) as opened:
++   im=opened.convert('RGB')
++   if self.dataset=='NIH_ChestXray14' and im.size!=(1024,1024):
++    raise ValueError('Official NIH retrieval images must be 1024x1024, got '+str(im.size)+' '+name)
++   if self.dataset=='COVID19' and im.size!=(1024,1024):
++    im=im.resize((1024,1024),Image.Resampling.BILINEAR)
++   if self.augment:
++    with torch.random.fork_rng(devices=[]):
++     token=f'3:{self.epoch}:{index}:{draw}'.encode('ascii')
++     seed=int.from_bytes(hashlib.blake2b(token,digest_size=8).digest(),'little')
++     # CPU 난수열만 잠시 설정하며 전역/CUDA 난수열은 건드리지 않습니다.
++     torch.random.default_generator.manual_seed(seed)
++     x=self.t(im)
++   else:x=self.t(im)
++  return x,int(pid)
++
++
++def rnp(official_pairs,names,epoch,seed=3):
++ """Original RNP: retain all fixed positives, regenerate matched-count negatives each epoch."""
++ positives=[p for p in official_pairs if p[2]==1]
++ count=len(positives)
++ if count==0:raise ValueError('No positive pairs')
++ rng=random.Random(seed+epoch)
++ names=tuple(names)
++ negatives=[]
++ while len(negatives)<count:
++  a=rng.choice(names);b=rng.choice(names)
++  if a.split('_',1)[0]!=b.split('_',1)[0]:negatives.append((a,b,0))
++ return positives+rng.sample(negatives,len(negatives))
++
++
++def retrieval_mining_order(rows,epoch,seed=3,block_size=8):
++ """Independent port of the author's get_block/build_mining_list_32 heuristics."""
++ if block_size!=8:raise ValueError('Only author block8 supported')
++ rng=np.random.RandomState(seed+epoch)
++ coin=random.Random(seed+epoch)
++ available=np.arange(len(rows),dtype=np.int64)
++ labels=np.asarray([int(pid) for _,pid in rows],dtype=np.int64)
++ chosen=[];leftovers=[]
++ def take(pid,num):
++  nonlocal available,labels
++  selected=rng.choice(available[labels==pid],int(num),replace=False)
++  mask=~np.isin(available,selected)
++  available,labels=available[mask],labels[mask]
++  return selected.tolist()
++ while len(available):
++  current=int(rng.choice(labels)); count=int((labels==current).sum())
++  block=[];ok=True
++  if count%block_size==0:
++   block.extend(take(current,block_size))
++  else:
++   if count>block_size:
++    if count%block_size==1:block.extend(take(current,2))
++    elif coin.random()<.5:block.extend(take(current,block_size))
++    elif count%block_size==block_size-1:block.extend(take(current,count%block_size-2))
++    else:block.extend(take(current,count%block_size))
++   else:block.extend(take(current,count%block_size))
++   remaining=block_size-len(block)
++   while remaining:
++    ids,counts=np.unique(labels,return_counts=True)
++    mods=counts%block_size
++    choices=ids[(mods>1)&(((remaining-mods)>1)|((remaining-mods)==0))]
++    if not len(choices):
++     choices=ids[mods==block_size-1]
++     if not len(choices):ok=False
++     else:block.extend(take(int(rng.choice(choices)),remaining))
++     break
++    current=int(rng.choice(choices))
++    block.extend(take(current,int(mods[ids==current][0])))
++    remaining=block_size-len(block)
++  (chosen if ok else leftovers).extend(block)
++ order=chosen+leftovers
++ if len(order)!=len(rows) or len(set(order))!=len(rows):raise RuntimeError('Mining order not a permutation')
++ return order
+diff --git "a/13\354\260\250/src/cxr13/evaluate.py" "b/13\354\260\250/src/cxr13/evaluate.py"
+new file mode 100644
+index 0000000..dc43e9f
+--- /dev/null
++++ "b/13\354\260\250/src/cxr13/evaluate.py"
+@@ -0,0 +1,257 @@
++"""정확한 자기 인덱스 제외 주지표와 명시적으로 분리한 저자 보조 비교입니다."""
++from __future__ import annotations
++import gc, json, math, os, time, shutil, uuid
++from collections import Counter
++from pathlib import Path
++from .core import BATCH, atomic_json,read_json,sha,stage_file,require_running
++from .integrity import (checked_file, load_record, check_binding, validate_metrics,
++                        evaluation_binding, validate_evaluation)
++
++
++def bootstrap(truth,prob,repeats=10000,seed=3,author=True,progress=None):
++ import numpy as np
++ from sklearn.metrics import roc_auc_score
++ y=np.asarray(truth,dtype=np.int8).reshape(-1)
++ score=np.asarray(prob,dtype=np.float64).reshape(-1)
++ if len(y)!=len(score) or len(y)<3 or set(np.unique(y))!={0,1}:
++  raise ValueError('Bootstrap needs two classes and equal-length predictions')
++ rng=np.random.RandomState(seed)
++ out=[]
++ for i in range(repeats):
++  selection=rng.randint(0,len(y)-1 if author else len(y),len(y))
++  yi=y[selection]
++  if np.unique(yi).size!=2:
++   if author:raise ValueError('Author literal bootstrap sampled only one class; no fabricated CI')
++   continue
++  out.append(float(roc_auc_score(yi,score[selection])))
++  if progress and i%200==0:progress(i+1,repeats)
++ if not out:raise ValueError('No valid bootstrap samples')
++ out.sort();count=len(out)
++ low=float(out[int(.025*count)]) if author else float(np.quantile(out,.025))
++ high=float(out[int(.975*count)]) if author else float(np.quantile(out,.975))
++ return {'mean':float(np.mean(out)),'low':low,'high':high,'repeats':count,
++  'method':('author_2022_excludes_last_observation_bug' if author else 'corrected_all_observations_percentile'),
++  'seed':seed,'unit':'image_pair_not_patient_cluster'}
++
++
++def verification_metrics(y,p):
++ import numpy as np
++ from sklearn.metrics import roc_auc_score,accuracy_score,precision_score,recall_score,f1_score,confusion_matrix
++ y=np.asarray(y,dtype=np.int8);p=np.asarray(p,dtype=np.float64)
++ if len(y)!=len(p) or not np.isfinite(p).all() or not set(np.unique(y)).issubset({0,1}):
++  raise ValueError('Verification labels/scores invalid')
++ binary=(p>.5).astype(np.int8)
++ tn,fp,fn,tp=confusion_matrix(y,binary,labels=[0,1]).ravel()
++ if not (tn+fp) or not (tp+fn):raise ValueError('Cannot evaluate a single-class test set')
++ auc=float(roc_auc_score(y,p))
++ return {'n_pairs':len(y),'auc':auc,'accuracy':float(accuracy_score(y,binary)),
++   'precision':float(precision_score(y,binary,zero_division=0)),
++   'recall':float(recall_score(y,binary,zero_division=0)),
++   'specificity':float(tn/(tn+fp)),'f1':float(f1_score(y,binary,zero_division=0)),
++   'tp':int(tp),'tn':int(tn),'fp':int(fp),'fn':int(fn),
++   'threshold':.5}
++
++
++def retrieval_metrics(vectors,ids,strict=True):
++ import numpy as np
++ from .faiss_local import flat_l2_search
++ e=np.asarray(vectors,dtype=np.float32)
++ labs=np.asarray(ids).astype(str)
++ if e.ndim!=2 or len(e)!=len(labs) or not np.isfinite(e).all() or len(e)<2:
++  raise ValueError('Invalid retrieval input')
++ norms=np.linalg.norm(e,axis=1,keepdims=True)
++ if not np.isfinite(norms).all() or (norms<=0).any():raise ValueError('영벡터·비유한 임베딩은 평가하지 않습니다.')
++ e=e/norms
++ label_counts=Counter(labs)
++ k=min(1023,max(label_counts.values()),len(e)-1)
++ if k<1:raise ValueError('No retrieval neighbors')
++ # 이웃 검색은 CPU FlatL2로 고정하며 여기서 GPU 상태 조회·GPU 작업을 시작하지 않습니다.
++ gpu_faiss=False
++ distances,raw,faiss_version=flat_l2_search(np.ascontiguousarray(e),np.ascontiguousarray(e),k+1)
++ if (raw<0).any():raise ValueError('FAISS incomplete neighbors')
++ # 저자 skip-first는 동점에서 자기 영상이 남을 수 있으므로 보조 비교로만 보존합니다.
++ author=raw[:,1:]
++ # 주지표는 실제 원본 인덱스만 제외하고 남은 k개를 사용합니다.
++ corrected=[]
++ for i,row in enumerate(raw):
++  keep=row[row!=i]
++  if len(keep)<k:raise RuntimeError('No enough distinct source-image neighbors')
++  corrected.append(keep[:k])
++ corrected=np.asarray(corrected,dtype=np.int64)
++
++ def aggregate(nn):
++  valid=0;p1=0.;rprec=0.;m_ap=0.;chance=0.;tp=0
++  for idx,pid in enumerate(labs):
++   R=label_counts[pid]-1
++   if R<=0:continue
++   valid+=1
++   limit=min(R,k)
++   truth=(labs[nn[idx,:limit]]==pid).astype(np.float64)
++   p1+=float(labs[nn[idx,0]]==pid)
++   rprec+=float(truth.mean())
++   m_ap+=float(np.sum((np.cumsum(truth)/np.arange(1,limit+1))*truth)/limit)
++   chance+=float(R/(len(labs)-1))
++  if valid==0:raise ValueError('All patients singleton; no re-identification test')
++  return {'eligible_queries':valid,'precision_at_1':p1/valid,'map_at_r':m_ap/valid,
++          'r_precision':rprec/valid,'chance_rank1':chance/valid}
++ author_r=aggregate(author);corrected_r=aggregate(corrected)
++ chance=corrected_r['chance_rank1'];attack=corrected_r['precision_at_1']
++ strength=float(np.clip((attack-chance)/max(1-chance,1e-10),0,1))
++ tie_count=sum(int(len(np.flatnonzero(d==d.min()))>1) for d in distances)
++ return {**corrected_r,'n_queries':len(labs),'n_gallery':len(labs),
++    'n_patients':len(label_counts),
++    'custom_attack_failure':{'attack_failure_at_1_pct':100*(1-attack),
++      'chance_adjusted_attack_failure_at_1_pct':100*(1-strength),
++      'definition':'100*(1-primary_precision_at_1)',
++      'warning':'사용자 정의 공격별 실패율이며 공식 논문 지표·익명성 보장이 아닙니다.'},
++    'author_first_skip_auxiliary':{**author_r,'policy':'저자 보조 비교: 최근접 하나를 자기 영상으로 가정해 제외'},
++    'tied_top_distance_queries':int(tie_count),
++    'faiss_gpu':gpu_faiss,'faiss_version':faiss_version,
++    'source':'exact_source_index_excluded_FAISS_flatL2',
++    'privacy_warning':'Attacker-specific rank1 failure, not patient anonymization'}
++
++
++class EvalVerificationDataset:
++ def __init__(self,stage,mode,names,dataset):
++  from torchvision import transforms
++  from .datasets import MEAN,STD
++  self.stage=stage;self.mode=mode;self.names=names;self.dataset=dataset
++  self.transform=transforms.Compose([transforms.Resize((256,256)),transforms.ToTensor(),transforms.Normalize(MEAN,STD)])
++ def __len__(self):return len(self.names)
++ def __getitem__(self,i):
++  from PIL import Image
++  name=self.names[i]
++  with Image.open(stage_file(self.stage,self.dataset,name,self.mode)) as im:
++   return self.transform(im.convert('RGB')),i
++
++
++def _verification(root,condition,stage,model,protopairs,dataset,workers,log):
++ import numpy as np
++ import torch
++ from torch.utils.data import DataLoader
++ names=sorted({im for a,b,_ in protopairs for im in (a,b)})
++ loader=DataLoader(EvalVerificationDataset(stage,condition['mode'],names,dataset),
++                   batch_size=BATCH,num_workers=workers,pin_memory=True)
++ model.eval();enc=np.zeros((len(names),128),dtype=np.float32)
++ with torch.no_grad():
++  for i,(images,ind) in enumerate(loader):
++   if i%50==0:require_running(root,condition['id'])
++   enc[ind.numpy()]=model.encode(images.cuda(non_blocking=True)).float().cpu().numpy()
++ lookup={v:i for i,v in enumerate(names)}
++ y=[];probs=[]
++ with torch.no_grad():
++  for start in range(0,len(protopairs),4096):
++   require_running(root,condition['id'])
++   batch=protopairs[start:start+4096]
++   a=np.asarray([lookup[x] for x,_,_ in batch]);b=np.asarray([lookup[z] for _,z,_ in batch])
++   diff=np.abs(enc[a]-enc[b]).astype(np.float32)
++   with torch.no_grad():
++    xt=torch.from_numpy(diff).cuda()
++    score=torch.sigmoid(model.fc_end(xt)).flatten().cpu().numpy()
++   probs.extend(score.tolist());y.extend([z for _,_,z in batch])
++ metr=verification_metrics(y,probs)
++ metr['bootstrap_author']=bootstrap(y,probs,10000,seed=3,author=True)
++ metr['bootstrap_corrected']=bootstrap(y,probs,10000,seed=3,author=False)
++ np.savez_compressed(root/'work/runs'/condition['id']/(dataset+'_verification_predictions.npz'),
++    labels=np.asarray(y,dtype=np.int8),predictions=np.asarray(probs,dtype=np.float32))
++ return metr
++
++
++def _retrieval(root,condition,stage,model,rows,dataset,workers,log):
++ import numpy as np
++ import torch
++ from torch.utils.data import DataLoader
++ from .datasets import RetrievalDataset
++ data=RetrievalDataset(stage,condition['mode'],rows,dataset=dataset,augment=False)
++ loader=DataLoader(data,batch_size=BATCH,num_workers=workers,shuffle=False,pin_memory=True)
++ model.eval();enc=[];labels=[]
++ with torch.no_grad():
++  for i,(x,ids) in enumerate(loader):
++   if i%50==0:require_running(root,condition['id'])
++   emb=model(x.cuda(non_blocking=True))
++   enc.append(emb.float().cpu().numpy());labels.extend(ids.numpy().tolist())
++ vectors=np.concatenate(enc)
++ folder=root/'work/runs'/condition['id']
++ np.savez_compressed(folder/(dataset+'_retrieval_embeddings.npz'),embeddings=vectors,
++                     labels=np.asarray(labels,dtype=np.int64))
++ return retrieval_metrics(vectors,labels)
++
++
++def preserve_partial_evaluation(root,cond,fingerprint):
++ # 미봉인 부분 결과는 재사용하지 않습니다. 같은 조건의 정상 부분 원문을 보존한 뒤 전면 재평가합니다.
++ folder=Path(root)/'work/runs'/cond['id'];path=folder/'evaluation_results.json'
++ if (folder/'evaluation_complete.json').exists():raise ValueError('봉인된 평가는 부분 보존 경로로 우회하지 않습니다.')
++ binding=evaluation_binding(root,cond,fingerprint);partial=load_record(path)
++ check_binding(partial,binding)
++ if partial.get('completed') is not False:raise RuntimeError('봉인 없는 완료 주장·오염 결과는 보존하고 거절합니다.')
++ validate_metrics(partial,binding['weights'],allow_partial=True)
++ files=[checked_file(path)]
++ for dataset in ('NIH_ChestXray14','COVID19'):
++  for suffix in ('verification_predictions','retrieval_embeddings'):
++   candidate=folder/(dataset+'_'+suffix+'.npz')
++   if candidate.exists():files.append(checked_file(candidate))
++ archive=folder/'중단평가_보존'/uuid.uuid4().hex;archive.mkdir(parents=True,exist_ok=False)
++ records=[]
++ for source in files:
++  before=sha(source);target=archive/source.name
++  shutil.copyfile(source,target)
++  if sha(target)!=before or sha(source)!=before:raise ValueError('부분 평가 원문 보존 중 SHA가 바뀌었습니다.')
++  records.append({'name':source.name,'bytes':source.stat().st_size,'sha256':before})
++ atomic_json(archive/'보존_근거.json',{'condition':cond,'fingerprint':fingerprint,'files':records,
++  'policy':'미봉인 부분 결과와 NPZ 원문 보존 후 동일 조건 전체 재평가; 측정값 소급 재사용 없음'})
++ for source,record in zip(files,records):
++  if sha(checked_file(source))!=record['sha256']:raise ValueError('부분 평가 보존 후 원문이 바뀌었습니다.')
++ # 모든 원문 보존·검증이 끝난 뒤에만 작업 위치를 비웁니다. 보존 사본은 삭제하지 않습니다.
++ for source in files:source.unlink()
++ return archive
++
++
++def evaluate(root,stage,cond,protocol,weights,fingerprint,workers,log):
++ cid=cond['id'];folder=root/'work/runs'/cid
++ folder.mkdir(parents=True,exist_ok=True)
++ path=folder/'evaluation_results.json'
++ if (folder/'evaluation_complete.json').exists():
++  result=validate_evaluation(root,cond,fingerprint)
++  log(cid,'조건·단계 seal·가중치·완료 평가 SHA 검증 후 재사용',path)
++  return result
++ if path.exists():
++  archive=preserve_partial_evaluation(root,cond,fingerprint)
++  log(cid,'중단 평가 원문·NPZ 보존 후 같은 조건 전면 재평가',archive)
++ binding=evaluation_binding(root,cond,fingerprint)
++ import torch
++ from .model import VerificationNet,RetrievalNet
++ if not torch.cuda.is_available():raise RuntimeError('GPU needed for evaluation')
++ output={**binding,
++   'author_commit':'880168f564afa07936a8d8fb3b868b140ab937d9',
++   'datasets':['NIH_ChestXray14','COVID19'],'NIH':{},'COVID19':{},'completed':False}
++ for task,model_class,phase in (
++   ('verification',VerificationNet,'verification'),('retrieval',RetrievalNet,'retrieval_phase2')):
++  w=folder/phase/'selected_weights.pth'
++  checkpoint=read_json(folder/phase/'complete.json')
++  if not w.is_file() or not checkpoint or sha(w)!=binding['weights'][phase]:
++   raise RuntimeError('Missing/mismatched completed model for evaluation '+phase)
++  model=model_class(weights,checkpointing=False).cuda().eval()
++  model.load_state_dict(torch.load(w,map_location='cpu',weights_only=True),strict=True)
++  for data_key,dataset in (('NIH','NIH_ChestXray14'),('COVID19','COVID19')):
++   existing=output[data_key].get(task)
++   if existing and existing.get('weight_sha256')==sha(w):
++    log(cid,task,data_key,'기존 시험 결과 재사용');continue
++   require_running(root,cid)
++   log(cid,'평가',task,data_key)
++   atomic_json(root/'work/progress.json',{'condition':cid,'phase':'evaluation_'+task,
++       'status':data_key,'epoch':0,'step':0})
++   if task=='verification':
++    pairs=protocol['verification']['test' if data_key=='NIH' else 'covid_test']
++    metrics=_verification(root,cond,stage,model,pairs,dataset,workers,log)
++   else:
++    rows=protocol['retrieval']['test' if data_key=='NIH' else 'covid_test']
++    metrics=_retrieval(root,cond,stage,model,rows,dataset,workers,log)
++   metrics['weight_sha256']=sha(w)
++   output[data_key][task]=metrics
++   atomic_json(path,output)
++  del model;gc.collect();torch.cuda.empty_cache()
++ output['completed']=all('verification' in output[key] and 'retrieval' in output[key] for key in ('NIH','COVID19'))
++ if not output['completed']:raise RuntimeError('Missing evaluation on one of NIH/COVID')
++ atomic_json(path,output)
++ atomic_json(folder/'evaluation_complete.json',{**binding,'result_sha256':sha(path),'completed':True})
++ return validate_evaluation(root,cond,fingerprint)
+diff --git "a/13\354\260\250/src/cxr13/faiss_local.py" "b/13\354\260\250/src/cxr13/faiss_local.py"
+new file mode 100644
+index 0000000..18a0695
+--- /dev/null
++++ "b/13\354\260\250/src/cxr13/faiss_local.py"
+@@ -0,0 +1,78 @@
++"""torch 부모와 FAISS의 OpenMP 런타임을 로컬 프로세스 경계로 분리합니다."""
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++import shutil
++import uuid
++
++
++def validate_result(distances, indices, query_count, k, database_count):
++    import numpy as np
++    if (distances.shape != (query_count, k) or indices.shape != (query_count, k) or
++        distances.dtype != np.float32 or indices.dtype != np.int64 or
++        not np.isfinite(distances).all() or (distances < 0).any() or
++        (indices < 0).any() or (indices >= database_count).any()):
++        raise ValueError('FAISS 자식 결과 형상·자료형·유한값·인덱스 오류')
++
++
++def _preserve_error(folder, root):
++    source = folder / 'stderr.log'
++    dest = root / 'work/faiss_오류'
++    dest.mkdir(parents=True, exist_ok=True)
++    target = dest / (uuid.uuid4().hex + '.log')
++    shutil.copyfile(source, target)
++    with target.open('rb') as errors:
++        errors.seek(0, 2); size = errors.tell(); errors.seek(max(0, size - 65536))
++        detail = errors.read(65536).decode('utf-8', 'replace')
++    return '원문 ' + str(target) + ' / 원문 바이트 ' + str(size) + ' / 마지막 최대65536바이트\n' + detail
++
++
++def flat_l2_search(database, queries, k, root=None, timeout=600):
++    import numpy as np
++    database = np.asarray(database, dtype=np.float32)
++    queries = np.asarray(queries, dtype=np.float32)
++    if (isinstance(k, bool) or not isinstance(k, int) or k < 1 or
++        database.ndim != 2 or queries.ndim != 2 or database.shape[1] != queries.shape[1] or
++        database.shape[0] < k or database.shape[1] < 1 or
++        not np.isfinite(database).all() or not np.isfinite(queries).all()):
++        raise ValueError('FAISS 검색 입력 형상·유한값·이웃 수 오류')
++    root = Path(root) if root is not None else Path(__file__).resolve().parents[2]
++    work = root / 'work/faiss_local'
++    work.mkdir(parents=True, exist_ok=True)
++    env = os.environ.copy()
++    if env.get('KMP_DUPLICATE_LIB_OK', '').lower() in ('1', 'true', 'yes'):
++        raise RuntimeError('중복 OpenMP 허용 우회 설정으로 FAISS를 실행하지 않습니다.')
++    # 현재 고정 의존성 경로와 프로젝트 vendor를 전달하지만 torch는 자식에서 import하지 않습니다.
++    paths = [str(root / 'vendor'), *[str(Path(p).resolve()) for p in sys.path if p]]
++    env['PYTHONPATH'] = os.pathsep.join(dict.fromkeys(paths))
++    with tempfile.TemporaryDirectory(prefix='검색-', dir=work) as directory:
++        folder = Path(directory)
++        np.save(folder / 'database.npy', database, allow_pickle=False)
++        np.save(folder / 'queries.npy', queries, allow_pickle=False)
++        # Windows venv redirector를 거치지 않아 timeout이 실제 단일 작업자 PID를 종료하게 합니다.
++        interpreter = getattr(sys, '_base_executable', None) or sys.executable
++        command = [interpreter, '-B', '-X', 'utf8', str(Path(__file__).with_name('faiss_worker.py')),
++                   '--directory', str(folder), '--k', str(k)]
++        try:
++            with (folder / 'stderr.log').open('wb') as errors:
++                result = subprocess.run(command, cwd=root, env=env, stdin=subprocess.DEVNULL,
++                                        stdout=subprocess.DEVNULL, stderr=errors, timeout=timeout, check=False)
++        except subprocess.TimeoutExpired as error:
++            detail = _preserve_error(folder, root)
++            raise RuntimeError('FAISS 로컬 자식 시간 초과; 자식 종료 후 결과를 거절합니다.\n' + detail) from error
++        if result.returncode != 0:
++            detail = _preserve_error(folder, root)
++            raise RuntimeError('FAISS 로컬 자식 실패 exit=' + str(result.returncode) + '\n' + detail)
++        metadata = json.loads((folder / 'metadata.json').read_bytes().decode('utf-8', 'strict'))
++        if (metadata.get('version') != '1.9.0.post1' or metadata.get('torch_loaded') is not False or
++            metadata.get('algorithm') != 'IndexFlatL2' or metadata.get('device') != 'CPU'):
++            raise ValueError('FAISS 자식 버전·독립 실행 근거 불일치')
++        with np.load(folder / 'result.npz', allow_pickle=False) as data:
++            if set(data.files) != {'distances', 'indices'}:
++                raise ValueError('FAISS 자식 출력 키 불일치')
++            distances, indices = data['distances'], data['indices']
++        validate_result(distances, indices, len(queries), k, len(database))
++        return distances, indices, metadata['version']
+diff --git "a/13\354\260\250/src/cxr13/faiss_worker.py" "b/13\354\260\250/src/cxr13/faiss_worker.py"
+new file mode 100644
+index 0000000..36c761b
+--- /dev/null
++++ "b/13\354\260\250/src/cxr13/faiss_worker.py"
+@@ -0,0 +1,41 @@
++"""torch를 불러오지 않는 독립 FAISS FlatL2 작업자입니다."""
++from pathlib import Path
++import argparse
++import json
++import os
++import sys
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument('--directory', required=True)
++    parser.add_argument('--k', required=True, type=int)
++    args = parser.parse_args()
++    if 'torch' in sys.modules:
++        raise RuntimeError('FAISS 작업자는 torch를 불러오지 않습니다.')
++    import numpy as np
++    import faiss
++    from importlib.metadata import version
++    actual_version = version('faiss-cpu')
++    if actual_version != '1.9.0.post1':
++        raise RuntimeError('고정 FAISS CPU 1.9.0.post1이 필요합니다.')
++    folder = Path(args.directory)
++    database = np.load(folder / 'database.npy', allow_pickle=False)
++    queries = np.load(folder / 'queries.npy', allow_pickle=False)
++    if (database.dtype != np.float32 or queries.dtype != np.float32 or
++        database.ndim != 2 or queries.ndim != 2 or database.shape[1] != queries.shape[1] or
++        database.shape[0] < args.k or args.k < 1 or database.shape[1] < 1 or
++        not np.isfinite(database).all() or not np.isfinite(queries).all()):
++        raise ValueError('FAISS 입력 형상·자료형·유한값이 잘못됐습니다.')
++    index = faiss.IndexFlatL2(database.shape[1])
++    index.add(np.ascontiguousarray(database))
++    distances, indices = index.search(np.ascontiguousarray(queries), args.k)
++    np.savez(folder / 'result.tmp.npz', distances=distances, indices=indices)
++    os.replace(folder / 'result.tmp.npz', folder / 'result.npz')
++    (folder / 'metadata.json').write_text(json.dumps({
++        'version': actual_version, 'torch_loaded': 'torch' in sys.modules,
++        'algorithm': 'IndexFlatL2', 'device': 'CPU'}), encoding='utf-8')
++
++
++if __name__ == '__main__':
++    main()
+diff --git "a/13\354\260\250/src/cxr13/imagenet.py" "b/13\354\260\250/src/cxr13/imagenet.py"
+new file mode 100644
+index 0000000..21a7a19
+--- /dev/null
++++ "b/13\354\260\250/src/cxr13/imagenet.py"
+@@ -0,0 +1,157 @@
++"""공식 ImageNet 단일 파일을 검증하여 안전한 Tensor 저장 형식으로 변환합니다.
++
++10차에서 검토한 제한적 변환 방식을 이 독립 패키지 안에 이식했습니다.
++이전 차수의 코드나 CXR 가중치를 실행 중 가져오지 않습니다.
++"""
++from collections import OrderedDict
++from functools import lru_cache
++import hashlib
++import io
++import json
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++
++import torch
++from torchvision.models import resnet50
++from .core import atomic_bytes, atomic_json, read_json, sha
++
++SOURCE_URL = 'https://download.pytorch.org/models/resnet50-19c8e357.pth'
++SOURCE_SHA256 = '19c8e3572231adff6824a2da93fd67b5986919a2e65f8b6007eab4edee220097'
++SOURCE_BYTES = 102502400
++
++
++def validate_legacy_bytes(blob):
++    if len(blob) != SOURCE_BYTES or hashlib.sha256(blob).hexdigest() != SOURCE_SHA256:
++        raise ValueError('허용된 공식 ImageNet 파일의 전체 SHA256·크기와 다릅니다.')
++
++
++@lru_cache(maxsize=1)
++def _expected_spec():
++    # 구조 검사 때문에 CPU 난수열이나 실제 가중치 메모리를 소비하지 않습니다.
++    with torch.device('meta'):
++        state = resnet50(weights=None).state_dict()
++    return {name: (value.shape, value.dtype) for name, value in state.items()}
++
++
++def validate_state(state):
++    if not isinstance(state, (dict, OrderedDict)):
++        raise ValueError('ImageNet 결과가 state_dict가 아닙니다.')
++    expected = _expected_spec()
++    without_counters = {name for name in expected if not name.endswith('num_batches_tracked')}
++    if set(state) not in (set(expected), without_counters):
++        raise ValueError('공식 ResNet-50 키 집합이 다릅니다.')
++    for name, value in state.items():
++        if type(value) is not torch.Tensor or value.device.type != 'cpu':
++            raise ValueError('안전한 일반 CPU Tensor만 허용합니다: ' + name)
++        shape, dtype = expected[name]
++        if value.shape != shape or value.dtype != dtype or not torch.isfinite(value).all():
++            raise ValueError('ImageNet tensor의 형상·자료형·유한성 검사 실패: ' + name)
++
++
++def convert_legacy_bytes(blob):
++    """전체 해시가 고정된 바이트만 별도 작업자의 임시 핸들에서 읽습니다."""
++    validate_legacy_bytes(blob)
++    if __name__ != '__main__':
++        raise RuntimeError('legacy 역직렬화는 전용 subprocess에서만 허용합니다.')
++    work = Path(__file__).resolve().parents[2] / 'work/imagenet_conversion'
++    work.mkdir(parents=True, exist_ok=True)
++    with tempfile.TemporaryDirectory(prefix='worker-', dir=work) as directory:
++        previous = tempfile.tempdir
++        tempfile.tempdir = directory
++        try:
++            with tempfile.TemporaryFile(mode='w+b', dir=directory) as handle:
++                handle.write(blob)
++                handle.flush()
++                handle.seek(0)
++                validate_legacy_bytes(handle.read())
++                handle.seek(0)
++                original = torch.load(handle, map_location='cpu', weights_only=False)
++        finally:
++            tempfile.tempdir = previous
++    if not isinstance(original, (dict, OrderedDict)):
++        raise ValueError('공식 legacy 파일의 반환 형식이 다릅니다.')
++    state = OrderedDict()
++    for name, value in original.items():
++        if type(value) not in (torch.Tensor, torch.nn.Parameter) or value.device.type != 'cpu':
++            raise ValueError('허용하지 않은 legacy Tensor 하위 자료형입니다.')
++        state[name] = value.detach().cpu()
++    validate_state(state)
++    stream = io.BytesIO()
++    torch.save(state, stream)
++    safe = stream.getvalue()
++    restored = torch.load(io.BytesIO(safe), map_location='cpu', weights_only=True)
++    validate_state(restored)
++    if (list(original) != list(state) or list(state) != list(restored)
++            or not all(torch.equal(original[k], state[k]) and torch.equal(state[k], restored[k])
++                       for k in state)):
++        raise ValueError('저장 표현 변환 전후의 모든 tensor가 같지 않습니다.')
++    return safe, {'source_url': SOURCE_URL, 'source_sha256': SOURCE_SHA256,
++        'source_bytes': SOURCE_BYTES, 'converted_sha256': hashlib.sha256(safe).hexdigest(),
++        'converted_bytes': len(safe), 'all_tensors_equal': True,
++        'keys_shapes_dtypes_finite_checked': True,
++        'conversion': '고정 공식 파일의 Parameter 표현만 일반 CPU Tensor로 변환'}
++
++
++def safe_imagenet_weights(raw_path: Path) -> Path:
++    """공식 원파일 또는 그 원파일에 결합된 안전 캐시 경로를 받습니다."""
++    source = Path(raw_path)
++    if source.name.endswith('.safe.pt'):
++        source = source.with_name(source.name[:-len('.safe.pt')] + '.pth')
++    if source.suffix != '.pth':
++        raise ValueError('공식 ImageNet .pth 원파일 경로가 필요합니다.')
++    # 안전 캐시가 있어도 원파일을 보존하고 전체 해시를 확인합니다.
++    if not source.is_file() or source.stat().st_size != SOURCE_BYTES or sha(source) != SOURCE_SHA256:
++        raise ValueError('공식 ImageNet 원파일의 전체 SHA256·크기가 다릅니다.')
++    safe = source.with_name(source.stem + '.safe.pt')
++    receipt = source.with_name(source.stem + '.safe.json')
++    if safe.exists() or receipt.exists():
++        record = read_json(receipt)
++        if (not safe.is_file() or not isinstance(record, dict)
++                or record.get('source_url') != SOURCE_URL
++                or record.get('source_sha256') != SOURCE_SHA256
++                or record.get('source_bytes') != SOURCE_BYTES
++                or record.get('all_tensors_equal') is not True
++                or record.get('keys_shapes_dtypes_finite_checked') is not True
++                or record.get('converted_bytes') != safe.stat().st_size
++                or record.get('converted_sha256') != sha(safe)):
++            raise ValueError('ImageNet 안전 캐시의 출처·무결성 검사가 실패했습니다.')
++    else:
++        blob = source.read_bytes()
++        validate_legacy_bytes(blob)
++        argv = [sys.executable, '-B', '-X', 'utf8', '-m', 'cxr13.imagenet']
++        result = subprocess.run(argv, input=blob, capture_output=True, timeout=180,
++            cwd=Path(__file__).resolve().parents[1], check=False)
++        if result.returncode:
++            raise RuntimeError('고정 ImageNet 변환 작업자 실패: ' +
++                result.stderr[-5000:].decode('utf-8', 'replace'))
++        marker = b'IMAGENET_CONVERSION_PROVENANCE '
++        records = [json.loads(line[len(marker):]) for line in result.stderr.split(b'\n')
++                   if line.startswith(marker)]
++        if len(records) != 1:
++            raise ValueError('ImageNet 변환 작업자의 단일 영수증이 없습니다.')
++        record = records[0]
++        if (record.get('source_url') != SOURCE_URL
++                or record.get('source_sha256') != SOURCE_SHA256
++                or record.get('source_bytes') != SOURCE_BYTES
++                or record.get('all_tensors_equal') is not True
++                or record.get('converted_bytes') != len(result.stdout)
++                or record.get('converted_sha256') != hashlib.sha256(result.stdout).hexdigest()):
++            raise ValueError('ImageNet 변환 출력과 고정 출처 영수증이 다릅니다.')
++        validate_state(torch.load(io.BytesIO(result.stdout), map_location='cpu', weights_only=True))
++        atomic_bytes(safe, result.stdout)
++        atomic_json(receipt, record)
++    validate_state(torch.load(safe, map_location='cpu', weights_only=True))
++    return safe
++
++
++if __name__ == '__main__':
++    if len(sys.argv) != 1:
++        raise SystemExit('고정 변환 작업자는 임의 경로나 옵션을 받지 않습니다.')
++    torch.set_num_threads(2)
++    payload, record = convert_legacy_bytes(sys.stdin.buffer.read(SOURCE_BYTES + 1))
++    sys.stderr.write('IMAGENET_CONVERSION_PROVENANCE ' + json.dumps(record) + '\n')
++    sys.stderr.flush()
++    sys.stdout.buffer.write(payload)
++    sys.stdout.buffer.flush()
+diff --git "a/13\354\260\250/src/cxr13/integrity.py" "b/13\354\260\250/src/cxr13/integrity.py"
+new file mode 100644
+index 0000000..8c26e15
+--- /dev/null
++++ "b/13\354\260\250/src/cxr13/integrity.py"
+@@ -0,0 +1,181 @@
++"""조건·단계·가중치·평가·최종 완료 기록을 같은 실행 계약으로 검증합니다."""
++from __future__ import annotations
++import json
++import math
++import re
++import stat
++from pathlib import Path
++from .core import SCHEMA, digest_object, sha
++
++PHASES = ('verification', 'retrieval_phase1', 'retrieval_phase2')
++DATASETS = ('NIH', 'COVID19')
++
++
++def checked_file(path):
++    path = Path(path)
++    for parent in (path, *path.parents):
++        info = parent.lstat()
++        if stat.S_ISLNK(info.st_mode) or getattr(info, 'st_file_attributes', 0) & 1024:
++            raise ValueError('연결 경로는 평가 근거로 사용하지 않습니다: ' + str(path))
++    if not path.is_file():
++        raise ValueError('평가 근거가 일반 파일이 아닙니다: ' + str(path))
++    return path
++
++
++def load_record(path):
++    def unique(pairs):
++        result = {}
++        for key, value in pairs:
++            if key in result:
++                raise ValueError('JSON 중복 키를 거절합니다: ' + key)
++            result[key] = value
++        return result
++    text = checked_file(path).read_bytes().decode('utf-8-sig', 'strict')
++    value = json.loads(text, object_pairs_hook=unique,
++                       parse_constant=lambda value: (_ for _ in ()).throw(ValueError('비유한 JSON 값')))
++    if not isinstance(value, dict):
++        raise ValueError('평가 기록은 JSON 객체여야 합니다.')
++    return value
++
++
++def condition_folder(root, condition):
++    cid = condition.get('id')
++    if not isinstance(cid, str) or not re.fullmatch(r'(original|blur|mosaic)_\d{3}', cid):
++        raise ValueError('허용된 조건 ID가 아닙니다.')
++    return Path(root) / 'work/runs' / cid
++
++
++def phase_bindings(root, condition, fingerprint):
++    folder = condition_folder(root, condition)
++    weights, seals = {}, {}
++    for phase in PHASES:
++        marker = folder / phase / 'complete.json'
++        record = load_record(marker)
++        weight = checked_file(folder / phase / 'selected_weights.pth')
++        actual = sha(weight)
++        if (weight.stat().st_size == 0 or record.get('schema') != SCHEMA or record.get('condition') != condition['id'] or
++            record.get('phase') != phase or record.get('fingerprint') != fingerprint or
++            record.get('completed') is not True or record.get('weight_sha256') != actual):
++            raise ValueError('단계 완료·조건·가중치 결합이 다릅니다: ' + phase)
++        if digest_object(record.get('condition_definition')) != digest_object(condition):
++            raise ValueError('단계 전체 조건 정의가 다릅니다: ' + phase)
++        initial = checked_file(Path(root) / 'work/initialization/resnet50_imagenet_v1.safe.pt')
++        if record.get('imagenet_sha256') != sha(initial):
++            raise ValueError('단계 ImageNet 초기화 SHA가 다릅니다: ' + phase)
++        if record.get('stage_ready_sha256') != sha(checked_file(Path(root) / '학습데이터' / condition['id'] / 'READY.json')):
++            raise ValueError('단계 준비 완료 SHA가 다릅니다: ' + phase)
++        if record.get('history_sha256') != sha(checked_file(folder / phase / 'history.jsonl')):
++            raise ValueError('단계 이력 SHA가 다릅니다: ' + phase)
++        previous = weights.get('retrieval_phase1') if phase == 'retrieval_phase2' else None
++        if record.get('previous_phase_sha256') != previous:
++            raise ValueError('이전 단계 가중치 결합이 다릅니다: ' + phase)
++        weights[phase], seals[phase] = actual, sha(marker)
++    return weights, seals
++
++
++def evaluation_binding(root, condition, fingerprint):
++    weights, seals = phase_bindings(root, condition, fingerprint)
++    return {'schema': SCHEMA, 'id': condition['id'], 'condition': condition,
++            'fingerprint': fingerprint, 'weights': weights, 'phase_seals': seals}
++
++
++def check_binding(value, binding):
++    for key, expected in binding.items():
++        if key not in value or digest_object(value[key]) != digest_object(expected):
++            raise ValueError('평가 바인딩이 다릅니다: ' + key)
++
++
++def _number(record, key, lower=None, upper=None):
++    value = record.get(key)
++    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
++        raise ValueError('미측정·비유한 평가값: ' + key)
++    if lower is not None and value < lower or upper is not None and value > upper:
++        raise ValueError('평가값 범위를 벗어났습니다: ' + key)
++    return value
++
++
++def validate_metrics(value, weights, allow_partial=False):
++    observed = 0
++    for dataset in DATASETS:
++        tasks = value.get(dataset)
++        if not isinstance(tasks, dict):
++            raise ValueError('데이터셋 평가가 없습니다: ' + dataset)
++        if set(tasks) - {'verification', 'retrieval'}:
++            raise ValueError('알 수 없는 평가 과제입니다: ' + dataset)
++        for task, phase in (('verification', 'verification'), ('retrieval', 'retrieval_phase2')):
++            if allow_partial and task not in tasks:
++                continue
++            row = tasks.get(task)
++            if not isinstance(row, dict) or row.get('weight_sha256') != weights[phase]:
++                raise ValueError('과제·모델 SHA 결합이 다릅니다: ' + dataset + '/' + task)
++            observed += 1
++            keys = ('auc', 'accuracy', 'precision', 'recall', 'specificity', 'f1') if task == 'verification' else ('precision_at_1', 'map_at_r', 'r_precision')
++            for key in keys:
++                _number(row, key, 0, 1)
++            if task == 'verification':
++                _number(row, 'n_pairs', 1)
++                for name in ('bootstrap_author', 'bootstrap_corrected'):
++                    ci = row.get(name)
++                    if not isinstance(ci, dict) or _number(ci, 'low', 0, 1) > _number(ci, 'high', 0, 1):
++                        raise ValueError('AUC 신뢰구간이 잘못됐습니다.')
++            else:
++                _number(row, 'eligible_queries', 1)
++                if row.get('source') != 'exact_source_index_excluded_FAISS_flatL2':
++                    raise ValueError('검색 주지표의 자기 인덱스 제외 정책이 다릅니다.')
++                custom = row.get('custom_attack_failure')
++                if not isinstance(custom, dict) or custom.get('definition') != '100*(1-primary_precision_at_1)':
++                    raise ValueError('사용자 정의 공격 실패율이 주지표와 결합되지 않았습니다.')
++                failure = _number(custom, 'attack_failure_at_1_pct', 0, 100)
++                if not math.isclose(failure, 100 * (1 - row['precision_at_1']), rel_tol=1e-12, abs_tol=1e-12):
++                    raise ValueError('공격 실패율과 주 P@1이 일치하지 않습니다.')
++                _number(custom, 'chance_adjusted_attack_failure_at_1_pct', 0, 100)
++                if not isinstance(custom.get('warning'), str) or not custom['warning']:
++                    raise ValueError('사용자 정의 지표 해석 한계가 없습니다.')
++                auxiliary = row.get('author_first_skip_auxiliary')
++                if not isinstance(auxiliary, dict) or not auxiliary.get('policy'):
++                    raise ValueError('저자 보조 비교 정책이 없습니다.')
++                for key in ('precision_at_1', 'map_at_r', 'r_precision'):
++                    _number(auxiliary, key, 0, 1)
++                _number(row, 'tied_top_distance_queries', 0)
++    if not observed:
++        raise ValueError('관측된 평가 과제가 없습니다.')
++
++
++def validate_evaluation(root, condition, fingerprint, require_condition_complete=False):
++    folder = condition_folder(root, condition)
++    binding = evaluation_binding(root, condition, fingerprint)
++    result_path = folder / 'evaluation_results.json'
++    result = load_record(result_path)
++    seal = load_record(folder / 'evaluation_complete.json')
++    check_binding(result, binding)
++    check_binding(seal, binding)
++    if result.get('completed') is not True or seal.get('completed') is not True:
++        raise ValueError('미완료 평가를 완료 결과로 사용할 수 없습니다.')
++    if seal.get('result_sha256') != sha(result_path):
++        raise ValueError('평가 원문과 완료 seal SHA가 다릅니다.')
++    validate_metrics(result, binding['weights'])
++    if require_condition_complete:
++        if validate_condition_complete(root, condition, fingerprint, evaluation=result) is None:
++            raise ValueError('조건 전체 완료 근거가 없습니다.')
++    return result
++
++
++def validate_condition_complete(root, condition, fingerprint, evaluation=None):
++    folder = condition_folder(root, condition)
++    path = folder / 'condition_complete.json'
++    if not path.exists():
++        return None
++    record = load_record(path)
++    binding = evaluation_binding(root, condition, fingerprint)
++    if (record.get('schema') != SCHEMA or record.get('completed') is not True or
++        record.get('id') != condition['id'] or record.get('fingerprint') != fingerprint or
++        record.get('weights') != binding['weights']):
++        raise ValueError('조건 완료 바인딩이 다릅니다.')
++    ready = checked_file(Path(root) / '학습데이터' / condition['id'] / 'READY.json')
++    if record.get('stage_ready_sha256') != sha(ready):
++        raise ValueError('조건 준비 완료 SHA가 다릅니다.')
++    if record.get('evaluation_sha256') != sha(checked_file(folder / 'evaluation_results.json')):
++        raise ValueError('조건 완료와 평가 SHA가 다릅니다.')
++    if evaluation is None:
++        evaluation = validate_evaluation(root, condition, fingerprint)
++    return evaluation
+diff --git "a/13\354\260\250/src/cxr13/levels.py" "b/13\354\260\250/src/cxr13/levels.py"
+new file mode 100644
+index 0000000..9ddc7ac
+--- /dev/null
++++ "b/13\354\260\250/src/cxr13/levels.py"
+@@ -0,0 +1,128 @@
++"""40 paired image operators, level-wise distortion matching on NIH train only."""
++from __future__ import annotations
++import hashlib, json, math, random, uuid, shutil
++from pathlib import Path
++import numpy as np
++from PIL import Image, ImageFilter
++from .core import atomic_json, read_json, sha, require_running, digest_object, conditions
++
++
++def apply(image, mode, strength):
++ if mode=='original':return image.copy()
++ if mode=='blur':
++  if not float(strength)>0:raise ValueError('Nonidentity blur must be positive')
++  return image.filter(ImageFilter.GaussianBlur(radius=float(strength)))
++ if mode=='mosaic':
++  tile=int(strength)
++  if tile<2:raise ValueError('Mosaic tile must be >=2')
++  w,h=image.size
++  return image.resize((max(1,(w+tile-1)//tile),max(1,(h+tile-1)//tile)),Image.Resampling.BOX).resize((w,h),Image.Resampling.NEAREST)
++ raise ValueError('Unknown transform mode: '+str(mode))
++
++
++def samples(paths):
++ out=[]
++ for path in paths:
++  with Image.open(path) as f: im=f.convert('L').copy()
++  src=np.asarray(im,dtype=np.float32)
++  out.append((im,src,max(1.0,float(src.var()))))
++ return out
++
++
++def distortion(prepared,mode,strength):
++ vals=[]
++ for image,src,variance in prepared:
++  result=np.asarray(apply(image,mode,strength),dtype=np.float32)
++  vals.append(float(((result-src)**2).mean()/variance))
++ return float(np.mean(vals))
++
++
++def choose(prepared,n=20,log=print):
++ if n!=20:raise ValueError('20 level design')
++ # The operator is defined at original pixel resolution. Never calibrate downsample proxies.
++ candidates=[];last=-1.
++ for tile in range(2,257):
++  sev=distortion(prepared,'mosaic',tile)
++  if sev>last+1e-7:candidates.append((tile,sev));last=sev
++  if tile%32==0:log('모자이크 강도 탐색',tile,'/256')
++ blur_limit=distortion(prepared,'blur',256.)
++ candidates=[p for p in candidates if p[1]<blur_limit+1e-7]
++ if len(candidates)<20:raise ValueError('No 20 increasing matched mosaic severities in common range')
++ maxdist=candidates[-1][1]
++ points=[];last_index=-1
++ for i in range(20):
++  left=last_index+1;right=len(candidates)-(20-i)
++  target=maxdist*(i+1)/20
++  at=min(range(left,right+1), key=lambda j:abs(candidates[j][1]-target))
++  points.append((*candidates[at],target));last_index=at
++ result=[];last_sigma=0.
++ for level,(tile,mse,target) in enumerate(points,1):
++  low,high=last_sigma,256.
++  for _ in range(22):
++   mid=(low+high)/2
++   if distortion(prepared,'blur',mid)<mse:low=mid
++   else:high=mid
++  sigma=round((low+high)/2,5)
++  if sigma<=last_sigma:raise ValueError('Duplicate blur sigma; no strict monotonic levels')
++  bmse=distortion(prepared,'blur',sigma)
++  gap=100*abs(bmse-mse)/max(mse,1e-8)
++  if gap>2:raise ValueError('Level mismatch > 2pct '+str(level))
++  result.append({'level':level,'blur_sigma':sigma,'mosaic_tile':tile,'blur_nmse':bmse,
++                 'mosaic_nmse':mse,'calibration_gap_pct':gap,'target_nmse':target})
++  last_sigma=sigma
++  log(f'단계 {level:02d}/20  블러 σ={sigma:.5f} 모자이크 블록={tile} nMSE 차이={gap:.2f}%')
++ return result
++
++
++def calibrate(root,project,training_names,log,train_count=32,holdout_count=48):
++ path=root/'work/calibration/levels.json'
++ audit=path.with_name('holdout_audit.json');seal=path.with_name('calibration_complete.json')
++ training_root=project/'data/NIH_ChestXray14/images'
++ if len(training_names)<train_count+holdout_count:raise ValueError('Not enough train NIH examples')
++ selected=random.Random(3).sample(training_names,train_count+holdout_count)
++ binding={'names_sha256':digest_object(list(training_names)),
++          'selected_sources':{name:sha(training_root/name) for name in selected},
++          'training_samples':train_count,'holdout_samples':holdout_count}
++ if seal.exists():
++  record=read_json(seal)
++  if (record.get('schema')!=13 or record.get('source_binding')!=binding or
++      not path.is_file() or not audit.is_file() or record.get('levels_sha256')!=sha(path) or
++      record.get('holdout_sha256')!=sha(audit)):
++   raise ValueError('보정 원본·강도·독립 확인 기록의 완료 봉인이 다릅니다')
++  data=read_json(path)
++  if data.get('schema')!=13 or data.get('source_binding')!=binding:raise ValueError('보정 계약이 다릅니다')
++  conditions(data['pairs'])
++  return data
++ if path.exists() or audit.exists():
++  # 완료 봉인이 없는 정상 중단 자료만 보존한 뒤 새로 보정합니다.
++  data=read_json(path) if path.exists() else None
++  if not data or data.get('schema')!=13 or data.get('source_binding')!=binding:
++   raise ValueError('출처를 확인할 수 없는 미완료 보정을 덮어쓰지 않습니다')
++  archive=path.parent/'중단된 보정'/uuid.uuid4().hex
++  archive.mkdir(parents=True)
++  for old in (path,audit):
++   if old.exists():
++    saved=archive/old.name;shutil.copyfile(old,saved)
++    if sha(old)!=sha(saved):raise RuntimeError('중단된 보정 원문 보존 실패')
++  # 기존 파일을 삭제하지 않고 원문 보존 뒤 원자적 새 파일 교체를 허용합니다.
++ train_samples=samples([training_root/n for n in selected[:train_count]])
++ holdout_samples=samples([training_root/n for n in selected[train_count:]])
++ log('원본 영상 해상도에서 보정 시작',train_count,'훈련,',holdout_count,'독립 검증')
++ result=choose(train_samples,log=log)
++ holdout=[]
++ for row in result:
++  require_running(root)
++  blur_mse=distortion(holdout_samples,'blur',row['blur_sigma'])
++  mosaic_mse=distortion(holdout_samples,'mosaic',row['mosaic_tile'])
++  gap=100*abs(blur_mse-mosaic_mse)/max(mosaic_mse,1e-8)
++  holdout.append({'level':row['level'],'blur_nmse':blur_mse,'mosaic_nmse':mosaic_mse,'gap_pct':gap})
++ data={'schema':13,'source_binding':binding,'pairs':result,'training_samples':train_count,'holdout_samples':holdout_count,
++       'training_names_sha256':hashlib.sha256('\n'.join(selected[:train_count]).encode()).hexdigest(),
++       'holdout_names_sha256':hashlib.sha256('\n'.join(selected[train_count:]).encode()).hexdigest(),
++       'calibration_target':'mean per-image MSE / variance at actual image pixel resolution',
++       'interpretation':'Matched distortion on calibration training images; NOT equal privacy guarantee'}
++ atomic_json(path,data)
++ atomic_json(audit,{'schema':13,'source_binding_sha256':digest_object(binding),'levels':holdout,'max_gap_pct':max(x['gap_pct'] for x in holdout),
++      'interpretation':'Independent NIH training-split holdout; matching calibrated set does not imply equivalent privacy or holdout error'})
++ atomic_json(seal,{'schema':13,'source_binding':binding,'levels_sha256':sha(path),'holdout_sha256':sha(audit)})
++ return data
+diff --git "a/13\35
