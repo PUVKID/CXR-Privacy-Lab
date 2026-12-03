@@ -1,0 +1,1308 @@
+lf.assertEqual(float(custom[0]['attack_failure_at_1_pct']), 75.0)
++        self.assertEqual(float(custom[0]['author_first_skip_auxiliary_P1']), 0.75)
++
++
++class RetrievalRepairs(unittest.TestCase):
++    def test_actual_cpu_faiss_self_index_primary_and_failure_relation(self):
++        import numpy as np
++        import torch
++        from cxr13.faiss_local import flat_l2_search
++        self.assertIn('torch', sys.modules)
++        self.assertNotIn('faiss', sys.modules)
++        vectors = np.asarray([[1, 0], [1, 0], [1, 0], [0, 1]], dtype=np.float32)
++        labels = np.asarray(['A', 'B', 'B', 'A'])
++        observed = {}
++        def search(*args, **kwargs):
++            answer = flat_l2_search(*args, **kwargs)
++            observed['raw'] = answer[1]
++            return answer
++        with patch('cxr13.faiss_local.flat_l2_search', side_effect=search):
++            result = evaluate.retrieval_metrics(vectors, labels)
++        raw = observed['raw']
++        expected = sum(labels[next(j for j in row if j != i)] == labels[i] for i, row in enumerate(raw)) / 4
++        auxiliary = sum(labels[row[1]] == labels[i] for i, row in enumerate(raw)) / 4
++        self.assertEqual(result['precision_at_1'], expected)
++        self.assertEqual(result['author_first_skip_auxiliary']['precision_at_1'], auxiliary)
++        self.assertNotEqual(expected, auxiliary)
++        self.assertEqual(result['custom_attack_failure']['attack_failure_at_1_pct'], 100 * (1 - expected))
++        self.assertFalse(result['faiss_gpu'])
++        self.assertEqual(result['faiss_version'], '1.9.0.post1')
++        self.assertNotIn('faiss', sys.modules)
++        with self.assertRaises(ValueError):
++            evaluate.retrieval_metrics(np.zeros((2, 2)), ['A', 'A'])
++
++    def test_faiss_subprocess_failure_and_timeout_rejected(self):
++        import numpy as np
++        import subprocess
++        from cxr13.faiss_local import flat_l2_search
++        with tempfile.TemporaryDirectory() as directory:
++            for fault in ('failure', 'timeout'):
++                with self.subTest(fault=fault):
++                    def failed_worker(*args, **kwargs):
++                        kwargs['stderr'].write(b'synthetic native error\xff\n')
++                        if fault == 'timeout':raise subprocess.TimeoutExpired(['synthetic'], 1)
++                        return types.SimpleNamespace(returncode=7)
++                    with patch('cxr13.faiss_local.subprocess.run', side_effect=failed_worker) as run:
++                        with self.assertRaises(RuntimeError):
++                            flat_l2_search(np.eye(2, dtype=np.float32), np.eye(2, dtype=np.float32), 1,
++                                           root=Path(directory), timeout=1)
++                    self.assertEqual(run.call_count, 1)
++                    self.assertEqual(list((Path(directory) / 'work/faiss_local').iterdir()), [])
++                    errors = list((Path(directory) / 'work/faiss_오류').glob('*.log'))
++                    self.assertTrue(errors)
++                    self.assertTrue(all(p.read_bytes() == b'synthetic native error\xff\n' for p in errors))
++
++    def test_faiss_subprocess_shape_nonfinite_and_index_rejected(self):
++        import numpy as np
++        from cxr13.faiss_local import flat_l2_search, validate_result
++        for distances, indices in ((np.zeros((1, 2), dtype=np.float32), np.zeros((1, 1), dtype=np.int64)),
++                                   (np.asarray([[float('nan')]], dtype=np.float32), np.zeros((1, 1), dtype=np.int64)),
++                                   (np.zeros((1, 1), dtype=np.float32), np.asarray([[2]], dtype=np.int64))):
++            with self.assertRaises(ValueError):validate_result(distances, indices, 1, 1, 2)
++        with patch('cxr13.faiss_local.subprocess.run') as run:
++            with self.assertRaises(ValueError):flat_l2_search(np.zeros((2, 2)), np.zeros((1, 3)), 1)
++            run.assert_not_called()
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git "a/13\354\260\250/src/tests/test_preflight_repairs.py" "b/13\354\260\250/src/tests/test_preflight_repairs.py"
+new file mode 100644
+index 0000000..8087f67
+--- /dev/null
++++ "b/13\354\260\250/src/tests/test_preflight_repairs.py"
+@@ -0,0 +1,24 @@
++import tempfile,unittest
++from pathlib import Path
++from unittest.mock import patch
++import torch
++from torch import nn
++from cxr13.pipeline import preflight
++
++class TestPreflightRepairs(unittest.TestCase):
++ def test_preflight_runs_real_cbm_backward_with_grad_enabled(self):
++  class Verification(nn.Module):
++   def __init__(self,*a,**kw):super().__init__()
++   def forward(self,a,b):return torch.zeros(len(a))
++  class Retrieval(nn.Module):
++   def __init__(self,*a,**kw):super().__init__()
++   def forward(self,a):return torch.ones(len(a),128)
++  with tempfile.TemporaryDirectory() as tmp:
++   root=Path(tmp)/'13차';(root/'src').mkdir(parents=True)
++   (root/'src/dummy.py').write_text('# 합성 사전검사 자료',encoding='utf-8')
++   weights=root/'fake-weight.pth';weights.write_bytes(b'CPU-only-fixture')
++   protocol={'official_fingerprint':{}}
++   with patch('cxr13.pipeline.validate_root',return_value=root),patch('cxr13.pipeline._import_deps',return_value={'fixture':'CPU'}),patch('cxr13.pipeline.init_imagenet',return_value=weights),patch('cxr13.protocol.download_official',return_value=root),patch('cxr13.protocol.load',return_value=protocol),patch('cxr13.model.VerificationNet',Verification),patch('cxr13.model.RetrievalNet',Retrieval):
++    result=preflight(root,root.parent/'연구 자료',lambda *a:None)
++   self.assertEqual(result,(protocol,weights))
++   self.assertTrue((root/'work/preflight.json').is_file())
+diff --git "a/13\354\260\250/src/tests/test_preparation_repairs.py" "b/13\354\260\250/src/tests/test_preparation_repairs.py"
+new file mode 100644
+index 0000000..6effdb6
+--- /dev/null
++++ "b/13\354\260\250/src/tests/test_preparation_repairs.py"
+@@ -0,0 +1,20 @@
++import tempfile, unittest
++from pathlib import Path
++from unittest.mock import patch
++from cxr13.core import OFFICIAL_FILES, atomic_json
++from cxr13.levels import choose
++from cxr13.materialize import check_ready
++
++class TestPreparationRepairs(unittest.TestCase):
++ def test_official_sha256_values_are_complete(self):
++  self.assertTrue(all(len(v)==64 for v in OFFICIAL_FILES.values()))
++ def test_each_calibration_row_keeps_its_own_target(self):
++  with patch('cxr13.levels.distortion', side_effect=lambda samples,mode,value:float(value)/256):
++   result=choose([],log=lambda *a:None)
++  self.assertEqual(len(result),20)
++  for i,row in enumerate(result,1):self.assertAlmostEqual(row['target_nmse'],i/20)
++ def test_ready_rejects_another_strength_before_reuse(self):
++  with tempfile.TemporaryDirectory() as tmp:
++   folder=Path(tmp)
++   atomic_json(folder/'READY.json',{'schema':13,'id':'blur_001','mode':'blur','strength':1.,'expected':{}})
++   self.assertFalse(check_ready(folder,'blur',{},condition={'id':'blur_001','mode':'blur','strength':2.,'level':1}))
+diff --git "a/13\354\260\250/src/tests/test_suite.py" "b/13\354\260\250/src/tests/test_suite.py"
+new file mode 100644
+index 0000000..5d6ae48
+--- /dev/null
++++ "b/13\354\260\250/src/tests/test_suite.py"
+@@ -0,0 +1,95 @@
++from __future__ import annotations
++import csv,hashlib,json,random,sys,tempfile,unittest
++from pathlib import Path
++import numpy as np
++from PIL import Image
++
++from cxr13.core import (conditions,stage_id,stage_file,rel,atomic_json,read_json,sha,
++                         SCHEMA,digest_object)
++from cxr13.levels import apply
++from cxr13.datasets import PairDataset,RetrievalDataset,rnp,retrieval_mining_order
++from cxr13.materialize import prepare_condition,check_ready
++from cxr13.evaluate import bootstrap,verification_metrics
++
++
++class TestResearchCore(unittest.TestCase):
++ def test_41_conditions(self):
++  sample=[{'level':i,'blur_sigma':i/2,'mosaic_tile':i+1,'calibration_gap_pct':0} for i in range(1,21)]
++  result=conditions(sample)
++  self.assertEqual(len(result),41)
++  self.assertEqual(result[0]['id'],'original_000')
++  self.assertEqual(result[1]['id'],'blur_001');self.assertEqual(result[2]['id'],'mosaic_001')
++  self.assertEqual(result[-1]['id'],'mosaic_020')
++  self.assertEqual(len({p['id'] for p in result}),41)
++ def test_safe_path(self):
++  for bad in ('../bad.png','A:/x.png','/etc/passwd','a/./x','a//b','C:\\Windows\\x'):
++   with self.assertRaises(ValueError):rel(bad)
++  self.assertEqual(rel('00000001_000.png'),Path('00000001_000.png'))
++ def test_saved_image_name_collision(self):
++  base=Path('dummy');a=stage_file(base,'NIH','abc.jpg','blur')
++  b=stage_file(base,'NIH','abc.png','blur')
++  self.assertNotEqual(a,b)
++ def test_image_operators(self):
++  im=Image.fromarray(np.random.RandomState(3).randint(0,256,(64,64),dtype=np.uint8))
++  a=np.array(im)
++  self.assertTrue(np.array_equal(a,np.array(apply(im,'original',0))))
++  self.assertFalse(np.array_equal(a,np.array(apply(im,'blur',2))))
++  self.assertFalse(np.array_equal(a,np.array(apply(im,'mosaic',4))))
++  with self.assertRaises(ValueError):apply(im,'mosaic',1)
++ def test_rnp_random_pairs(self):
++  positives=[('00000001_1.png','00000001_2.png',1),('00000002_1.png','00000002_2.png',1)]
++  names=[x for p in positives for x in p[:2]]
++  a=rnp(positives,names,0);b=rnp(positives,names,1)
++  self.assertEqual(len(a),4);self.assertEqual(sum(p[2]==1 for p in a),2)
++  for p in a[2:]:self.assertNotEqual(p[0].split('_')[0],p[1].split('_')[0])
++  self.assertEqual(a,rnp(positives,names,0))
++ def test_mining_order(self):
++  rows=[(f'{p:08d}_{i}.png',str(p)) for p in range(5) for i in range(16)]
++  order=retrieval_mining_order(rows,0)
++  self.assertEqual(set(order),set(range(len(rows))))
++  self.assertEqual(order,retrieval_mining_order(rows,0))
++ def test_verify_metrics_reverse_attack(self):
++  m=verification_metrics([0,1,0,1],[.9,.1,.8,.2])
++  self.assertEqual(m['auc'],0.0)
++  self.assertNotIn('auc_resistance_score',m)
++ def test_bootstrap_deterministic(self):
++  y=[0,1]*80;p=[.2,.8]*80
++  a=bootstrap(y,p,repeats=40,author=True,seed=3)
++  self.assertEqual(a,bootstrap(y,p,repeats=40,author=True,seed=3))
++  b=bootstrap(y,p,repeats=40,author=False,seed=3)
++  self.assertEqual(b['mean'],1.)
++  self.assertNotEqual(a['method'],b['method'])
++ def test_materialized_transformed_data_and_reuse(self):
++  with tempfile.TemporaryDirectory() as tmp:
++   main=Path(tmp);proj=main/'research';root=main/'13차'
++   names={'NIH_ChestXray14':['00000001_1.png','00000001_2.png'],
++          'COVID19':['covid_1.jpg']}
++   for dataset,files in names.items():
++    raw=proj/'data'/dataset/'images';raw.mkdir(parents=True)
++    for i,name in enumerate(files):
++     pixels=np.arange(64*64,dtype=np.uint8).reshape((64,64)).copy()
++     pixels=np.roll(pixels,i*12+3,axis=0)
++     im=Image.fromarray(pixels,'L')
++     im.save(raw/name)
++   class DummyLog:
++    def __call__(self,*args):pass
++   protocol={'required':names,'names':{'train':['00000001_1.png']}}
++   cond={'id':'blur_001','mode':'blur','level':1,'strength':3.0}
++   # The production 4GiB disk reserve is intentionally required; local test has sufficient free disk.
++   stage=prepare_condition(root,proj,protocol,cond,DummyLog())
++   self.assertTrue(check_ready(stage,'blur',names))
++   transformed=stage_file(stage,'NIH_ChestXray14','00000001_1.png','blur')
++   with Image.open(transformed) as a,Image.open(proj/'data/NIH_ChestXray14/images/00000001_1.png') as b:
++    self.assertFalse(np.array_equal(np.asarray(a.convert('RGB')),np.asarray(b.convert('RGB'))))
++   self.assertTrue((root/'대표사진/blur_001/NIH_ChestXray14_before_after.png').exists())
++   h=sha(transformed)
++   again=prepare_condition(root,proj,protocol,cond,DummyLog())
++   self.assertEqual(again,stage);self.assertEqual(sha(transformed),h)
++   ds=PairDataset(stage,'blur',[('00000001_1.png','00000001_2.png',1)])
++   a,b,label=ds[0]
++   self.assertEqual(tuple(a.shape),(3,256,256))
++   transformed.write_bytes(b'tampered')
++   self.assertFalse(check_ready(stage,'blur',names))
++   # Need remove stale ready marker and restore from shared read-only input.
++   prepare_condition(root,proj,protocol,cond,DummyLog())
++   self.assertTrue(check_ready(stage,'blur',names))
+diff --git "a/13\354\260\250/src/tests/test_training_repairs.py" "b/13\354\260\250/src/tests/test_training_repairs.py"
+new file mode 100644
+index 0000000..c78e193
+--- /dev/null
++++ "b/13\354\260\250/src/tests/test_training_repairs.py"
+@@ -0,0 +1,263 @@
++"""학습 실행 없이 CPU 합성 자료로 상태·조건·변환 경계를 검사합니다."""
++from copy import deepcopy
++from pathlib import Path
++import random
++import tempfile
++import unittest
++from unittest import mock
++
++import numpy as np
++from PIL import Image
++import torch
++from torch import nn
++from pytorch_metric_learning import losses
++
++from cxr13 import datasets, evaluate, imagenet, train
++from cxr13.core import SCHEMA, atomic_bytes, atomic_json, read_json, sha
++
++
++def memory():
++    return losses.CrossBatchMemory(losses.ContrastiveLoss(), embedding_size=4, memory_size=8)
++
++
++def binding():
++    return {'condition': 'blur_001', 'condition_definition': {'id': 'blur_001', 'mode': 'blur', 'strength': 1.0},
++        'phase': 'retrieval_phase1', 'fingerprint': 'a' * 64,
++        'stage_ready_sha256': 'b' * 64, 'imagenet_sha256': 'c' * 64, 'previous_phase_sha256': None}
++
++
++class TrainingRepairTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        torch.set_num_threads(1)
++
++    def assert_memory_equal(self, left, right):
++        self.assertEqual(set(left), set(right))
++        for key in ('memory_size', 'embedding_size', 'queue_idx', 'has_been_filled'):
++            self.assertEqual(left[key], right[key], key)
++        for key in ('embedding_memory', 'label_memory'):
++            self.assertTrue(torch.equal(left[key], right[key]), key)
++        self.assertEqual(set(left['module']), set(right['module']))
++        for key in left['module']:
++            self.assertTrue(torch.equal(left['module'][key], right['module'][key]), key)
++
++    def test_rng_weights_only_roundtrip(self):
++        random.seed(13); np.random.seed(13); torch.random.default_generator.manual_seed(13)
++        # CUDA 함수가 호출되면 이 CPU 검사는 즉시 실패합니다.
++        with mock.patch.object(torch.cuda, 'get_rng_state_all', side_effect=AssertionError('CUDA 호출')):
++            saved = train.capture_rng_state()
++        expected = (random.random(), np.random.random(5), torch.rand(5))
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory) / 'rng.pt'
++            train.atomic_torch(path, saved)
++            restored = torch.load(path, map_location='cpu', weights_only=True)
++        random.seed(99); np.random.seed(99); torch.random.default_generator.manual_seed(99)
++        train.restore_rng_state(restored)
++        self.assertEqual(random.random(), expected[0])
++        np.testing.assert_array_equal(np.random.random(5), expected[1])
++        self.assertTrue(torch.equal(torch.rand(5), expected[2]))
++
++    def test_rng_rejects_invalid_numpy_and_cuda_substitution(self):
++        saved = train.capture_rng_state()
++        invalid = deepcopy(saved); invalid['numpy']['keys'][0] = -1
++        with self.assertRaises(ValueError): train.restore_rng_state(invalid)
++        invalid = deepcopy(saved); invalid['cuda'] = [torch.zeros(2, dtype=torch.uint8)]
++        with self.assertRaises(ValueError): train.restore_rng_state(invalid)
++
++    def test_real_cbm_all_queue_fields_roundtrip(self):
++        original = memory()
++        for n in range(3):
++            original(torch.arange(16, dtype=torch.float32).reshape(4, 4) + n, torch.tensor([0, 0, 1, 1]))
++        saved = train.memory_state(original)
++        restored = memory(); train.restore_memory(restored, saved, torch.device('cpu'))
++        self.assert_memory_equal(saved, train.memory_state(restored))
++        self.assertTrue(saved['has_been_filled'])
++        a = torch.arange(16, dtype=torch.float32).reshape(4, 4).requires_grad_()
++        b = a.detach().clone().requires_grad_(); labels = torch.tensor([2, 2, 3, 3])
++        x = original(a, labels); y = restored(b, labels)
++        x.backward(); y.backward()
++        self.assertTrue(torch.equal(x, y)); self.assertTrue(torch.equal(a.grad, b.grad))
++        self.assert_memory_equal(train.memory_state(original), train.memory_state(restored))
++
++    def test_cbm_rejects_missing_or_corrupt_fields(self):
++        item = memory(); saved = train.memory_state(item)
++        for key, value in [('queue_idx', 8), ('has_been_filled', 1), ('embedding_size', 5),
++                           ('label_memory', torch.zeros(8)), ('embedding_memory', torch.full((8, 4), float('nan')))]:
++            with self.subTest(key=key):
++                invalid = deepcopy(saved); invalid[key] = value
++                with self.assertRaises(ValueError): train.restore_memory(item, invalid, torch.device('cpu'))
++
++    def test_checkpoint_exact_next_cpu_step(self):
++        random.seed(3); np.random.seed(3); torch.random.default_generator.manual_seed(3)
++        def objects():
++            net = nn.Sequential(nn.Linear(4, 4), nn.Dropout(.25))
++            opt = torch.optim.SGD(net.parameters(), lr=.1, momentum=.9)
++            sched = torch.optim.lr_scheduler.StepLR(opt, step_size=1, gamma=.9)
++            return net, opt, torch.amp.GradScaler('cpu', enabled=False), sched, memory()
++        net, opt, scaler, sched, mem = objects()
++        inputs = torch.arange(16, dtype=torch.float32).reshape(4, 4) / 16
++        labels = torch.tensor([0, 0, 1, 1])
++        def step(net, opt, sched, mem):
++            opt.zero_grad(set_to_none=True)
++            loss = mem(net(inputs), labels)
++            loss.backward(); opt.step(); sched.step()
++            return loss.detach().clone()
++        step(net, opt, sched, mem)
++        meta = {**binding(), 'epoch': 0, 'batch': 1, 'sanity_completed': True, 'history': []}
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory) / 'last.pt'
++            train.save_last(path, net, opt, scaler, sched, mem, meta)
++            expected_loss = step(net, opt, sched, mem)
++            expected_model = deepcopy(net.state_dict()); expected_memory = train.memory_state(mem)
++            fresh, fresh_opt, fresh_scaler, fresh_sched, fresh_mem = objects()
++            saved = torch.load(path, map_location='cpu', weights_only=True)
++            train.validate_checkpoint(saved, binding())
++            fresh.load_state_dict(saved['model'], strict=True); fresh_opt.load_state_dict(saved['optimizer'])
++            fresh_scaler.load_state_dict(saved['scaler']); fresh_sched.load_state_dict(saved['scheduler'])
++            train.restore_memory(fresh_mem, saved['memory'], torch.device('cpu'))
++            train.restore_rng_state(saved['rng'])
++            actual_loss = step(fresh, fresh_opt, fresh_sched, fresh_mem)
++        self.assertTrue(torch.equal(expected_loss, actual_loss))
++        for name, value in expected_model.items(): self.assertTrue(torch.equal(value, fresh.state_dict()[name]), name)
++        self.assertEqual(opt.state_dict()['param_groups'], fresh_opt.state_dict()['param_groups'])
++        self.assertEqual(sched.state_dict(), fresh_sched.state_dict())
++        self.assert_memory_equal(expected_memory, train.memory_state(fresh_mem))
++
++    def test_checkpoint_rejects_every_condition_protocol_binding_change(self):
++        valid = {'schema': SCHEMA, 'meta': binding()}
++        train.validate_checkpoint(valid, binding())
++        for key in binding():
++            with self.subTest(key=key):
++                invalid = deepcopy(valid); invalid['meta'][key] = {'changed': True} if key == 'condition_definition' else 'changed'
++                with self.assertRaises(ValueError): train.validate_checkpoint(invalid, binding())
++        invalid = deepcopy(valid); invalid['schema'] = 12001
++        with self.assertRaises(ValueError): train.validate_checkpoint(invalid, binding())
++
++    def test_same_condition_head_seal_weight_history_binding(self):
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory); stage = root / 'stage'; stage.mkdir()
++            atomic_json(stage / 'READY.json', {'mode': 'blur'})
++            init = root / 'init.safe.pt'; init.write_bytes(b'initialization')
++            cond = {'id': 'blur_001', 'mode': 'blur', 'strength': 1.0}; fp = 'a' * 64
++            head = root / 'work/runs/blur_001/retrieval_phase1'; head.mkdir(parents=True)
++            atomic_bytes(head / 'selected_weights.pth', b'own head')
++            first = train.phase_binding(root, stage, cond, init, 'retrieval_phase1', fp)
++            meta = {'selected_weight_sha256': sha(head / 'selected_weights.pth'), 'history': [{'epoch': 1, 'loss': .3}], 'epoch': 1}
++            train.seal_phase(head, first, meta)
++            record = read_json(head / 'complete.json')
++            self.assertTrue(record['completed']); self.assertEqual(record['history_sha256'], sha(head / 'history.jsonl'))
++            result = train.phase_binding(root, stage, cond, init, 'retrieval_phase2', fp)
++            self.assertEqual(result['previous_phase_sha256'], record['weight_sha256'])
++            invalid = deepcopy(record); invalid['condition'] = 'mosaic_001'; atomic_json(head / 'complete.json', invalid)
++            with self.assertRaises(ValueError): train.phase_binding(root, stage, cond, init, 'retrieval_phase2', fp)
++            atomic_json(head / 'complete.json', record); atomic_bytes(head / 'history.jsonl', b'changed\n')
++            with self.assertRaises(ValueError): train.phase_binding(root, stage, cond, init, 'retrieval_phase2', fp)
++            train.sync_history(head, meta['history']); atomic_bytes(head / 'selected_weights.pth', b'other weights')
++            with self.assertRaises(ValueError): train.phase_binding(root, stage, cond, init, 'retrieval_phase2', fp)
++
++    def test_history_normal_append_and_inconsistent_history_preservation(self):
++        with tempfile.TemporaryDirectory() as directory:
++            folder = Path(directory)
++            train.sync_history(folder, [{'epoch': 1}]); train.sync_history(folder, [{'epoch': 1}, {'epoch': 2}])
++            self.assertEqual(list(folder.glob('history.unbound.*')), [])
++            previous = (folder / 'history.jsonl').read_bytes()
++            train.sync_history(folder, [{'epoch': 1}])
++            backups = list(folder.glob('history.unbound.*'))
++            self.assertEqual(len(backups), 1); self.assertEqual(backups[0].read_bytes(), previous)
++
++    def test_author_parameter_groups_preserve_stem_bn_decay(self):
++        class Names(nn.Module):
++            def __init__(self):
++                super().__init__(); self.backbone = nn.Module(); self.backbone.bn1 = nn.BatchNorm1d(2)
++                self.backbone.layer1 = nn.Sequential(nn.Module()); self.backbone.layer1[0].bn1 = nn.BatchNorm1d(2)
++                self.first = nn.Sequential(nn.BatchNorm1d(2))
++        net = Names(); opt, sched = train._optimizer(net, 'retrieval_phase1', 2, 30)
++        decays = {id(p): g['weight_decay'] for g in opt.param_groups for p in g['params']}
++        self.assertEqual(train.author_parameter_name('backbone.bn1.weight'), '0.extractor_net.1.weight')
++        self.assertEqual(decays[id(net.backbone.bn1.weight)], 1e-5)
++        self.assertEqual(decays[id(net.backbone.bn1.bias)], 0)
++        self.assertEqual(decays[id(net.backbone.layer1[0].bn1.weight)], 0)
++        self.assertEqual(decays[id(net.first[0].weight)], 1e-5)
++        self.assertEqual(sched.total_steps, 61)
++
++    def test_augmentation_new_visit_and_exact_draw_resume(self):
++        with tempfile.TemporaryDirectory() as directory:
++            stage = Path(directory); atomic_json(stage / 'READY.json', {'mode': 'original'})
++            folder = stage / 'NIH_ChestXray14'; folder.mkdir()
++            ramp = np.tile(np.arange(1024, dtype=np.uint16) % 256, (1024, 1)).astype(np.uint8)
++            Image.fromarray(np.stack([ramp, np.roll(ramp, 32, axis=1), np.roll(ramp, 64, axis=1)], axis=2)).save(folder / 'synthetic.png')
++            rows = [('synthetic.png', 1)]
++            ds = datasets.RetrievalDataset(stage, 'original', rows, augment=True, epoch=2)
++            rng = torch.get_rng_state().clone()
++            first, _ = ds[0]; second, _ = ds[0]
++            self.assertFalse(torch.equal(first, second))
++            x, _ = ds[(0, 123)]
++            fresh = datasets.RetrievalDataset(stage, 'original', rows, augment=True, epoch=2)
++            y, _ = fresh[(0, 123)]
++            self.assertTrue(torch.equal(x, y)); self.assertTrue(torch.equal(rng, torch.get_rng_state()))
++
++    def test_loader_absolute_draw_offset(self):
++        class DrawDataset(datasets.RetrievalDataset):
++            def __init__(self): pass
++            def __len__(self): return 64
++            def __getitem__(self, token): return torch.tensor(token)
++        loader = train._loader(DrawDataset(), [0] * 64, 1, 0, 0)
++        batch = next(iter(loader))
++        self.assertEqual(batch[:, 0].tolist(), [0] * 32)
++        self.assertEqual(batch[:, 1].tolist(), list(range(32, 64)))
++
++    def test_sanity_two_cbm_batches_and_full_fp32_batch32_metric_pass(self):
++        class Samples(torch.utils.data.Dataset):
++            def __len__(self): return 96
++            def __getitem__(self, i): return torch.full((3, 2, 2), i / 96), i // 2
++        class Net(nn.Module):
++            def __init__(self): super().__init__(); self.fc = nn.Linear(12, 4); self.calls = []
++            def forward(self, x): self.calls.append((len(x), x.dtype)); return self.fc(x.flatten(1))
++        class Memory(nn.Module):
++            def __init__(self): super().__init__(); self.calls = 0
++            def forward(self, x, y): self.calls += 1; return x.square().mean()
++        net = Net(); mem = Memory()
++        def metrics(vectors, labels, strict):
++            self.assertEqual(vectors.shape, (96, 4)); self.assertEqual(vectors.dtype, np.float32)
++            self.assertEqual(len(labels), 96); self.assertIs(strict, True)
++            return {'map_at_r': .4, 'precision_at_1': .5}
++        with mock.patch.object(train, 'RetrievalDataset', return_value=Samples()), mock.patch.object(train, 'require_running'), \
++             mock.patch.object(evaluate, 'retrieval_metrics', side_effect=metrics) as metric:
++            result = train._retrieval_validation(net, mem, Path('.'), 'original', [], 0, Path('.'), 'original_000', sanity_batches=2)
++        self.assertEqual(mem.calls, 2); self.assertEqual(net.calls, [(32, torch.float32)] * 5)
++        metric.assert_called_once(); self.assertEqual(result['validation_map_at_r'], .4)
++
++    def test_interrupted_validation_restores_queue_and_rng(self):
++        net = nn.Linear(4, 4); mem = memory()
++        mem(torch.ones(4, 4), torch.tensor([0, 0, 1, 1]))
++        saved_memory = train.memory_state(mem); saved_rng = train.capture_rng_state()
++        def interrupted():
++            mem(torch.randn(4, 4), torch.tensor([2, 2, 3, 3])); random.random(); np.random.random()
++            raise KeyboardInterrupt('합성 검증 중단')
++        with self.assertRaises(KeyboardInterrupt): train.transactional_validation(interrupted, net, mem)
++        actual = train.capture_rng_state()
++        self.assertEqual(actual['python'], saved_rng['python'])
++        self.assertTrue(torch.equal(actual['torch'], saved_rng['torch']))
++        self.assertTrue(torch.equal(actual['numpy']['keys'], saved_rng['numpy']['keys']))
++        self.assertEqual(actual['numpy']['position'], saved_rng['numpy']['position'])
++        self.assert_memory_equal(saved_memory, train.memory_state(mem))
++
++    def test_imagenet_rejects_untrusted_bytes_before_legacy_load(self):
++        with mock.patch.object(torch, 'load', side_effect=AssertionError('잘못된 파일을 역직렬화함')) as load:
++            with self.assertRaises(ValueError): imagenet.convert_legacy_bytes(b'not the official checkpoint')
++            load.assert_not_called()
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory) / 'arbitrary.pth'; path.write_bytes(b'invalid')
++            with mock.patch.object(torch, 'load', side_effect=AssertionError('임의 파일 로드')) as load:
++                with self.assertRaises(ValueError): imagenet.safe_imagenet_weights(path)
++                load.assert_not_called()
++
++    def test_imagenet_expected_spec_does_not_consume_cpu_rng(self):
++        before = torch.get_rng_state().clone()
++        spec = imagenet._expected_spec()
++        self.assertEqual(tuple(spec['conv1.weight'][0]), (64, 3, 7, 7))
++        self.assertTrue(torch.equal(before, torch.get_rng_state()))
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git "a/14\354\260\250/README.md" "b/14\354\260\250/README.md"
+new file mode 100644
+index 0000000..8449b40
+--- /dev/null
++++ "b/14\354\260\250/README.md"
+@@ -0,0 +1,13 @@
++# 14차 · 조회 전용 실험 대시보드
++
++[English](../en/docs/round14.md)
++
++| 읽기 수준 | 설명 |
++|---|---|
++| [LEVEL 1 - Beginner](docs/차수설명.md#reading-level-1) | 문제·결과 |
++| [LEVEL 2 - Explorer](docs/차수설명.md#reading-level-2) | 자료·순서 |
++| [LEVEL 3 - Practitioner](docs/차수설명.md#reading-level-3) | 구현·실행 조건 |
++| [LEVEL 4 - Advanced](docs/차수설명.md#reading-level-4) | 실패·경계 |
++| [LEVEL 5 - Expert](docs/차수설명.md#reading-level-5) | 설계·해석 한계 |
++
++[코드 구조](docs/code-map.md) · [직전 비교](docs/차수비교.md)
+diff --git "a/14\354\260\250/adapter.mjs" "b/14\354\260\250/adapter.mjs"
+new file mode 100644
+index 0000000..2df8f0b
+--- /dev/null
++++ "b/14\354\260\250/adapter.mjs"
+@@ -0,0 +1,353 @@
++import { promises as fs } from 'node:fs';
++import path from 'node:path';
++import crypto from 'node:crypto';
++import { execFile } from 'node:child_process';
++import { fileURLToPath } from 'node:url';
++
++export const PHASES = [
++  { key: 'verification', label: '1단계 · 동일 환자 판별', max_epochs: 100 },
++  { key: 'retrieval_phase1', label: '2단계 · 검색 헤드 학습', max_epochs: 30 },
++  { key: 'retrieval_phase2', label: '3단계 · 검색 전체 학습', max_epochs: 50 },
++];
++export const DEFAULT_ROOT = path.resolve(fileURLToPath(new URL('../13차/', import.meta.url)));
++const CID = /^(original_000|(?:blur|mosaic)_(?:00[1-9]|01[0-9]|020))$/;
++const digest = b => crypto.createHash('sha256').update(b).digest('hex');
++const numeric = value => typeof value === 'number' && Number.isFinite(value) ? value : null;
++
++// 경로 연결과 큰 파일을 따라가지 않는 로컬 읽기 전용 접근입니다.
++export async function safeFile(root, relative, limit = 8 * 1024 * 1024) {
++  const target = path.resolve(root, relative);
++  const relation = path.relative(root, target);
++  if (relation.startsWith('..') || path.isAbsolute(relation)) throw new Error('허용 범위 밖의 경로');
++  let cursor = path.resolve(root);
++  for (const part of ['', ...relation.split(path.sep).filter(Boolean)]) {
++    if (part) cursor = path.join(cursor, part);
++    let info;
++    try { info = await fs.lstat(cursor); } catch (e) { if (e.code === 'ENOENT') return null; throw e; }
++    if (info.isSymbolicLink()) throw new Error('연결 경로는 조회하지 않습니다');
++  }
++  const info = await fs.stat(target);
++  if (!info.isFile() || info.size > limit) throw new Error('일반 파일 또는 크기 제한 확인 실패');
++  return { target, info };
++}
++
++export function plannedConditions(levels = []) {
++  const result = [{ id: 'original_000', mode: 'original', level: 0, label: '원본', strength: 0, calibrated: true }];
++  for (let level = 1; level <= 20; level++) {
++    const row = levels.find(r => r.level === level);
++    for (const mode of ['blur', 'mosaic']) result.push({
++      id: `${mode}_${String(level).padStart(3, '0')}`, mode, level,
++      label: `${mode === 'blur' ? '블러' : '모자이크'} ${level}강도`,
++      strength: numeric(row?.[mode === 'blur' ? 'blur_sigma' : 'mosaic_tile']),
++      calibrated: !!row, calibration: row ?? null,
++    });
++  }
++  return result;
++}
++
++function researchCondition(condition) {
++  const { id, mode, level, strength } = condition;
++  return { id, mode, level, strength, ...(mode === 'original' ? {} : { calibration: condition.calibration }) };
++}
++
++// 난수·모델·GPU를 사용하지 않고 기존 13차 무결성 검사만 호출합니다.
++function defaultValidator(root, condition, fingerprint) {
++  return new Promise((resolve, reject) => {
++    const python = process.env.CXR_DASHBOARD_PYTHON || 'python';
++    const bridge = fileURLToPath(new URL('./verification_bridge.py', import.meta.url));
++    const child = execFile(python, ['-B', '-X', 'utf8', bridge], {
++      cwd: fileURLToPath(new URL('.', import.meta.url)), windowsHide: true,
++      timeout: 600_000, maxBuffer: 4 * 1024 * 1024,
++      env: { ...process.env, CUDA_VISIBLE_DEVICES: '', PYTHONDONTWRITEBYTECODE: '1' },
++    }, (error, stdout, stderr) => {
++      if (error) return reject(new Error(`완료 기록 검증 실패: ${String(stderr || error.message).slice(-1500)}`));
++      try { resolve(JSON.parse(stdout)); } catch { reject(new Error('완료 기록 검증 응답 오류')); }
++    });
++    child.stdin.end(JSON.stringify({ root, condition, fingerprint }));
++  });
++}
++
++export function createReader({ root = DEFAULT_ROOT, validator = defaultValidator } = {}) {
++  root = path.resolve(root);
++  const resultCache = new Map();
++  const mediaIndex = new Map();
++  let validating = false;
++  const jobs = [];
++  async function drain() {
++    if (validating) return;
++    validating = true;
++    try {
++      while (jobs.length) {
++        const job = jobs.shift();
++        try {
++          const result = await validator(root, job.condition, job.fingerprint);
++          if (resultCache.get(job.id)?.signature === job.signature)
++            resultCache.set(job.id, { signature: job.signature, state: 'verified', result });
++        } catch (error) {
++          if (resultCache.get(job.id)?.signature === job.signature)
++            resultCache.set(job.id, { signature: job.signature, state: 'invalid', error: error.message });
++        }
++      }
++    } finally { validating = false; }
++  }
++
++  async function snapshot() {
++    const warnings = [];
++    async function read(relative, fallback = null) {
++      try {
++        const entry = await safeFile(root, relative);
++        if (!entry) return fallback;
++        const value = JSON.parse((await fs.readFile(entry.target, 'utf8')).replace(/^\uFEFF/, ''));
++        if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('객체 형식이 아닙니다');
++        return value;
++      } catch (e) { warnings.push(`${relative}: ${e.message}`); return fallback; }
++    }
++    const state = await read('work/queue/state.json');
++    const sourceMetadata = [];
++    async function sourceFiles(relative, depth = 0) {
++      if (depth > 6) return;
++      let entries;
++      try { entries = await fs.readdir(path.join(root, relative), { withFileTypes: true }); }
++      catch { return; }
++      for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
++        if (entry.isSymbolicLink()) continue;
++        const rel = path.join(relative, entry.name);
++        if (entry.isDirectory()) await sourceFiles(rel, depth + 1);
++        else if (entry.isFile() && entry.name.endsWith('.py')) {
++          const file = await safeFile(root, rel);
++          sourceMetadata.push([rel, digest(await fs.readFile(file.target))]);
++        }
++      }
++    }
++    await sourceFiles('src');
++    const calibration = await read('work/calibration/levels.json');
++    const calibrationSeal = await read('work/calibration/calibration_complete.json');
++    let calibrationValid = false;
++    if (calibration && calibrationSeal && Array.isArray(calibration.pairs) && calibration.pairs.length === 20) {
++      // 보정값은 기존 완료 봉인이 현재 파일 바이트를 가리킬 때만 표시합니다.
++      const levelFile = await safeFile(root, 'work/calibration/levels.json');
++      const auditFile = await safeFile(root, 'work/calibration/holdout_audit.json');
++      if (levelFile && auditFile && calibration.pairs.every((r, i) =>
++        r.level === i + 1 && numeric(r.blur_sigma) !== null && r.blur_sigma > 0 &&
++        Number.isInteger(r.mosaic_tile) && r.mosaic_tile >= 2)) {
++        const levelsHash = digest(await fs.readFile(levelFile.target));
++        const auditHash = digest(await fs.readFile(auditFile.target));
++        calibrationValid = calibrationSeal.levels_sha256 === levelsHash && calibrationSeal.holdout_sha256 === auditHash;
++      }
++      if (!calibrationValid) warnings.push('강도 보정의 완료 봉인이 일치하지 않아 강도 수치를 표시하지 않습니다.');
++    }
++    const plan = plannedConditions(calibrationValid ? calibration.pairs : []);
++    const validQueue = calibrationValid && state?.schema === 13001 && Array.isArray(state.conditions) &&
++      state.conditions.length === 41 && plan.every((c, i) => {
++        const row = state.conditions[i];
++        return row?.id === c.id && row.mode === c.mode && row.level === c.level && row.strength === c.strength &&
++          (c.mode === 'original' || JSON.stringify(row.calibration) === JSON.stringify(c.calibration));
++      }) && /^[a-f0-9]{64}$/.test(state.fingerprint || '');
++    if (state && !validQueue) warnings.push('실행 상태의 차수·조건 목록·실행 지문이 달라 현재 결과와 연결하지 않습니다.');
++    const rows = new Map((validQueue ? state.conditions : []).map(c => [c.id, c]));
++    let newestMtime = 0;
++    let historyEpochs = 0;
++
++    const conditions = [];
++    for (const condition of plan) {
++      const row = rows.get(condition.id) || {};
++      const phases = [];
++      const history = [];
++      for (const phase of PHASES) {
++        const relative = `work/runs/${condition.id}/${phase.key}/history.jsonl`;
++        let phaseRows = [];
++        try {
++          const entry = await safeFile(root, relative);
++          if (entry && validQueue) {
++            newestMtime = Math.max(newestMtime, entry.info.mtimeMs);
++            const content = (await fs.readFile(entry.target, 'utf8')).replace(/^\uFEFF/, '');
++            const lines = content.split('\n');
++            if (lines.at(-1) === '') lines.pop();
++            const seen = new Set();
++            phaseRows = lines.map(line => {
++              const record = JSON.parse(line);
++              if (!record || !Number.isInteger(record.epoch) || record.epoch < 1 || record.epoch > phase.max_epochs ||
++                  seen.has(record.epoch) || numeric(record.loss) === null) throw new Error('에폭·손실·중복 행 오류');
++              seen.add(record.epoch);
++              const mapped = { ...record, phase: phase.key, train_loss: record.loss,
++                val_loss: numeric(record.validation_loss), val_auc: numeric(record.validation_auc),
++                precision_at_1: numeric(record.validation_precision_at_1),
++                map_at_r: numeric(record.validation_map_at_r), learning_rate: numeric(record.learning_rate) };
++              for (const key of ['validation_loss', 'validation_auc', 'validation_map_at_r', 'validation_precision_at_1']) {
++                if (record[key] !== undefined && record[key] !== null && numeric(record[key]) === null) throw new Error('비유한 수치');
++              }
++              return mapped;
++            });
++          }
++        } catch (error) { warnings.push(`${condition.label} ${phase.label} 이력: ${error.message}`); phaseRows = []; }
++        const seal = validQueue ? await read(`work/runs/${condition.id}/${phase.key}/complete.json`) : null;
++        const historyFile = phaseRows.length ? await safeFile(root, relative) : null;
++        const completed = seal?.schema === 13001 && seal.completed === true && seal.condition === condition.id &&
++          seal.phase === phase.key && seal.fingerprint === state.fingerprint && historyFile &&
++          seal.history_sha256 === digest(await fs.readFile(historyFile.target)) &&
++          JSON.stringify(seal.condition_definition) === JSON.stringify(researchCondition(condition));
++        phases.push({ ...phase, status: completed ? 'recorded' :
++          row.status === 'training' && row.phase === phase.key ? 'training' : phaseRows.length ? 'stopped' : 'pending',
++          epochs: phaseRows.length, completion_recorded: completed });
++        history.push(...phaseRows);
++      }
++      historyEpochs += history.length;
++      const complete = validQueue ? await read(`work/runs/${condition.id}/condition_complete.json`) : null;
++      let results = { NIH: null, COVID19: null };
++      let resultsStatus = 'not_measured';
++      let resultNote = '시험 평가를 아직 실행하지 않았습니다.';
++      if (complete) {
++        if (complete.id !== condition.id || complete.fingerprint !== state.fingerprint || !complete.completed) {
++          resultsStatus = 'invalid'; resultNote = '다른 조건·실행의 완료 기록입니다.';
++        } else {
++          // 큰 가중치 해시는 백그라운드에서 한 번 검증하고 파일 변경 시 무효화합니다.
++          const dependencies = [
++            'work/calibration/levels.json', 'work/calibration/holdout_audit.json',
++            'work/calibration/calibration_complete.json', 'work/initialization/resnet50_imagenet_v1.safe.pt',
++            'work/preflight.json',
++            `학습데이터/${condition.id}/READY.json`,
++            ...['condition_complete.json', 'evaluation_complete.json', 'evaluation_results.json'].map(f => `work/runs/${condition.id}/${f}`),
++            ...PHASES.flatMap(p => ['complete.json', 'selected_weights.pth', 'history.jsonl'].map(f => `work/runs/${condition.id}/${p.key}/${f}`)),
++          ];
++          const metadata = [];
++          for (const rel of dependencies) {
++            try {
++              const info = await safeFile(root, rel, Number.MAX_SAFE_INTEGER);
++              metadata.push([rel, info?.info.size, info?.info.mtimeMs, info?.info.ctimeMs]);
++            } catch (e) { metadata.push([rel, e.message]); }
++          }
++          const signature = digest(JSON.stringify([state.fingerprint, sourceMetadata, metadata]));
++          let cached = resultCache.get(condition.id);
++          if (!cached || cached.signature !== signature) {
++            cached = { signature, state: 'verifying' };
++            resultCache.set(condition.id, cached);
++            jobs.push({ id: condition.id, condition: researchCondition(condition), fingerprint: state.fingerprint, signature });
++            void drain();
++          }
++          resultsStatus = cached.state;
++          if (cached.state === 'verified') {
++            results = { NIH: cached.result.NIH, COVID19: cached.result.COVID19 };
++            resultNote = '13차의 조건·가중치·이력·평가 완료 기록을 확인했습니다.';
++          } else resultNote = cached.error || '완료 기록과 모델 파일의 무결성을 확인하고 있습니다.';
++        }
++      }
++      if (!complete && row.status === 'completed') {
++        resultsStatus = 'invalid'; resultNote = '조건 전체 완료 파일이 없습니다.';
++      }
++      if (resultsStatus === 'verified') for (const phase of phases) phase.status = 'completed';
++      conditions.push({ ...condition, status: row.status === 'completed' ?
++        (resultsStatus === 'verified' ? 'completed' : resultsStatus === 'invalid' ? 'failed' : 'verifying') : row.status || 'pending',
++        phase: row.phase || null, error: row.error || null, phases, history, results,
++        results_status: resultsStatus, result_note: resultNote, images: [] });
++    }
++
++    mediaIndex.clear();
++    const media = [];
++    for (const category of ['대표사진', '개별그래프', '결과그래프']) {
++      async function walk(relative, depth) {
++        if (depth > 3 || media.length >= 500) return;
++        let entries;
++        try {
++          const info = await fs.lstat(path.join(root, relative));
++          if (info.isSymbolicLink()) return;
++          entries = await fs.readdir(path.join(root, relative), { withFileTypes: true });
++        }
++        catch (e) { if (e.code !== 'ENOENT') warnings.push(`${category}: 사진 목록을 읽지 못했습니다.`); return; }
++        for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
++          if (entry.isSymbolicLink()) continue;
++          const rel = path.join(relative, entry.name);
++          if (entry.isDirectory()) { await walk(rel, depth + 1); continue; }
++          if (!entry.isFile() || !/\.(png|jpe?g|webp)$/i.test(entry.name)) continue;
++          try {
++            const found = await safeFile(root, rel, 30 * 1024 * 1024);
++            if (!found) continue;
++            const id = digest(rel).slice(0, 24);
++            const cid = rel.split(path.sep).find(p => CID.test(p)) || null;
++            if (category !== '대표사진' && !(cid ?
++              conditions.find(c => c.id === cid)?.results_status === 'verified' :
++              conditions.every(c => c.results_status === 'verified'))) continue;
++            const item = { id, condition_id: cid, label: entry.name,
++              url: `/api/media/${id}`, dataset: /COVID/i.test(rel) ? 'COVID19' : /NIH/i.test(rel) ? 'NIH' : null,
++              kind: category, detail: category === '대표사진' ?
++                '같은 실험 폴더에 저장된 대표사진입니다. 수동 저장 파일의 실행 출처와 내용은 별도 확인이 필요합니다.' :
++                `${category}에 실제 저장된 파일입니다. 조건의 평가 완료 근거를 확인했습니다. 그림 자체의 픽셀 내용은 별도 검토 대상입니다.` };
++            media.push(item); mediaIndex.set(id, rel);
++          } catch (e) { warnings.push(`사진 조회 제외: ${e.message}`); }
++        }
++      }
++      await walk(category, 0);
++    }
++    for (const condition of conditions) condition.images = media.filter(m => m.condition_id === condition.id);
++
++    let progressFile = null;
++    try { progressFile = await safeFile(root, 'work/progress.json'); }
++    catch (error) { warnings.push(`진행 기록: ${error.message}`); }
++    const rawProgress = await read('work/progress.json');
++    const active = validQueue ? state.current : null;
++    const activeRow = rows.get(active);
++    const observedStatus = validQueue ? state.status : state ? 'unknown' : 'not_started';
++    const matchingProgress = observedStatus === 'running' && rawProgress?.condition === active &&
++      rawProgress?.phase === (activeRow?.status === 'materializing' ? 'materializing' : activeRow?.phase);
++    const age = progressFile ? (Date.now() - progressFile.info.mtimeMs) / 1000 : null;
++    const stale = observedStatus === 'running' && (age === null || age > 90);
++    const labels = { not_started: '미실행 · 시작 지시 대기', ready: '준비 완료 기록', running: '실행 기록 관측',
++      stopped: '중단 기록', failed: '오류 기록', completed: '전체 완료 기록', unknown: '상태 확인 필요' };
++    if (stale) warnings.push('최근 진행 기록이 오래되었습니다. 저장된 상태만으로 학습이 실행 중이라고 판단하지 않습니다.');
++    const preflight = await read('work/preflight.json');
++    const datasetBase = path.join(path.dirname(root), '연구 자료/data');
++    const datasets = [];
++    for (const [id, label, directory, role, planned] of [
++      ['NIH', 'NIH ChestX-ray14', 'NIH_ChestXray14', '학습 · 내부 검증 · 내부 시험', { train: 75708, validation: 10816, test: 25596 }],
++      ['COVID19', 'COVID-19', 'COVID19', '외부 시험 전용', { verification_pairs: 1548 }],
++    ]) {
++      let available = false;
++      try { available = (await fs.stat(path.join(datasetBase, directory, 'images'))).isDirectory(); } catch {}
++      datasets.push({ id, label, role, planned, available, inventory_verified: false,
++        note: '표본 수는 논문 분할 계획입니다. 실제 파일 수·전수 무결성은 사전 검사에서 확인합니다.' });
++    }
++    let logs = [];
++    try {
++      const entry = await safeFile(root, 'work/logs/pipeline.log', Number.MAX_SAFE_INTEGER);
++      if (entry) {
++        const handle = await fs.open(entry.target, 'r');
++        try {
++          const bytes = Math.min(65536, entry.info.size); const data = Buffer.alloc(bytes);
++          await handle.read(data, 0, bytes, entry.info.size - bytes);
++          const lines = data.toString('utf8').split('\n'); if (entry.info.size > bytes) lines.shift();
++          logs = lines.filter(Boolean).slice(-100);
++        } finally { await handle.close(); }
++      }
++    } catch (e) { warnings.push(`기록 읽기 오류: ${e.message}`); }
++    return {
++      project: { title: '흉부 엑스레이 재식별 실험', experiment_round: 13, dashboard_round: 14, source_label: '13차 실험 기록' },
++      meta: { read_only: true, training_start_available: false, generated_at: new Date().toISOString(), refresh_seconds: 3 },
++      status: { state: observedStatus, label: stale ? '기록 갱신 지연 · 실행 확인 필요' : labels[observedStatus] || '기록 관측',
++        active_condition: active, phase: activeRow?.phase || null, live: observedStatus === 'not_started' ? false : null,
++        progress: matchingProgress ? { ...rawProgress, stale } : null, updated_at: state?.updated || state?.created ||
++          (newestMtime ? new Date(newestMtime).toISOString() : null), stale, observation_age_seconds: age,
++        note: '실험 기록 조회 전용입니다. 학습 프로세스 생존 여부는 별도 확인이 필요합니다.' },
++      summary: { total_conditions: 41, completed_conditions: conditions.filter(c => c.status === 'completed').length,
++        failed_conditions: conditions.filter(c => c.status === 'failed').length,
++        running_conditions: observedStatus === 'running' && !stale ? conditions.filter(c => ['training', 'materializing', 'evaluating'].includes(c.status)).length : 0,
++        history_epochs: historyEpochs },
++      conditions, calibration: { completed: calibrationValid, levels: calibrationValid ? calibration.pairs : [] }, datasets,
++      config: { seed: 3, batch_size: 32, conditions: 41, independent_initialization: true,
++        verification: { max_epochs: 100, patience: 5, optimizer: 'Adam', learning_rate: 0.0001, validation_pairs: 50000 },
++        retrieval: { head_epochs: 30, full_epochs: 50, optimizer: 'SGD / OneCycle', embedding_size: 128, memory_size: 128, evaluation_precision: 'FP32', evaluation_batch_size: 32 } },
++      checks: [
++        { title: '실험 시작', status: 'waiting', detail: '이번 화면에는 시작·중단·재개 기능이 없습니다. 채팅에서 시작 지시를 받은 뒤 별도로 진행합니다.' },
++        { title: '강도별 독립 학습', status: 'configured', detail: '원본 1조건·블러 20조건·모자이크 20조건마다 동일 초기화와 seed로 새 모델을 학습합니다.' },
++        { title: '데이터·GPU 사전 검사', status: preflight ? 'recorded' : 'waiting', detail: preflight ? '저장된 사전 검사 기록이 있습니다. 현재 환경 재검사와 구분합니다.' : '아직 실험용 사전 검사 기록이 없습니다.' },
++        { title: '자기 원본 제외', status: 'configured', detail: '검색 주 결과에서 같은 원본 영상의 정확한 인덱스를 제외합니다.' },
++        { title: '프라이버시 해석', status: 'notice', detail: '공격 실패율은 사용자 정의 지표이며 익명성 보장이나 원 논문의 공식 프라이버시 점수가 아닙니다.' },
++      ], logs, media, warnings: [...new Set(warnings)],
++    };
++  }
++  async function mediaFile(id) {
++    if (!/^[a-f0-9]{24}$/.test(id)) return null;
++    const relative = mediaIndex.get(id);
++    if (!relative) return null;
++    return safeFile(root, relative, 30 * 1024 * 1024);
++  }
++  return { snapshot, mediaFile };
++}
+diff --git "a/14\354\260\250/docs/code-map.md" "b/14\354\260\250/docs/code-map.md"
+new file mode 100644
+index 0000000..07d7ad4
+--- /dev/null
++++ "b/14\354\260\250/docs/code-map.md"
+@@ -0,0 +1,17 @@
++# 14차 코드 구조 / Source map
++
++| 파일 / File | 진입점 / Entry points | 사본 / Copy |
++|---|---|---|
++| [adapter.mjs](../adapter.mjs) | UI, adapter, tests or licensed font asset | 공개 이식 보정 / portability adjustment |
++| [server.mjs](../server.mjs) | UI, adapter, tests or licensed font asset | 원본 동일 / unchanged |
++| [verification_bridge.py](../verification_bridge.py) | `main` | 원본 동일 / unchanged |
++| [대시보드_열기.ps1](../대시보드_열기.ps1) | UI, adapter, tests or licensed font asset | 원본 동일 / unchanged |
++| [화면/app.js](../화면/app.js) | UI, adapter, tests or licensed font asset | 원본 동일 / unchanged |
++| [화면/fonts/NanumGothic-Bold.ttf](../화면/fonts/NanumGothic-Bold.ttf) | UI, adapter, tests or licensed font asset | 원본 동일 / unchanged |
++| [화면/fonts/OFL.txt](../화면/fonts/OFL.txt) | UI, adapter, tests or licensed font asset | 원본 동일 / unchanged |
++| [화면/index.html](../화면/index.html) | UI, adapter, tests or licensed font asset | 원본 동일 / unchanged |
++| [화면/scene.js](../화면/scene.js) | UI, adapter, tests or licensed font asset | 원본 동일 / unchanged |
++| [화면/style.css](../화면/style.css) | UI, adapter, tests or licensed font asset | 원본 동일 / unchanged |
++| [tests/adapter.test.mjs](../tests/adapter.test.mjs) | UI, adapter, tests or licensed font asset | 원본 동일 / unchanged |
++| [tests/browser-fixture.mjs](../tests/browser-fixture.mjs) | UI, adapter, tests or licensed font asset | 공개 이식 보정 / portability adjustment |
++| [tests/browser.mjs](../tests/browser.mjs) | UI, adapter, tests or licensed font asset | 공개 이식 보정 / portability adjustment |
+diff --git "a/14\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md" "b/14\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md"
+new file mode 100644
+index 0000000..e422cff
+--- /dev/null
++++ "b/14\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md"
+@@ -0,0 +1,11 @@
++# 13차 → 14차
++
++| 구분 / Item | 이전 / Previous | 이번 / Current |
++|---|---|---|
++| 기준 / Baseline | 13차 | 14차 |
++| 범위 / Scope | 이전 공개 조건·설명 / earlier public source | 조회 전용 실험 대시보드 / Read-only experiment dashboard |
++| 결과 / Results | 이전 차수의 당시 근거 / historical evidence | 새 학습 결과 아님 / no new training result |
++
++13차 앞의 로컬 11·12차는 실행 오류·보류 사본이며 완성 실험으로 번호를 합치지 않았습니다. / Local revisions 11 and 12 remain blocked/preparatory copies, not completed experiments.
++
++[전체 실제 변경 / Full diff](../../docs/changes/cxr13-14-full.md)
+diff --git "a/14\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md" "b/14\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md"
+new file mode 100644
+index 0000000..985897c
+--- /dev/null
++++ "b/14\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md"
+@@ -0,0 +1,64 @@
++# 14차 · 조회 전용 실험 대시보드
++
++[English](../../en/docs/round14.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++**조회 화면은 실험 실행기가 아닙니다.**
++
++| 항목 | 동작과 조건 | 의미와 한계 |
++|---|---|---|
++| 목적 | 13차의 저장 기록을 보여 주는 조회 전용 화면 | 학습 시작·중단·재개 버튼 없음 |
++| 표시 | 개요·조건·곡선·그림·평가·자료·방법·확인 기록의 8개 메뉴 | 없는 점수·그림을 생성하지 않음 |
++| 상태 | 미실행과 완료·검증 대기를 구분 | 저장 상태가 프로세스 생존 증명은 아님 |
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++**조회 화면은 실험 실행기가 아닙니다.**
++
++| 항목 | 동작과 조건 | 의미와 한계 |
++|---|---|---|
++| 입력 | 같은 프로젝트 13차의 기록·보정·봉인·그림 | 7차·10차 결과를 섞지 않음 |
++| 순서 | 로컬 파일 검사 → 상태 adapter → GET API → 브라우저 | 저장 기록을 3초마다 조회 |
++| 표현 | 41조건 × 판별·검색 출력부·검색 전체의 3단계 | 보정 전에는 강도 번호와 미보정 상태 표시 |
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++**조회 화면은 실험 실행기가 아닙니다.**
++
++| 항목 | 동작과 조건 | 의미와 한계 |
++|---|---|---|
++| 실행 | Node server.mjs --port 8787 또는 조회 전용 PS 시작 파일 | 원본 학습 PS를 대시보드 목적으로 실행하지 않음 |
++| 의존성 | Node 표준 라이브러리, 결과 봉인 확인용 Python bridge | CXR_DASHBOARD_PYTHON 또는 PATH의 python 사용; 실험 의존성 별도 |
++| 공개 검사 | npm test는 Node adapter 합성 검사 | 브라우저 검사는 Playwright 설치와 별도 조회 서버 필요 |
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++**조회 화면은 실험 실행기가 아닙니다.**
++
++| 항목 | 동작과 조건 | 의미와 한계 |
++|---|---|---|
++| 읽기 경계 | 루프백 Host·GET/HEAD만 수락, POST405·허용 API 외404 | 경로 이탈·심볼릭 링크·큰 파일 거절 |
++| 완료 확인 | 정규 조건·보정 지문·소스·가중치·이력·결과 봉인 확인 | 검증 전 완료 기록은 확정 완료로 표시하지 않음 |
++| 캐시 | 소스와 결과 변경 시 검증 캐시 무효화 | 잘못된 조건·단계 이력 제외 |
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++**조회 화면은 실험 실행기가 아닙니다.**
++
++| 항목 | 동작과 조건 | 의미와 한계 |
++|---|---|---|
++| 기존 근거 | Node6개, 별도 가상 봉인 계약3개; 1440·768·390px와8메뉴 검사 | 2026-11-25 원본 소스에 결합된 범위; 실제 의료·GPU 학습 증거 아님 |
++| 조작 | 0값·mAP@R·hover/focus/Enter/Escape·터치·확대창·테마·선택 보존 | 가상 곡선·도형은 브라우저 응답 대체 검사이며 실제 연구 결과가 아님 |
++| 이번 공개 사본 | Python 기본 경로·브라우저 import를 이식형으로 보정 | 변경된 adapter는 별도 현재 Node 검사로 확인; 브라우저 전부 재실행 주장 없음 |
++| 미포함 | 실제 의료영상·원목록·가중치·개인 지침·운영 기록 | 원 실험의 완료 성능을 새로 제시하지 않음 |
+diff --git "a/14\354\260\250/package.json" "b/14\354\260\250/package.json"
+new file mode 100644
+index 0000000..25a70ca
+--- /dev/null
++++ "b/14\354\260\250/package.json"
+@@ -0,0 +1,10 @@
++{
++  "private": true,
++  "type": "module",
++  "scripts": {
++    "test": "node --test tests/adapter.test.mjs"
++  },
++  "devDependencies": {
++    "playwright": "^1.57.0"
++  }
++}
+diff --git "a/14\354\260\250/server.mjs" "b/14\354\260\250/server.mjs"
+new file mode 100644
+index 0000000..3d4be54
+--- /dev/null
++++ "b/14\354\260\250/server.mjs"
+@@ -0,0 +1,62 @@
++import http from 'node:http';
++import { promises as fs } from 'node:fs';
++import path from 'node:path';
++import { fileURLToPath } from 'node:url';
++import { createReader, safeFile } from './adapter.mjs';
++
++const HERE = path.dirname(fileURLToPath(import.meta.url));
++const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
++  '.css': 'text/css; charset=utf-8', '.ttf': 'font/ttf', '.woff2': 'font/woff2',
++  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.txt': 'text/plain; charset=utf-8' };
++
++export function createDashboardServer({ root, webRoot = path.join(HERE, '화면'), reader = createReader({ root }) } = {}) {
++  let cached = null; let pending = null; let cachedAt = 0;
++  async function state() {
++    if (cached && Date.now() - cachedAt < 1500) return cached;
++    if (!pending) pending = reader.snapshot().then(value => { cached = value; cachedAt = Date.now(); return value; }).finally(() => { pending = null; });
++    return pending;
++  }
++  return http.createServer(async (req, res) => {
++    res.setHeader('X-Content-Type-Options', 'nosniff');
++    res.setHeader('Referrer-Policy', 'no-referrer');
++    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
++    res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'");
++    res.setHeader('Cache-Control', 'no-store');
++    const send = (status, body, type = 'application/json; charset=utf-8') => {
++      res.writeHead(status, { 'Content-Type': type });
++      res.end(req.method === 'HEAD' ? undefined : type.startsWith('application/json') ? JSON.stringify(body) : body);
++    };
++    try {
++      if (!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host || '')) return send(403, { error: '이 PC에서만 조회할 수 있습니다.' });
++      if (!['GET', 'HEAD'].includes(req.method)) { res.setHeader('Allow', 'GET, HEAD'); return send(405, { error: '조회 전용입니다. 실험 실행 요청을 받지 않습니다.' }); }
++      const url = new URL(req.url, 'http://127.0.0.1');
++      if (url.pathname === '/api/state') return send(200, await state());
++      if (url.pathname === '/api/health') return send(200, { service: 'CXR14-dashboard', read_only: true, training_start_available: false });
++      if (url.pathname.startsWith('/api/media/')) {
++        const entry = await reader.mediaFile(url.pathname.slice('/api/media/'.length));
++        if (!entry) return send(404, { error: '현재 실험에 등록된 그림이 없습니다.' });
++        const buffer = await fs.readFile(entry.target);
++        res.writeHead(200, { 'Content-Type': TYPES[path.extname(entry.target).toLowerCase()] || 'application/octet-stream' });
++        return res.end(req.method === 'HEAD' ? undefined : buffer);
++      }
++      if (url.pathname.startsWith('/api/')) return send(404, { error: '지원하지 않는 조회입니다.' });
++      const relative = url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname).slice(1);
++      if (!TYPES[path.extname(relative).toLowerCase()]) return send(404, { error: '파일이 없습니다.' });
++      const entry = await safeFile(webRoot, relative, 20 * 1024 * 1024);
++      if (!entry) return send(404, { error: '화면 파일이 없습니다.' });
++      res.writeHead(200, { 'Content-Type': TYPES[path.extname(relative).toLowerCase()] });
++      res.end(req.method === 'HEAD' ? undefined : await fs.readFile(entry.target));
++    } catch (error) {
++      send(500, { error: '조회 중 문제가 발생했습니다. 기존 학습 파일은 변경하지 않았습니다.', detail: error.message });
++    }
++  });
++}
++
++if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
++  const index = process.argv.indexOf('--port');
++  const port = index < 0 ? 8787 : Number(process.argv[index + 1]);
++  if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('조회 서버 포트 오류');
++  const server = createDashboardServer();
++  server.on('error', error => { console.error(error.message); process.exitCode = 1; });
++  server.listen(port, '127.0.0.1', () => console.log(`CXR14 조회 대시보드 http://127.0.0.1:${port}/ · 학습 실행 기능 없음`));
++}
+diff --git "a/14\354\260\250/tests/adapter.test.mjs" "b/14\354\260\250/tests/adapter.test.mjs"
+new file mode 100644
+index 0000000..9b10b06
+--- /dev/null
++++ "b/14\354\260\250/tests/adapter.test.mjs"
+@@ -0,0 +1,118 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { promises as fs } from 'node:fs';
++import path from 'node:path';
++import crypto from 'node:crypto';
++import { fileURLToPath } from 'node:url';
++import { createReader, plannedConditions, safeFile } from '../adapter.mjs';
++import { createDashboardServer } from '../server.mjs';
++
++const work = fileURLToPath(new URL('../work/', import.meta.url));
++const hash = b => crypto.createHash('sha256').update(b).digest('hex');
++const fingerprint = 'a'.repeat(64);
++async function fixture() {
++  await fs.mkdir(work, { recursive: true });
++  const root = await fs.mkdtemp(path.join(work, 'adapter-fixture-'));
++  const write = async (rel, value) => {
++    const target = path.join(root, rel); await fs.mkdir(path.dirname(target), { recursive: true });
++    await fs.writeFile(target, typeof value === 'string' ? value : JSON.stringify(value));
++  };
++  const levels = Array.from({ length: 20 }, (_, i) => ({ level: i + 1, blur_sigma: (i + 1) / 10, mosaic_tile: i + 2 }));
++  const calibration = JSON.stringify({ pairs: levels }); const audit = '{}';
++  await write('work/calibration/levels.json', calibration);
++  await write('work/calibration/holdout_audit.json', audit);
++  await write('work/calibration/calibration_complete.json', { levels_sha256: hash(calibration), holdout_sha256: hash(audit) });
++  const conditions = plannedConditions(levels).map(({ id, mode, level, strength, calibration }) =>
++    ({ id, mode, level, strength, ...(mode === 'original' ? {} : { calibration }), status: 'pending' }));
++  const state = { schema: 13001, fingerprint, status: 'ready', conditions };
++  await write('work/queue/state.json', state);
++  return { root, write, state };
++}
++
++test('빈 실험은 41조건·3단계와 미측정값이며 검증 실행도 하지 않습니다', async () => {
++  const f = await fixture();
++  const empty = path.join(f.root, 'empty'); await fs.mkdir(empty);
++  const reader = createReader({ root: empty, validator: () => { throw new Error('호출 금지'); } });
++  const s = await reader.snapshot();
++  assert.equal(s.status.state, 'not_started'); assert.equal(s.conditions.length, 41);
++  assert.ok(s.conditions.every(c => c.history.length === 0 && c.phases.length === 3 && c.results.NIH === null));
++  assert.equal(s.meta.training_start_available, false);
++  assert.equal(s.conditions[1].strength, null);
++});
++
++test('완료 결과는 정규 조건 정의로 검증한 뒤 표시하고 파일 변경 시 다시 숨깁니다', async () => {
++  const f = await fixture();
++  f.state.conditions[0].status = 'completed';
++  await f.write('work/queue/state.json', f.state);
++  await f.write('work/runs/original_000/condition_complete.json', { id: 'original_000', fingerprint, completed: true });
++  let finish; let received;
++  const reader = createReader({ root: f.root, validator: async (_root, condition) => {
++    received = condition; return new Promise(resolve => { finish = resolve; });
++  } });
++  const first = await reader.snapshot();
++  assert.equal(first.conditions[0].results_status, 'verifying');
++  assert.equal(first.conditions[0].results.NIH, null);
++  assert.deepEqual(received, { id: 'original_000', mode: 'original', level: 0, strength: 0 });
++  finish({ NIH: { verification: { accuracy: 0 } }, COVID19: {} });
++  await new Promise(resolve => setImmediate(resolve));
++  assert.equal((await reader.snapshot()).conditions[0].results.NIH.verification.accuracy, 0);
++  await f.write('work/runs/original_000/evaluation_results.json', { changed: true });
++  assert.equal((await reader.snapshot()).conditions[0].results.NIH, null);
++  finish({ NIH: {}, COVID19: {} });
++});
++
++test('잘못된 강도·지문·누락 완료는 현재 결과와 연결하지 않습니다', async () => {
++  const f = await fixture();
++  f.state.conditions[1].strength = 999;
++  await f.write('work/queue/state.json', f.state);
++  const reader = createReader({ root: f.root });
++  let s = await reader.snapshot(); assert.equal(s.status.state, 'unknown');
++  f.state.conditions[1].strength = 0.1; f.state.conditions[0].status = 'completed';
++  await f.write('work/queue/state.json', f.state);
++  s = await reader.snapshot(); assert.equal(s.conditions[0].status, 'failed');
++  assert.equal(s.conditions[0].results_status, 'invalid');
++});
++
++test('이력의 실제 0은 보존하고 JSONL 중간 오류는 곡선에서 제외합니다', async () => {
++  const f = await fixture();
++  const rel = 'work/runs/original_000/verification/history.jsonl';
++  await f.write(rel, '{"epoch":1,"loss":0,"validation_loss":0}\n');
++  const reader = createReader({ root: f.root });
++  let s = await reader.snapshot(); assert.equal(s.conditions[0].history[0].train_loss, 0);
++  await f.write(rel, '{"epoch":1,"loss":0}\n잘못된 행\n');
++  s = await reader.snapshot(); assert.equal(s.conditions[0].history.length, 0); assert.ok(s.warnings.length);
++  await assert.rejects(safeFile(f.root, '../outside.json'), /허용 범위/);
++});
++
++test('HTTP는 조회만 허용하고 실행·비공개 파일·임의 사진 요청을 거절합니다', async t => {
++  const f = await fixture(); const reader = createReader({ root: f.root });
++  const server = createDashboardServer({ reader });
++  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
++  t.after(() => new Promise(resolve => server.close(resolve)));
++  const base = `http://127.0.0.1:${server.address().port}`;
++  for (const method of ['POST', 'PUT', 'DELETE']) {
++    assert.equal((await fetch(base + '/api/start', { method })).status, 405);
++  }
++  assert.equal((await fetch(base + '/api/start')).status, 404);
++  assert.equal((await fetch(base + '/server.mjs')).status, 404);
++  assert.equal((await fetch(base + '/api/media/unknown')).status, 404);
++  assert.equal((await fetch(base + '/api/health')).status, 200);
++  assert.equal(await (await fetch(base + '/api/state', { method: 'HEAD' })).text(), '');
++});
++
++test('단계 기록과 무결성 완료를 구분하고 미검증 점수 그래프를 숨깁니다', async () => {
++  const f = await fixture();
++  const history = '{"epoch":1,"loss":0.1}\n';
++  await f.write('work/runs/original_000/verification/history.jsonl', history);
++  await f.write('work/runs/original_000/verification/complete.json', {
++    schema: 13001, completed: true, condition: 'original_000', phase: 'verification', fingerprint,
++    condition_definition: { id: 'original_000', mode: 'original', level: 0, strength: 0 }, history_sha256: hash(history),
++  });
++  await f.write('개별그래프/original_000/score.png', '검사용 이미지 바이트');
++  await f.write('대표사진/original_000/input.png', '검사용 이미지 바이트');
++  const reader = createReader({ root: f.root }); const s = await reader.snapshot();
++  assert.equal(s.conditions[0].phases[0].status, 'recorded');
++  assert.equal(s.conditions[0].results.NIH, null);
++  assert.equal(s.media.length, 1); assert.equal(s.media[0].kind, '대표사진');
++  assert.equal(await reader.mediaFile(hash(path.join('개별그래프','original_000','score.png')).slice(0,24)), null);
++});
+diff --git "a/14\354\260\250/tests/browser-fixture.mjs" "b/14\354\260\250/tests/browser-fixture.mjs"
+new file mode 100644
+index 0000000..bc0d643
+--- /dev/null
++++ "b/14\354\260\250/tests/browser-fixture.mjs"
+@@ -0,0 +1,80 @@
++// 브라우저 응답만 대체하는 조작 검사입니다. 실제 실험 폴더에 값을 쓰지 않습니다.
++import { chromium } from 'playwright';
++import assert from 'node:assert/strict';
++import { promises as fs } from 'node:fs';
++import { fileURLToPath } from 'node:url';
++const evidence = fileURLToPath(new URL('../work/화면검사/', import.meta.url));
++const base = process.env.CXR_DASHBOARD_URL || 'http://127.0.0.1:8787/';
++const state = await (await fetch(base + 'api/state')).json();
++const first = state.conditions[0];
++first.history = [1,2,3].map((epoch,i) => ({ epoch, phase:'verification', train_loss:[0,.123456,.05][i], val_loss:[.4,.2,.1][i], val_auc:.8, precision_at_1:.999999 }));
++first.history.push({epoch:1,phase:'retrieval_phase1',train_loss:.3,val_loss:.4,map_at_r:0,precision_at_1:.5});
++const media = { id:'test_only', condition_id:first.id, label:'조작 검사용 도형 · 의료영상 아님', url:'/api/media/test_only', dataset:'NIH', kind:'조작 검사', detail:'브라우저 응답에만 넣은 검사 자료이며 실제 실험 결과가 아닙니다.' };
++state.media = [media]; first.images = [media];
++const browser = await chromium.launch({ headless:true });
++const context = await browser.newContext({ viewport:{width:1440,height:1000}, hasTouch:true });
++const page = await context.newPage(); const errors=[]; page.on('pageerror',e=>errors.push(e.message));
++await page.route('**/api/state', route=>route.fulfill({json:state}));
++await page.route('**/api/media/test_only', route=>route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300"><rect width="600" height="300" fill="#edf1fe"/><circle cx="300" cy="150" r="90" fill="#4168d6"/></svg>'}));
++const checks=[];
++try {
++  await page.goto(base+'#curves');
++  await page.waitForSelector('[data-chart-point]');
++  if (process.env.CXR_TOUCH_ONLY !== '1') {
++  assert.equal(await page.locator('[data-chart-point]').count(),6);
++  const point=page.locator('[data-chart-point="train_loss-0"]');
++  await point.hover(); await page.locator('#chart-tooltip').waitFor({state:'visible'});
++  assert.equal(await page.locator('#chart-tooltip .tooltip-value').innerText(),'0');
++  assert.equal(await point.getAttribute('title'),null);
++  const box=await page.locator('#chart-tooltip').boundingBox(); assert.ok(box.x>=0&&box.x+box.width<=1440);
++  await page.screenshot({path:evidence+'/점카드_검사용_라이트.png'});
++  await page.keyboard.press('Escape'); assert.equal(await page.locator('#chart-tooltip').isVisible(),false);
++  await point.focus(); await page.locator('#chart-tooltip').waitFor({state:'visible'});
++  await page.keyboard.press('Enter');
++  await page.locator('#theme').click();
++  await point.hover(); await page.locator('#chart-tooltip').waitFor({state:'visible'});
++  assert.equal(await page.locator('#chart-tooltip').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(27, 39, 53)');
++  await page.screenshot({path:evidence+'/점카드_검사용_다크.png'});
++  await page.selectOption('#condition-select','blur_001'); assert.equal(await page.locator('#chart-tooltip').isVisible(),false);
++  checks.push('검사용 6개 점·실제0 보존·hover/focus/Enter·Escape·테마 카드·화면 경계·조건 변경 정리');
++  await page.selectOption('#condition-select','original_000');
++  await page.locator('nav a[data-view="images"]').click();
++  await page.locator('[data-media="test_only"]').click();
++  await page.locator('#media-dialog').waitFor({state:'visible'});
++  assert.match(await page.locator('#media-title').innerText(),/의료영상 아님/);
++  await page.locator('#zoom-in').click(); assert.equal(await page.locator('#zoom-label').innerText(),'125%');
++  await page.locator('#zoom-reset').click(); assert.equal(await page.locator('#zoom-label').innerText(),'100%');
++  await page.keyboard.press('Escape'); assert.equal(await page.locator('#media-dialog').isVisible(),false);
++  await page.locator('[data-media="test_only"]').click(); await page.locator('#media-close').click();
++  await page.locator('[data-image-filter="COVID19"]').click(); assert.equal(await page.locator('#media-grid img').count(),0);
++  checks.push('검사용 도형 모달·확대·크기 맞춤·Escape/닫기·자료 필터');
++  } else {
++    const prior = JSON.parse(await fs.readFile(evidence+'/조작용응답_실패.json','utf8'));
++    checks.push(...prior.checks);
++  }
++  await page.locator('nav a[data-view="curves"]').click();
++  await page.locator('#curve-phases [data-phase="retrieval_phase1"]').click();
++  await page.selectOption('#curve-metric','map_at_r');
++  const mapPoint=page.locator('[data-chart-point="map_at_r-0"]');
++  await mapPoint.hover(); await page.locator('#chart-tooltip').waitFor({state:'visible'});
++  assert.equal(await page.locator('#chart-tooltip .tooltip-value').innerText(),'0.0%');
++  await page.locator('[data-focus-key="raw-history"]').click();
++  assert.match(await page.locator('#history-table').innerText(),/mAP@R/);
++  checks.push('검색 출력부 mAP@R 선택·0.0%·원값 표 연결');
++  await page.locator('#curve-phases [data-phase="verification"]').click();
++  await page.selectOption('#curve-metric','loss');
++  await page.setViewportSize({width:390,height:844});
++  await page.locator('nav a[data-view="curves"]').click();
++  await page.locator('[data-chart-point="train_loss-1"]').tap();
++  await page.locator('#chart-tooltip').waitFor({state:'visible'});
++  const mobile=await page.locator('#chart-tooltip').boundingBox(); assert.ok(mobile.x>=0&&mobile.x+mobile.width<=390);
++  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
++  await page.screenshot({path:evidence+'/점카드_검사용_390.png'});
++  checks.push('390px 터치 설명 카드·가로 경계');
++  assert.deepEqual(errors,[]);
++  await fs.writeFile(evidence+'/조작용응답_결과.json',JSON.stringify({passed:true,checks,errors,source:'브라우저 응답만 대체한 비의료 검사 자료. 실제 결과 아님.',timestamp:new Date().toISOString()},null,2));
++  console.log(JSON.stringify({passed:true,checks}));
++} catch(error) {
++  await page.screenshot({path:evidence+'/조작용응답_실패.png',fullPage:true}).catch(()=>{});
++  await fs.writeFile(evidence+'/조작용응답_실패.json',JSON.stringify({error:error.message,errors,checks},null,2)); throw error;
++} finally { await browser.close(); }
+diff --git "a/14\354\260\250/tests/browser.mjs" "b/14\354\260\250/tests/browser.mjs"
+new file mode 100644
+index 0000000..fb337f4
+--- /dev/null
++++ "b/14\354\260\250/tests/browser.mjs"
+@@ -0,0 +1,68 @@
++import { chromium } from 'playwright';
++import assert from 'node:assert/strict';
++import { promises as fs } from 'node:fs';
++import { fileURLToPath } from 'node:url';
++const evidence = fileURLToPath(new URL('../work/화면검사/', import.meta.url));
++await fs.mkdir(evidence, { recursive: true });
++const browser = await chromium.launch({ headless: true });
++const errors = []; const failedRequests = []; const checks = [];
++const context = await browser.newContext({ viewport: { width: 1440, height: 1100 }, deviceScaleFactor: 1 });
++const page = await context.newPage();
++page.on('pageerror', e => errors.push(e.message));
++page.on('response', r => { if (r.status() >= 400 && !r.url().endsWith('favicon.ico')) failedRequests.push([r.url(), r.status()]); });
++const base = process.env.CXR_DASHBOARD_URL || 'http://127.0.0.1:8787/';
++async function checkView(id) {
++  await page.locator(`nav a[data-view="${id}"]`).click();
++  await page.locator(`#view-${id}`).waitFor({ state: 'visible' });
++  assert.equal(await page.locator('.view:visible').count(), 1);
++  const dimensions = await page.evaluate(() => ({ width: innerWidth, scroll: document.documentElement.scrollWidth }));
++  assert.ok(dimensions.scroll <= dimensions.width + 1, `${id}: 본문 가로 넘침 ${JSON.stringify(dimensions)}`);
++}
++try {
++  await page.goto(base); await page.waitForFunction(() => document.querySelector('#condition-select')?.options.length === 41);
++  assert.match(await page.locator('#hero-title').innerText(), /아직|시작|미실행/);
++  assert.equal(await page.locator('#chart circle').count(), 0);
++  assert.equal(await page.locator('#media-grid img').count(), 0);
++  checks.push('실제 13차

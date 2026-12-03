@@ -1,3 +1,26 @@
+# CXR-Privacy-Lab
+
+[한국어](../README.md)
+
+**Independent-training source and a read-only viewer for chest-X-ray re-identification.**
+Revision 13 covers source and CPU checks; revision 14 covers the viewer. Neither establishes newly completed GPU performance.
+
+| Reading level | Focus |
+|---|---|
+| [LEVEL 1 - Beginner](docs/levels/level1.md) | Purpose and outcome |
+| [LEVEL 2 - Explorer](docs/levels/level2.md) | Data and flow |
+| [LEVEL 3 - Practitioner](docs/levels/level3.md) | Implementation and setup |
+| [LEVEL 4 - Advanced](docs/levels/level4.md) | Contracts and failure boundaries |
+| [LEVEL 5 - Expert](docs/levels/level5.md) | Evaluation and reproduction limits |
+
+| Revision | Detailed explanation |
+|---|---|
+| 13차 | [Read](docs/round13.md) |
+| 14차 | [Read](docs/round14.md) |
+
+<details>
+<summary>Earlier revision descriptions</summary>
+
 <a id="흉부-엑스레이-환자-재식별-실험"></a>
 <!-- readme-header32:start -->
 <a name="chest-x-ray-patient-re-identification-experiment"></a>
@@ -263,5 +286,7 @@ The [remote description as of 11/13 (preserved)](https://github.com/PUVKID/CXR-P
 Its complete tables, settings, and execution guide are preserved and distinguished from the current revision 8 screen and revision 7 original-list experiment described at that time.
 
 Each level's earlier descriptions are linked from the current LEVEL 1–5 guides.
+
+</details>
 
 </details>

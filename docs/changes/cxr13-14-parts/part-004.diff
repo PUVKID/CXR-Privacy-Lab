@@ -1,0 +1,968 @@
+ 미실행·41조건·가짜 곡선과 사진 없음');
++  await page.screenshot({ path: evidence + '/개요_라이트.png', fullPage: true });
++  const motion = page.locator('#motion'); const before = await motion.boundingBox();
++  await motion.hover(); const after = await motion.boundingBox();
++  assert.equal(before.width, after.width); assert.equal(before.height, after.height);
++  await motion.focus(); assert.equal(await motion.evaluate(el => document.activeElement === el), true);
++  await motion.click(); checks.push('모션 hover 크기 유지·키보드 초점·정지 조작');
++  for (const view of ['conditions','curves','images','results','datasets','protocol','logs']) await checkView(view);
++  checks.push('8개 카테고리 각각 열림·한 주제만 표시·데스크톱 가로 넘침 없음');
++  await checkView('conditions');
++  await page.locator('[data-mode="blur"]').click();
++  await page.selectOption('#condition-select', 'blur_020');
++  assert.match(await page.locator('#condition-details').innerText(), /블러|20/);
++  await page.locator('#refresh').click(); await page.waitForTimeout(1700);
++  assert.equal(await page.locator('#condition-select').inputValue(), 'blur_020');
++  checks.push('블러 필터·20강도 선택·새로고침 선택 보존');
++  await checkView('overview');
++  await page.locator('#theme').click();
++  assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
++  await page.screenshot({ path: evidence + '/개요_다크.png', fullPage: true });
++  await page.reload(); await page.waitForFunction(() => document.querySelector('#condition-select')?.options.length === 41);
++  assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
++  assert.equal(await page.locator('#condition-select').inputValue(), 'blur_020');
++  checks.push('다크 테마·조건 새로 열기 후 보존');
++  await page.locator('#theme').click();
++  for (const width of [768,390]) {
++    await page.setViewportSize({ width, height: 844 });
++    for (const view of ['overview','conditions','curves','images','results','datasets','protocol','logs']) await checkView(view);
++    await checkView('overview');
++    await page.screenshot({ path: evidence + `/모바일_${width}.png`, fullPage: true });
++  }
++  checks.push('768·390px 모든 카테고리 탐색·문서 가로 넘침 없음');
++  await page.emulateMedia({ reducedMotion: 'reduce' }); await checkView('overview');
++  const activeAnimations = await page.locator('#pipeline').evaluate(el => el.getAnimations({ subtree: true }).filter(a => a.playState === 'running').length);
++  assert.equal(activeAnimations, 0); checks.push('모션 축소 환경에서 구조 모형 애니메이션 정지');
++  assert.deepEqual(errors, []); assert.deepEqual(failedRequests, []);
++  await fs.writeFile(evidence + '/실제화면_결과.json', JSON.stringify({ passed: true, checks, errors, failedRequests, source: '실제 13차 미실행 상태', timestamp: new Date().toISOString() }, null, 2));
++  console.log(JSON.stringify({ passed: true, checks }));
++} catch (error) {
++  await page.screenshot({ path: evidence + '/실패화면.png', fullPage: true }).catch(() => {});
++  await fs.writeFile(evidence + '/실제화면_실패.json', JSON.stringify({ error: error.message, errors, failedRequests, checks }, null, 2));
++  throw error;
++} finally { await browser.close(); }
+diff --git "a/14\354\260\250/verification_bridge.py" "b/14\354\260\250/verification_bridge.py"
+new file mode 100644
+index 0000000..c2ad32b
+--- /dev/null
++++ "b/14\354\260\250/verification_bridge.py"
+@@ -0,0 +1,28 @@
++"""읽기 전용 대시보드의 완료 결과 확인. 학습·모델 로딩은 실행하지 않습니다."""
++import json
++from pathlib import Path
++import sys
++
++
++def main():
++    request = json.loads(sys.stdin.buffer.read(1024 * 1024).decode('utf-8'))
++    root = Path(request['root']).resolve()
++    source = Path(__file__).resolve().parent.parent / '13차' / 'src'
++    sys.path.insert(0, str(source))
++    from cxr13.integrity import load_record, validate_condition_complete
++    from cxr13.core import conditions, experiment_fingerprint
++    calibration = load_record(root / 'work/calibration/levels.json')
++    canonical = next(item for item in conditions(calibration['pairs']) if item['id'] == request['condition']['id'])
++    if canonical != request['condition']:
++        raise ValueError('현재 보정값과 요청한 조건이 다릅니다.')
++    if experiment_fingerprint(root, calibration) != request['fingerprint']:
++        raise ValueError('현재 소스·보정·실행 환경 지문이 다릅니다.')
++    # 자바스크립트에서 사라진 원본 0.0의 숫자 표현도 13차 정의로 복원합니다.
++    result = validate_condition_complete(root, canonical, request['fingerprint'])
++    if result is None:
++        raise ValueError('조건 전체 완료 기록이 없습니다.')
++    print(json.dumps(result, ensure_ascii=False, allow_nan=False))
++
++
++if __name__ == '__main__':
++    main()
+diff --git "a/14\354\260\250/\353\214\200\354\213\234\353\263\264\353\223\234_\354\227\264\352\270\260.ps1" "b/14\354\260\250/\353\214\200\354\213\234\353\263\264\353\223\234_\354\227\264\352\270\260.ps1"
+new file mode 100644
+index 0000000..4315ae9
+--- /dev/null
++++ "b/14\354\260\250/\353\214\200\354\213\234\353\263\264\353\223\234_\354\227\264\352\270\260.ps1"
+@@ -0,0 +1,30 @@
++param([int]$Port = 8787)
++$ErrorActionPreference = 'Stop'
++if ($Port -lt 1024 -or $Port -gt 65535) { throw '포트는 1024~65535 범위여야 합니다.' }
++$nodePath = (Get-Command node.exe -ErrorAction Stop).Source
++$serverPath = Join-Path $PSScriptRoot 'server.mjs'
++$address = "http://127.0.0.1:$Port/"
++try {
++    $health = Invoke-RestMethod -Uri ($address + 'api/health') -TimeoutSec 2
++    if ($health.service -ne 'CXR14-dashboard') { throw '다른 프로그램이 이 포트를 사용합니다.' }
++} catch {
++    $listener = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue
++    if ($listener) { throw '이 포트는 다른 프로그램에서 사용 중입니다. 기존 프로그램은 종료하지 않았습니다.' }
++    $logDirectory = Join-Path $PSScriptRoot 'work'
++    New-Item -ItemType Directory -Path $logDirectory -Force | Out-Null
++    $stamp = Get-Date -Format 'yyyyMMdd_HHmmss_fff'
++    # 이 서버는 조회만 하며 실험 실행 파일을 호출하지 않습니다.
++    $serverProcess = Start-Process -FilePath $nodePath -ArgumentList @(('"' + $serverPath + '"'), '--port', $Port) -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logDirectory "$stamp-조회서버.log") -RedirectStandardError (Join-Path $logDirectory "$stamp-조회오류.log")
++    $ready = $false
++    for ($attempt = 0; $attempt -lt 30; $attempt++) {
++        Start-Sleep -Milliseconds 200
++        try {
++            $health = Invoke-RestMethod -Uri ($address + 'api/health') -TimeoutSec 2
++            if ($health.service -eq 'CXR14-dashboard') { $ready = $true; break }
++        } catch { }
++        if ($serverProcess.HasExited) { break }
++    }
++    if (-not $ready) { throw '조회 서버를 열지 못했습니다. work 폴더의 조회오류 기록을 확인해 주세요.' }
++}
++Start-Process $address
++Write-Output "대시보드를 열었습니다: $address · 실험은 시작하지 않았습니다."
+diff --git "a/14\354\260\250/\355\231\224\353\251\264/app.js" "b/14\354\260\250/\355\231\224\353\251\264/app.js"
+new file mode 100644
+index 0000000..1e3852d
+--- /dev/null
++++ "b/14\354\260\250/\355\231\224\353\251\264/app.js"
+@@ -0,0 +1,320 @@
++import { createPipeline } from './scene.js';
++
++// 모든 요청은 관측용 GET입니다. 실험 제어·명령 실행 요청은 제공하지 않습니다.
++const $ = selector => document.querySelector(selector);
++const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
++const phases = [
++  { key:'verification', label:'동일 환자 판별', short:'검증 모델', max:100, description:'두 영상이 같은 환자인지 구별하는 모델을 독립 학습합니다.' },
++  { key:'retrieval_phase1', label:'검색 출력부 학습', short:'검색 출력부', max:30, description:'별도로 초기화한 검색 모델의 출력부를 먼저 학습합니다.' },
++  { key:'retrieval_phase2', label:'검색 전체 학습', short:'검색 전체', max:50, description:'같은 조건의 검색 출력부 가중치를 이어받아 전체를 학습합니다.' }
++];
++const views = {
++  overview:['실험 개요','독립 학습의 구성과 현재 기록을 한눈에 확인합니다.'],
++  conditions:['조건과 학습 단계','조건을 고르면 같은 조건의 단계·곡선·사진·결과를 함께 볼 수 있습니다.'],
++  curves:['학습 곡선','완료된 에폭의 실제 저장값을 단계별로 살펴봅니다.'],
++  images:['사진과 그래프','현재 실험에 저장된 같은 조건의 파일을 크게 확인합니다.'],
++  results:['평가 결과','NIH와 COVID19의 시험 지표 및 완료 근거를 구분합니다.'],
++  datasets:['데이터 구성','프로토콜의 계획 수량과 현재 원본 연결 상태를 확인합니다.'],
++  protocol:['방법과 설정','독립 학습의 초기화·모델·종료 조건을 확인합니다.'],
++  logs:['확인과 기록','관측 범위와 오류를 살펴봅니다. 과거 기록을 현재 실행으로 간주하지 않습니다.']
++};
++const labels = {pending:'대기',waiting:'대기',configured:'설정 계획',notice:'해석 주의',not_started:'미실행',running:'실행 기록',training:'학습 기록',recorded:'완료 기록 · 검증 전',completed:'완료',failed:'오류',stopped:'중단',unknown:'확인 불가',not_measured:'미측정',verifying:'완료 근거 확인 중',verified:'완료 근거 확인',invalid:'결과 확인 실패',ready:'준비',passed:'확인',pass:'확인',warning:'주의',missing:'없음'};
++let state = null, stale = false, busy = false, modeFilter = 'all', imageFilter = 'all', metric = 'loss';
++let selected = readStorage('cxr14-condition','original_000');
++let selectedPhase = readStorage('cxr14-phase','verification');
++if (!phases.some(p => p.key === selectedPhase)) selectedPhase = 'verification';
++let currentView = 'overview', media = new Map(), chartPoints = new Map(), tooltipPinned = false, lastMediaFocus = null, zoom = 1, tooltip = null;
++const pipeline = createPipeline($('#pipeline'), $('#motion'));
++
++function readStorage(key, fallback) { try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; } }
++function saveStorage(key, value) { try { localStorage.setItem(key, value); } catch {} }
++function raw(value) { return value === null || value === undefined || value === '' ? '미측정' : typeof value === 'object' ? JSON.stringify(value) : String(value); }
++function number(value) {
++  if (typeof value !== 'string' && typeof value !== 'number') return null;
++  if (typeof value === 'string' && !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value)) return null;
++  const result = Number(value); return Number.isFinite(result) ? result : null;
++}
++function integer(value) { const n = number(value); return n !== null && Number.isSafeInteger(n) && n >= 0 ? n : null; }
++function decimal(value) {
++  if (number(value) === null) return null;
++  const match = /^([+-]?)(\d*)(?:\.(\d*))?(?:e([+-]?\d+))?$/i.exec(String(value));
++  if (!match) return null;
++  const exponent = Number(match[4] || 0) - (match[3] || '').length;
++  if (Math.abs(exponent) > 1000) return null;
++  return { n:BigInt((match[2] || '0') + (match[3] || '')), exponent, negative:match[1] === '-' };
++}
++function exactly(value, target) {
++  const d = decimal(value); if (!d || d.negative) return false;
++  return d.exponent >= 0 ? d.n * 10n ** BigInt(d.exponent) === BigInt(target) : d.n === BigInt(target) * 10n ** BigInt(-d.exponent);
++}
++function percent(value, alreadyPercent = false) {
++  const n = number(value), d = decimal(value), maximum = alreadyPercent ? 100 : 1;
++  if (!d || n === null || n < 0 || n > maximum) return { text:'미측정', note:'' };
++  const power = d.exponent + (alreadyPercent ? 1 : 3);
++  const divisor = power < 0 ? 10n ** BigInt(-power) : 1n;
++  const scaled = power >= 0 ? d.n * 10n ** BigInt(power) : (d.n * 2n + divisor) / (2n * divisor);
++  const text = `${scaled / 10n}.${scaled % 10n}%`;
++  return { text, note:scaled === 1000n ? exactly(value, maximum) ? `원값 ${maximum}` : '반올림 100.0% · 원값은 상한 미만' : '소수 첫째 자리 반올림' };
++}
++function rationalPercent(numerator, denominator) {
++  if (integer(numerator) === null || integer(denominator) === null || denominator <= 0 || numerator > denominator) return '미측정';
++  const n = BigInt(numerator), d = BigInt(denominator), result = (n * 2000n + d) / (2n * d);
++  return `${result / 10n}.${result % 10n}%`;
++}
++function badge(status, text = labels[status] || '확인 필요') { return `<span class="badge" data-state="${escape(status)}">${escape(text)}</span>`; }
++function condition() { return state?.conditions?.find(c => c.id === selected) ?? null; }
++function conditionLabel(c) { return c ? c.mode === 'original' ? '원본' : `${c.mode === 'blur' ? '블러' : '모자이크'} · 수준 ${raw(c.level)}` : '조건 기록 대기'; }
++function strength(c) { return !c ? '미보정' : c.mode === 'original' ? '변환 없음' : c.calibrated && number(c.strength) !== null ? `${c.mode === 'blur' ? 'σ' : '타일'} ${raw(c.strength)}${c.mode === 'mosaic' ? ' px' : ''}` : '보정 후 결정'; }
++function phaseData(c, p) { return c?.phases?.find(item => item.key === p.key) ?? { ...p, status:'pending', epochs:0, max_epochs:p.max }; }
++function measuredRecords(c, key = selectedPhase) { return Array.isArray(c?.history) ? c.history.filter(row => row.phase === key) : []; }
++function formatTime(value) {
++  if (!value) return '시각 미확인';
++  const date = new Date(value);
++  return Number.isFinite(date.getTime()) ? date.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}) + ' KST' : String(value);
++}
++function text(id, value) { const node = document.getElementById(id); if (node && node.textContent !== String(value)) node.textContent = String(value); }
++// 주기 갱신 때 포커스와 펼친 원값을 보존합니다. 선택 UI는 수신마다 초기화하지 않습니다.
++function put(id, html) {
++  const node = document.getElementById(id); if (!node || node.dataset.rendered === html) return;
++  const focused = node.contains(document.activeElement) ? document.activeElement?.dataset.focusKey : null;
++  const open = [...node.querySelectorAll('details[open][data-detail-key]')].map(el => el.dataset.detailKey);
++  node.innerHTML = html; node.dataset.rendered = html;
++  for (const key of open) node.querySelector(`details[data-detail-key="${CSS.escape(key)}"]`)?.setAttribute('open','');
++  if (focused) node.querySelector(`[data-focus-key="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
++}
++function empty(title, description, compact = false) { return `<div class="empty-state${compact ? ' compact' : ''}"><span class="empty-icon" aria-hidden="true">⌁</span><h3>${escape(title)}</h3><p>${escape(description)}</p></div>`; }
++function jsonText(value) { return value == null ? '미측정' : JSON.stringify(value,null,2); }
++
++function setTheme(value) {
++  document.documentElement.dataset.theme = value;
++  const dark = value === 'dark'; $('#theme').setAttribute('aria-pressed',String(dark));
++  $('#theme').setAttribute('aria-label',dark ? '라이트 모드로 전환' : '다크 모드로 전환');
++  text('theme-label',dark ? '라이트 모드' : '다크 모드');
++  saveStorage('cxr14-theme',value);
++}
++setTheme(readStorage('cxr14-theme','light') === 'dark' ? 'dark' : 'light');
++$('#theme').addEventListener('click',() => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
++
++function navigate() {
++  const key = location.hash.slice(1).split('?')[0]; currentView = Object.hasOwn(views,key) ? key : 'overview';
++  for (const node of document.querySelectorAll('.view')) node.hidden = node.id !== `view-${currentView}`;
++  for (const node of document.querySelectorAll('nav [data-view]')) {
++    if (node.dataset.view === currentView) node.setAttribute('aria-current','page'); else node.removeAttribute('aria-current');
++  }
++  text('page-title',views[currentView][0]); text('page-description',views[currentView][1]);
++  $('#sidebar').classList.remove('open'); $('#menu').setAttribute('aria-expanded','false'); hideTooltip();
++  window.scrollTo({top:0,behavior:'instant'});
++}
++window.addEventListener('hashchange',navigate); navigate();
++$('#menu').addEventListener('click',() => { const open = $('#sidebar').classList.toggle('open'); $('#menu').setAttribute('aria-expanded',String(open)); });
++
++function selectCondition(id) {
++  if (!state?.conditions?.some(item => item.id === id)) return;
++  selected = id; saveStorage('cxr14-condition',id); hideTooltip(); render();
++}
++function selectPhase(key) {
++  if (!phases.some(p => p.key === key)) return;
++  selectedPhase = key; saveStorage('cxr14-phase',key); hideTooltip(); render();
++}
++$('#condition-select').addEventListener('change',event => selectCondition(event.target.value));
++$('#curve-metric').addEventListener('change',event => { metric = event.target.value; hideTooltip(); renderCurve(); });
++
++function renderStatus() {
++  const status = state?.status, s = status?.state ?? 'unknown';
++  const live = !stale && status?.live === true && s === 'running';
++  let title = !state ? '기록 연결 중' : s === 'not_started' ? '아직 시작하지 않은 실험입니다' : s === 'running' ? live ? '실제 실행을 관측하고 있습니다' : '실행 기록을 확인하고 있습니다' : s === 'completed' ? '완료 기록이 저장되었습니다' : s === 'failed' ? '오류 기록을 확인해 주세요' : s === 'stopped' ? '실험이 중단된 상태입니다' : '실행 상태를 확인할 수 없습니다';
++  if (!state) title = '실험 기록을 연결하고 있습니다';
++  if (stale && state) title = '연결이 끊겨 마지막 관측을 표시합니다';
++  text('hero-title',title);
++  text('hero-state',stale ? '현재 실행 확인 불가' : s === 'not_started' ? '실행 승인 대기' : live ? '현재 프로세스 관측' : '저장 기록 기준');
++  text('hero-note',s === 'not_started' ? '학습·보정·평가를 아직 실행하지 않았습니다. 시작이 필요하면 채팅에서 지시해 주세요. 이 화면에는 실행 제어 기능이 없습니다.' : `${status?.label || '기록을 기다립니다.'} ${live ? '실행 관측과 저장된 수치를 구분해서 읽어 주세요.' : '저장 기록만으로 현재 학습이 살아 있다고 판단하지 않습니다.'}`);
++  const liveLabel = stale ? '마지막 관측 · 연결 끊김' : live ? '실행 관측 확인' : s === 'not_started' ? '미실행 · 승인 대기' : labels[s] || '확인 필요';
++  $('#live-status').textContent = liveLabel; $('#live-status').dataset.state = s;
++  text('updated',status?.updated_at ? formatTime(status.updated_at) : '저장 시각 미확인');
++  text('sidebar-update',status?.updated_at ? `마지막 기록 ${formatTime(status.updated_at)}` : '실행 기록 없음');
++  const sum = state?.summary;
++  put('overview-stats',[
++    ['독립 학습 조건',sum ? raw(sum.total_conditions) : '—','원본 1 · 블러 20 · 모자이크 20'],
++    ['완료한 조건',sum ? `${raw(sum.completed_conditions)} / ${raw(sum.total_conditions)}` : '미확인','학습·평가의 완료 근거 기준'],
++    ['저장된 에폭 기록',sum ? raw(sum.history_epochs) : '미측정','모든 조건의 실제 저장 기록'],
++    ['현재 실행 상태',live ? '실행 관측' : s === 'not_started' ? '미실행' : stale ? '확인 불가' : labels[s] || '확인 불가','화면은 읽기 전용']
++  ].map(([label,value,note],i) => `<div class="stat"><span>${escape(label)}</span><strong${i===3 ? ' class="small-stat"' : ''}>${escape(value)}</strong><small>${escape(note)}</small></div>`).join(''));
++}
++
++function progressHtml(c) {
++  const p = state?.status?.progress;
++  const matching = p && p.condition === c?.id && p.phase === selectedPhase;
++  const epoch = matching ? integer(p.epoch) : null, step = matching ? integer(p.step) : null, steps = matching ? integer(p.steps) : null, epochs = matching ? integer(p.epochs) : null;
++  const valid = epoch !== null && epoch >= 1 && epochs > 0 && epoch <= epochs && step !== null && steps > 0 && step <= steps;
++  const phase = phases.find(row => row.key === selectedPhase);
++  const activeLabel = matching && !stale && state.status.live === true ? '현재 관측' : matching ? '마지막 저장 관측' : '해당 조건·단계의 배치 기록 없음';
++  if (!valid) return `<p class="subtle">${escape(phase.label)} · ${escape(activeLabel)}</p>${empty('배치 진행 미측정','완료 에폭 기록이 있더라도 현재 배치 수와 분모를 임의로 만들지 않습니다.',true)}`;
++  const epochPercent = rationalPercent(step,steps), numerator = (epoch-1)*steps+step, denominator = epochs*steps;
++  const totalPercent = rationalPercent(numerator,denominator);
++  return `<p class="help-note">${escape(phase.label)} · ${escape(activeLabel)}</p>${[
++    ['현재 에폭의 배치',epochPercent,step/steps,`${epoch}에폭 · ${step.toLocaleString('ko-KR')} / ${steps.toLocaleString('ko-KR')} 배치`],
++    ['최대 예정 에폭 기준',totalPercent,numerator/denominator,`${epoch} / ${epochs}에폭 · 조기 종료 전 설정 상한 기준`]
++  ].map(([label,value,ratio,note],i) => `<div class="progress-block"><div class="progress-top"><span>${escape(label)}</span><strong>${escape(value)}</strong></div><div class="progress-track" role="progressbar" aria-label="${escape(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${ratio*100}" data-progress="${i}"><span></span></div><div class="progress-bottom"><span>${escape(note)}</span><span>시간 완료율 아님</span></div></div>`).join('')}<p class="help-note">남은 배치 ${(steps-step).toLocaleString('ko-KR')} · ETA는 계산하지 않습니다. 손실 ${escape(raw(p.loss))} · 학습률 ${escape(raw(p.learning_rate))}</p><details class="raw-details" data-detail-key="progress"><summary data-focus-key="raw-progress">진행 원값 펼치기</summary><pre>${escape(jsonText(p))}</pre></details>`;
++}
++
++function renderConditions() {
++  const c = condition(), list = state?.conditions ?? [];
++  const options = list.map(item => `<option value="${escape(item.id)}">${escape(conditionLabel(item))} · ${escape(strength(item))}</option>`).join('');
++  const select = $('#condition-select');
++  if (select.dataset.options !== options) { select.innerHTML = options || '<option value="">조건 기록 대기</option>'; select.dataset.options = options; }
++  select.value = c?.id ?? ''; select.disabled = !list.length;
++  text('selection-status',c ? labels[c.status] || '확인 필요' : '기록 대기');
++  text('pipeline-condition',`${conditionLabel(c)} · ${strength(c)}`);
++  put('pipeline-stages',phases.map((p,i) => {
++    const record = phaseData(c,p);
++    return `<article class="stage-panel" data-scene-phase="${p.key}"><div class="stage-number"><span>0${i+1}</span>${badge(record.status)}</div><h3>${p.short}</h3><p>${escape(p.description)}</p><div class="stage-bottom"><span>최대 ${escape(raw(record.max_epochs ?? p.max))}에폭</span><button class="phase-open" data-phase="${p.key}" data-go="curves" data-focus-key="scene-${p.key}">기록 보기 ↗</button></div></article>`;
++  }).join(''));
++  pipeline.update({live:!stale && state?.status?.live === true && state?.status?.active_condition === c?.id,phase:state?.status?.phase});
++  put('overview-progress',progressHtml(c));
++  for (const bar of $('#overview-progress').querySelectorAll('.progress-track')) bar.firstElementChild.style.width = `${Math.max(0,Math.min(100,Number(bar.getAttribute('aria-valuenow'))))}%`;
++  const filtered = list.filter(item => modeFilter === 'all' || item.mode === modeFilter);
++  text('condition-count',`${filtered.length}개 조건`);
++  put('condition-grid',filtered.map(item => `<button class="condition-card" data-condition="${escape(item.id)}" data-focus-key="condition-${escape(item.id)}" aria-pressed="${item.id === selected}"><strong>${escape(conditionLabel(item))}</strong><small>${escape(strength(item))}</small>${badge(item.status)}</button>`).join(''));
++  if (!c) { put('condition-details',empty('조건 기록을 기다립니다','연결된 실험의 조건만 표시합니다.')); return; }
++  put('condition-details',`<div class="detail-heading"><div><p class="eyebrow">선택 조건 상세</p><h2>${escape(conditionLabel(c))}</h2><p>${escape(strength(c))} · ${escape(c.id)}</p></div>${badge(c.status)}</div><dl class="detail-facts"><div><dt>초기화 계획</dt><dd>조건별 새 ImageNet 초기화</dd></div><div><dt>강도 보정</dt><dd>${c.calibrated ? '조건 정의 확인' : '보정 후 결정'}</dd></div><div><dt>학습 범위</dt><dd>다른 조건의 상태 승계 없음</dd></div></dl><div class="phase-list">${phases.map((p,i) => {
++    const record=phaseData(c,p);return `<article class="phase-item${p.key===selectedPhase ? ' selected' : ''}"><span class="eyebrow">STEP 0${i+1}</span><h3>${escape(p.label)}</h3><p>${escape(p.description)}</p>${badge(record.status)}<p>저장 에폭 ${escape(raw(record.epochs))} · 최대 ${escape(raw(record.max_epochs ?? p.max))}</p><button data-phase="${p.key}" data-go="curves" data-focus-key="detail-${p.key}">이 단계의 곡선 보기 →</button></article>`;
++  }).join('')}</div><p class="help-note">최대 에폭 100·30·50은 설정 상한입니다. 세 단계의 진행률 평균을 전체 소요 시간으로 표시하지 않습니다. 완료 여부는 실제 완료 기록을 따릅니다.</p>`);
++  put('curve-phases',phases.map(p => `<button data-phase="${p.key}" data-focus-key="curve-${p.key}" aria-pressed="${selectedPhase===p.key}">${escape(p.short)}</button>`).join(''));
++}
++
++function renderChecks() {
++  const checks = Array.isArray(state?.checks) ? state.checks : [];
++  const rows = checks.map(row => `<div class="check-row"><div>${escape(row.title)}<small>${escape(row.detail ?? '')}</small></div>${badge(row.status)}</div>`).join('');
++  put('overview-checks',rows ? `<div class="check-list">${rows}</div>` : empty('확인 기록 대기','검사 결과를 만들어 표시하지 않습니다.',true));
++  put('checks-table',rows ? `<div class="check-list">${rows}</div>` : empty('확인 기록 없음','서버가 제공한 확인 항목이 아직 없습니다.',true));
++  put('warnings',(state?.warnings ?? []).map(row => `<p class="warning-note">${escape(typeof row === 'string' ? row : row.detail ?? row.message ?? JSON.stringify(row))}</p>`).join(''));
++  const logs=state?.logs ?? [];
++  text('log-output',logs.length ? logs.map(row => typeof row === 'string' ? row : JSON.stringify(row)).join('\n') : '실행 기록이 아직 없습니다. 화면을 여는 것만으로 학습은 시작되지 않습니다.');
++}
++
++function renderCurve() {
++  const c = condition(), records = measuredRecords(c), p = phases.find(row => row.key === selectedPhase);
++  text('curve-title',`${conditionLabel(c)} · ${p.label}`); text('history-count',`${records.length}개 에폭 기록`);
++  text('chart-range',records.length ? '선택한 조건·단계의 저장 기록' : '아직 기록 없음');
++  const definitions = metric === 'loss' ? [['train_loss','학습 손실','var(--accent)'],['val_loss','검증 손실','var(--chart-other)']] : [[metric,metric === 'val_auc' ? '검증 AUC' : metric === 'map_at_r' ? '검증 mAP@R' : '검증 P@1','var(--accent)']];
++  chartPoints = new Map();
++  const series = definitions.map(([key,label,color]) => ({key,label,color,values:records.map((row,index) => {const value=number(row[key]);return {row,index,x:number(row.epoch),y:metric!=='loss'&&value!==null&&(value<0||value>1) ? null : value};})}));
++  const valid = series.flatMap(s => s.values.filter(v => v.x !== null && v.x >= 0 && v.y !== null));
++  if (!valid.length) { put('chart',empty('이 단계의 관측값이 아직 없습니다','첫 에폭 기록이 저장되면 실제 점이 표시됩니다. 미측정 값을 0이나 예시 곡선으로 대신하지 않습니다.')); put('chart-legend',''); }
++  else {
++    const width=900,height=340,left=68,right=26,top=25,bottom=52;
++    const xmin=Math.min(...valid.map(v=>v.x)),xmax=Math.max(...valid.map(v=>v.x));
++    const ymin=metric==='loss' ? Math.min(0,...valid.map(v=>v.y)) : 0;
++    const ymax=metric==='loss' ? Math.max(...valid.map(v=>v.y),ymin+0.01)*1.1 : 1;
++    const x=v => left+(v-xmin)/Math.max(1,xmax-xmin)*(width-left-right), y=v => height-bottom-(v-ymin)/Math.max(0.01,ymax-ymin)*(height-top-bottom);
++    let svg=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escape(conditionLabel(c)+' '+p.label+' 실제 저장 에폭 곡선')}">`;
++    for(let i=0;i<=4;i++){const value=ymin+(ymax-ymin)*i/4,py=y(value);svg+=`<line class="gridline" x1="${left}" x2="${width-right}" y1="${py}" y2="${py}"/><text x="${left-12}" y="${py+4}" text-anchor="end">${escape((metric==='precision_at_1'||metric==='map_at_r') ? percent(value).text : Number(value.toPrecision(3)))}</text>`;}
++    for(let i=0;i<=4;i++){const value=xmin+(xmax-xmin)*i/4;svg+=`<text x="${x(value)}" y="${height-26}" text-anchor="middle">${escape(Number(value.toFixed(1)))}</text>`;}
++    svg+=`<text x="${width/2}" y="${height-5}" text-anchor="middle" class="axis-label">저장 에폭</text>`;
++    for (const s of series) {
++      let segment=[]; let prev=null;
++      const flush=()=>{if(segment.length>1)svg+=`<polyline points="${segment.join(' ')}" fill="none" stroke="${s.color}" stroke-width="2.5"/>`;segment=[];};
++      for(const v of s.values){if(v.x===null||v.y===null||v.x<0){flush();prev=null;continue;}if(prev!==null&&v.x<=prev)flush();segment.push(`${x(v.x)},${y(v.y)}`);prev=v.x;}flush();
++      for(const v of s.values){if(v.x===null||v.y===null||v.x<0)continue;const key=`${s.key}-${v.index}`;chartPoints.set(key,{...v,label:s.label,metric:s.key,phase:p.label,color:s.color,condition:conditionLabel(c),strength:strength(c)});svg+=`<circle class="series-point" cx="${x(v.x)}" cy="${y(v.y)}" r="5" fill="${s.color}" tabindex="0" role="button" aria-label="${escape(s.label+' · '+v.x+'에폭 · 원값 '+raw(v.row[s.key]))}" data-chart-point="${key}" data-focus-key="point-${key}"/>`;}
++    }
++    put('chart',svg+'</svg>');
++    put('chart-legend',definitions.map(([,label],i)=>`<span class="legend-key${i ? ' other' : ''}"><i aria-hidden="true"></i>${escape(label)}</span>`).join(''));
++  }
++  put('history-table',records.length ? `<table><thead><tr><th>저장 에폭</th><th>학습 손실</th><th>검증 손실</th><th>검증 AUC</th><th>검증 P@1 원비율</th><th>검증 mAP@R 원비율</th><th>학습률</th></tr></thead><tbody>${records.map(row=>`<tr>${['epoch','train_loss','val_loss','val_auc','precision_at_1','map_at_r','learning_rate'].map(key=>`<td>${escape(raw(row[key]))}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '<p class="help-note">이 조건·단계의 완료 에폭 기록이 없습니다.</p>');
++}
++
++function renderResults() {
++  const c = condition(), resultStatus=c?.results_status ?? 'not_measured';
++  $('#result-status').textContent=labels[resultStatus] || '확인 필요'; $('#result-status').dataset.state=resultStatus;
++  text('result-note',c?.result_note || '완료 근거를 검증한 결과만 성능으로 표시합니다. 미측정은 0점이 아닙니다.');
++  const results = c?.results ?? {};
++  put('result-cards',['NIH','COVID19'].map(dataset => {
++    const value = resultStatus === 'verified' ? results[dataset] : null;
++    if (!value) return `<article class="result-card"><div class="result-heading"><h3>${dataset}</h3>${badge(resultStatus)}</div>${empty(resultStatus==='invalid' ? '결과를 표시할 수 없습니다' : '평가 결과 미측정',resultStatus==='invalid' ? '완료 근거의 조건·파일 결합을 확인하지 못했습니다.' : '이 조건의 학습·평가가 정상 완료되고 근거가 확인되면 표시합니다.',true)}</article>`;
++    const ver=value.verification,ret=value.retrieval;
++    const metrics=[['시험 판별 AUC',raw(ver?.auc),'저장된 시험 AUC 원값'],['검색 P@1',percent(ret?.precision_at_1).text,percent(ret?.precision_at_1).note],['mAP@R',percent(ret?.map_at_r).text,percent(ret?.map_at_r).note],['R-Precision',percent(ret?.r_precision).text,percent(ret?.r_precision).note]];
++    const custom=percent(ret?.custom_attack_failure?.attack_failure_at_1_pct,true);
++    return `<article class="result-card"><div class="result-heading"><h3>${dataset}</h3>${badge('verified')}</div><div class="metric-grid">${metrics.map(([label,value,note])=>`<div class="metric"><span>${escape(label)}</span><strong>${escape(value)}</strong><small>${escape(note)}</small></div>`).join('')}</div><p class="subtle">판별 쌍 ${escape(raw(ver?.n_pairs))} · 유효 검색 질의 ${escape(raw(ret?.eligible_queries))}</p><div class="custom-metric"><span>사용자 정의 · 1순위 공격 실패율</span><strong>${escape(custom.text)}</strong><p>${escape(custom.note)}<br>공식 논문 지표·익명성 보장이 아닙니다. 검색 주 P@1의 실패율입니다.</p></div></article>`;
++  }).join(''));
++  text('result-raw',resultStatus === 'verified' ? jsonText(results) : '미측정 또는 완료 근거 미확인: 성능 수치를 표시하지 않습니다.');
++}
++
++function safeMediaUrl(value) {
++  if (typeof value !== 'string' || !/^\/api\/media\/[A-Za-z0-9_-]+$/.test(value)) return null;
++  const url=new URL(value,location.href);return url.origin===location.origin ? url.href : null;
++}
++function renderMedia() {
++  const c=condition(), merged=[...(c?.images ?? []),...(state?.media ?? []).filter(item=>item.condition_id===selected)];
++  media = new Map();
++  for(const item of merged)if(item.condition_id===selected&&safeMediaUrl(item.url)&&typeof item.id==='string')media.set(item.id,item);
++  const filtered=[...media.values()].filter(item=>imageFilter==='all'||item.dataset===imageFilter||(imageFilter==='NIH'&&item.dataset==='NIH_ChestXray14'));
++  text('image-count',`${filtered.length}개 실제 파일`);
++  put('media-grid',filtered.length ? filtered.map(item=>`<article class="media-card"><button type="button" data-media="${escape(item.id)}" data-focus-key="media-${escape(item.id)}" aria-label="${escape((item.label || '저장 파일')+' 확대 보기')}"><img src="${escape(item.url)}" alt="${escape(item.label || '실제 저장 파일')}" loading="lazy"></button><div><h3>${escape(item.label || '저장 파일')}</h3><p>${escape(item.dataset || '자료 구분 미확인')} · ${escape(item.kind || '파일 종류 미확인')}</p><p>${escape(item.detail || '추가 설명 없음')}</p></div></article>`).join('') : empty('선택한 조건의 그림이 아직 없습니다','실제 대표사진·변환 입력·학습 그래프가 생성되어 카탈로그에 등록되면 표시합니다.'));
++}
++
++function renderDatasets() {
++  const datasets=state?.datasets ?? [];
++  put('dataset-cards',datasets.length ? datasets.map(data=>`<article class="dataset-card"><p class="eyebrow">${escape(data.id)}</p><h3>${escape(data.label)}</h3><p>${escape(data.role)}</p>${badge(data.available ? 'passed' : 'missing',data.available ? '원본 연결 확인' : '현재 연결 미확인')}<dl>${[['train','학습 계획'],['validation','검증 계획'],['test','시험 계획']].map(([key,label])=>`<div><dt>${label}</dt><dd>${integer(data.planned?.[key])===null ? '수량 미확인' : `${Number(data.planned[key]).toLocaleString('ko-KR')}장`}</dd></div>`).join('')}</dl><p class="help-note">계획 수량입니다. 디스크의 실제 파일 개수를 뜻하지 않습니다.</p></article>`).join('') : empty('데이터 구성 기록 대기','연결된 프로토콜의 계획만 표시합니다.'));
++}
++function renderConfig() {
++  const config=state?.config;
++  const rows=[['초기화·독립성','조건별 새 ImageNet 모델 · 다른 조건의 학습 상태 승계 없음'],['비교 seed',config ? raw(config.seed) : '미확인'],['배치 크기',config ? raw(config.batch_size) : '미확인'],['동일 환자 판별',config ? `최대 ${raw(config.verification?.max_epochs)}에폭 · patience ${raw(config.verification?.patience)}` : '미확인'],['검색 출력부',config ? `최대 ${raw(config.retrieval?.head_epochs)}에폭` : '미확인'],['검색 전체',config ? `최대 ${raw(config.retrieval?.full_epochs)}에폭` : '미확인'],['조건 구성','원본 1 · 블러 20 · 모자이크 20 · 총 41조건'],['현재 화면의 역할','13차 실행 기록 조회만 제공 · 실행 승인과 학습 제어 없음']];
++  put('config-table',`<table><thead><tr><th>항목</th><th>계획·설정</th></tr></thead><tbody>${rows.map(([a,b])=>`<tr><th>${escape(a)}</th><td>${escape(b)}</td></tr>`).join('')}</tbody></table>`);
++  text('config-raw',jsonText(config));
++}
++function render() {
++  renderStatus();renderConditions();renderChecks();renderCurve();renderResults();renderMedia();renderDatasets();renderConfig();
++}
++
++// 설명 카드는 같은 테마의 실제 원값을 보여 주며 hover·초점·터치가 같은 내용을 사용합니다.
++tooltip=document.createElement('div');tooltip.id='chart-tooltip';tooltip.className='chart-tooltip';tooltip.hidden=true;tooltip.setAttribute('role','tooltip');document.body.append(tooltip);
++function hideTooltip(){if(tooltip)tooltip.hidden=true;tooltipPinned=false;document.querySelector('[aria-describedby="chart-tooltip"]')?.removeAttribute('aria-describedby');}
++function showTooltip(target,pinned=false){
++  const point=chartPoints.get(target.dataset.chartPoint);if(!point)return;
++  tooltipPinned=pinned;const displayed=(point.metric==='precision_at_1'||point.metric==='map_at_r') ? percent(point.row[point.metric]).text : raw(point.row[point.metric]);
++  tooltip.dataset.series=point.metric==='val_loss'?'other':'primary';
++  tooltip.innerHTML=`<span class="eyebrow">${escape(point.condition)} · ${escape(point.strength)}</span><strong>${escape(point.label)}</strong><div class="tooltip-value" style="color:${point.color}">${escape(displayed)}</div><dl><div><dt>저장 에폭</dt><dd>${escape(raw(point.row.epoch))}</dd></div><div><dt>학습 단계</dt><dd>${escape(point.phase)}</dd></div><div><dt>저장 원값</dt><dd>${escape(raw(point.row[point.metric]))}</dd></div></dl><p>${(point.metric==='precision_at_1'||point.metric==='map_at_r') ? '검증 검색 성적입니다. 시험 성적·익명성 보장이 아닙니다.' : point.metric==='val_auc' ? '학습 중 검증 자료에서 관측한 AUC입니다. 최종 시험 AUC와 구분합니다.' : '이 에폭에서 저장한 손실입니다. 정확도 백분율이 아닙니다.'}</p>`;
++  tooltip.hidden=false;target.setAttribute('aria-describedby','chart-tooltip');
++  const rect=target.getBoundingClientRect(),box=tooltip.getBoundingClientRect(),gap=12;
++  tooltip.style.left=`${Math.max(10,Math.min(innerWidth-box.width-10,rect.left+rect.width/2-box.width/2))}px`;
++  tooltip.style.top=`${Math.max(10,rect.top-box.height-gap>=10 ? rect.top-box.height-gap : Math.min(innerHeight-box.height-10,rect.bottom+gap))}px`;
++}
++document.addEventListener('pointerover',event=>{const target=event.target.closest?.('[data-chart-point]');if(target)showTooltip(target);});
++document.addEventListener('pointerout',event=>{if(event.target.closest?.('[data-chart-point]')&&!tooltipPinned)hideTooltip();});
++document.addEventListener('focusin',event=>{if(event.target.matches?.('[data-chart-point]'))showTooltip(event.target);});
++document.addEventListener('focusout',event=>{if(event.target.matches?.('[data-chart-point]')&&!tooltipPinned)hideTooltip();});
++
++function updateZoom(){const image=$('#media-image');image.classList.toggle('zoomed',zoom>1);image.style.width=`${zoom*100}%`;text('zoom-label',`${Math.round(zoom*100)}%`);$('#zoom-out').disabled=zoom<=1;$('#zoom-in').disabled=zoom>=3;}
++function openMedia(id,opener){const item=media.get(id);if(!item)return;lastMediaFocus=opener;zoom=1;text('media-title',item.label||'실제 저장 파일');text('media-detail',item.detail||'추가 설명이 제공되지 않았습니다.');$('#media-image').src=item.url;$('#media-image').alt=item.label||'실제 저장 파일';put('media-metadata',[['조건',conditionLabel(condition())],['실제 강도',strength(condition())],['데이터셋',raw(item.dataset)],['파일 종류',raw(item.kind)]].map(([key,value])=>`<div><dt>${escape(key)}</dt><dd>${escape(value)}</dd></div>`).join(''));updateZoom();$('#media-dialog').showModal();$('#media-close').focus();}
++$('#media-close').addEventListener('click',()=>$('#media-dialog').close());
++$('#media-dialog').addEventListener('click',event=>{if(event.target===$('#media-dialog')){const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close();}});
++$('#media-dialog').addEventListener('close',()=>{lastMediaFocus?.focus({preventScroll:true});$('#media-image').removeAttribute('src');});
++$('#zoom-in').addEventListener('click',()=>{zoom=Math.min(3,zoom+.25);updateZoom();});$('#zoom-out').addEventListener('click',()=>{zoom=Math.max(1,zoom-.25);updateZoom();});$('#zoom-reset').addEventListener('click',()=>{zoom=1;updateZoom();});
++document.addEventListener('keydown',event=>{if(event.key==='Escape')hideTooltip();if(event.target.matches?.('[data-chart-point]')&&(event.key==='Enter'||event.key===' ')){event.preventDefault();showTooltip(event.target,true);}});
++document.addEventListener('click',event=>{
++  const button=event.target.closest('button');if(!button){if(!event.target.closest('#chart-tooltip'))hideTooltip();return;}
++  if(button.dataset.condition)selectCondition(button.dataset.condition);
++  if(button.dataset.phase)selectPhase(button.dataset.phase);
++  if(button.dataset.go)location.hash=button.dataset.go;
++  if(button.dataset.mode){modeFilter=button.dataset.mode;for(const b of $('#mode-filter').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));renderConditions();}
++  if(button.dataset.imageFilter){imageFilter=button.dataset.imageFilter;for(const b of $('#image-filter').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));renderMedia();}
++  if(button.dataset.media)openMedia(button.dataset.media,button);
++});
++document.addEventListener('click',event=>{const point=event.target.closest?.('[data-chart-point]');if(point)showTooltip(point,true);});
++window.addEventListener('resize',hideTooltip);window.addEventListener('scroll',()=>{if(!tooltipPinned)hideTooltip();},{passive:true});
++
++async function refresh(){
++  if(busy)return;busy=true;$('#refresh').disabled=true;const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);
++  try{
++    const response=await fetch('/api/state',{method:'GET',cache:'no-store',signal:controller.signal});
++    if(!response.ok)throw new Error(`상태 조회 응답 ${response.status}`);
++    const next=await response.json();
++    if(!next||!Array.isArray(next.conditions)||!next.status||next.project?.experiment_round!==13||next.project?.dashboard_round!==14)throw new Error('현재 13차 실험·14차 화면의 상태 응답이 아닙니다.');
++    state=next;stale=false;$('#connection-alert').hidden=true;
++    if(!state.conditions.some(item=>item.id===selected)){selected=state.conditions[0]?.id||'original_000';saveStorage('cxr14-condition',selected);}
++    hideTooltip();render();
++  }catch(error){stale=true;const alert=$('#connection-alert');alert.hidden=false;alert.textContent=`관측 연결을 확인할 수 없습니다. ${state?'마지막으로 받은 기록을 유지하며 현재 실행을 확인할 수 없습니다.':'실행·완료·성능을 추정해서 표시하지 않습니다.'} (${error.name==='AbortError'?'응답 시간 초과':error.message})`;hideTooltip();render();pipeline.update({live:false,phase:null});}
++  finally{clearTimeout(timer);busy=false;$('#refresh').disabled=false;}
++}
++$('#refresh').addEventListener('click',refresh);
++render();refresh();setInterval(refresh,3000);
+diff --git "a/14\354\260\250/\355\231\224\353\251\264/fonts/NanumGothic-Bold.ttf" "b/14\354\260\250/\355\231\224\353\251\264/fonts/NanumGothic-Bold.ttf"
+new file mode 100644
+index 0000000000000000000000000000000000000000..79a9bdc1fa190b5786b247bb5db6a00893e620fb
+GIT binary patch
+literal 2073868
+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

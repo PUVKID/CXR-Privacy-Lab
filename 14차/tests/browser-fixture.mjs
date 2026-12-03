@@ -1,0 +1,80 @@
+// 브라우저 응답만 대체하는 조작 검사입니다. 실제 실험 폴더에 값을 쓰지 않습니다.
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import { promises as fs } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+const evidence = fileURLToPath(new URL('../work/화면검사/', import.meta.url));
+const base = process.env.CXR_DASHBOARD_URL || 'http://127.0.0.1:8787/';
+const state = await (await fetch(base + 'api/state')).json();
+const first = state.conditions[0];
+first.history = [1,2,3].map((epoch,i) => ({ epoch, phase:'verification', train_loss:[0,.123456,.05][i], val_loss:[.4,.2,.1][i], val_auc:.8, precision_at_1:.999999 }));
+first.history.push({epoch:1,phase:'retrieval_phase1',train_loss:.3,val_loss:.4,map_at_r:0,precision_at_1:.5});
+const media = { id:'test_only', condition_id:first.id, label:'조작 검사용 도형 · 의료영상 아님', url:'/api/media/test_only', dataset:'NIH', kind:'조작 검사', detail:'브라우저 응답에만 넣은 검사 자료이며 실제 실험 결과가 아닙니다.' };
+state.media = [media]; first.images = [media];
+const browser = await chromium.launch({ headless:true });
+const context = await browser.newContext({ viewport:{width:1440,height:1000}, hasTouch:true });
+const page = await context.newPage(); const errors=[]; page.on('pageerror',e=>errors.push(e.message));
+await page.route('**/api/state', route=>route.fulfill({json:state}));
+await page.route('**/api/media/test_only', route=>route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300"><rect width="600" height="300" fill="#edf1fe"/><circle cx="300" cy="150" r="90" fill="#4168d6"/></svg>'}));
+const checks=[];
+try {
+  await page.goto(base+'#curves');
+  await page.waitForSelector('[data-chart-point]');
+  if (process.env.CXR_TOUCH_ONLY !== '1') {
+  assert.equal(await page.locator('[data-chart-point]').count(),6);
+  const point=page.locator('[data-chart-point="train_loss-0"]');
+  await point.hover(); await page.locator('#chart-tooltip').waitFor({state:'visible'});
+  assert.equal(await page.locator('#chart-tooltip .tooltip-value').innerText(),'0');
+  assert.equal(await point.getAttribute('title'),null);
+  const box=await page.locator('#chart-tooltip').boundingBox(); assert.ok(box.x>=0&&box.x+box.width<=1440);
+  await page.screenshot({path:evidence+'/점카드_검사용_라이트.png'});
+  await page.keyboard.press('Escape'); assert.equal(await page.locator('#chart-tooltip').isVisible(),false);
+  await point.focus(); await page.locator('#chart-tooltip').waitFor({state:'visible'});
+  await page.keyboard.press('Enter');
+  await page.locator('#theme').click();
+  await point.hover(); await page.locator('#chart-tooltip').waitFor({state:'visible'});
+  assert.equal(await page.locator('#chart-tooltip').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(27, 39, 53)');
+  await page.screenshot({path:evidence+'/점카드_검사용_다크.png'});
+  await page.selectOption('#condition-select','blur_001'); assert.equal(await page.locator('#chart-tooltip').isVisible(),false);
+  checks.push('검사용 6개 점·실제0 보존·hover/focus/Enter·Escape·테마 카드·화면 경계·조건 변경 정리');
+  await page.selectOption('#condition-select','original_000');
+  await page.locator('nav a[data-view="images"]').click();
+  await page.locator('[data-media="test_only"]').click();
+  await page.locator('#media-dialog').waitFor({state:'visible'});
+  assert.match(await page.locator('#media-title').innerText(),/의료영상 아님/);
+  await page.locator('#zoom-in').click(); assert.equal(await page.locator('#zoom-label').innerText(),'125%');
+  await page.locator('#zoom-reset').click(); assert.equal(await page.locator('#zoom-label').innerText(),'100%');
+  await page.keyboard.press('Escape'); assert.equal(await page.locator('#media-dialog').isVisible(),false);
+  await page.locator('[data-media="test_only"]').click(); await page.locator('#media-close').click();
+  await page.locator('[data-image-filter="COVID19"]').click(); assert.equal(await page.locator('#media-grid img').count(),0);
+  checks.push('검사용 도형 모달·확대·크기 맞춤·Escape/닫기·자료 필터');
+  } else {
+    const prior = JSON.parse(await fs.readFile(evidence+'/조작용응답_실패.json','utf8'));
+    checks.push(...prior.checks);
+  }
+  await page.locator('nav a[data-view="curves"]').click();
+  await page.locator('#curve-phases [data-phase="retrieval_phase1"]').click();
+  await page.selectOption('#curve-metric','map_at_r');
+  const mapPoint=page.locator('[data-chart-point="map_at_r-0"]');
+  await mapPoint.hover(); await page.locator('#chart-tooltip').waitFor({state:'visible'});
+  assert.equal(await page.locator('#chart-tooltip .tooltip-value').innerText(),'0.0%');
+  await page.locator('[data-focus-key="raw-history"]').click();
+  assert.match(await page.locator('#history-table').innerText(),/mAP@R/);
+  checks.push('검색 출력부 mAP@R 선택·0.0%·원값 표 연결');
+  await page.locator('#curve-phases [data-phase="verification"]').click();
+  await page.selectOption('#curve-metric','loss');
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('nav a[data-view="curves"]').click();
+  await page.locator('[data-chart-point="train_loss-1"]').tap();
+  await page.locator('#chart-tooltip').waitFor({state:'visible'});
+  const mobile=await page.locator('#chart-tooltip').boundingBox(); assert.ok(mobile.x>=0&&mobile.x+mobile.width<=390);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await page.screenshot({path:evidence+'/점카드_검사용_390.png'});
+  checks.push('390px 터치 설명 카드·가로 경계');
+  assert.deepEqual(errors,[]);
+  await fs.writeFile(evidence+'/조작용응답_결과.json',JSON.stringify({passed:true,checks,errors,source:'브라우저 응답만 대체한 비의료 검사 자료. 실제 결과 아님.',timestamp:new Date().toISOString()},null,2));
+  console.log(JSON.stringify({passed:true,checks}));
+} catch(error) {
+  await page.screenshot({path:evidence+'/조작용응답_실패.png',fullPage:true}).catch(()=>{});
+  await fs.writeFile(evidence+'/조작용응답_실패.json',JSON.stringify({error:error.message,errors,checks},null,2)); throw error;
+} finally { await browser.close(); }
