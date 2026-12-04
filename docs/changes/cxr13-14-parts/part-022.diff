@@ -1,0 +1,832 @@
+ 새로 생성합니다. |
+-| 상태 승계·재개 | 강도 사이의 CXR 가중치·optimizer·scheduler·CBM·RNG 상태 승계는 금지하고, 같은 조건 자체의 검증된 재개와 내부 검색 두 과정 승계는 구분합니다. |
+-| 강도·항등 실행 | 강도는 블러와 모자이크 각각 0·1·2·4·8·16·32·64·128·256이며 항등 조건도 독립 실행입니다. |
+-
+-<a id="level-5--자료변환분할-경계"></a>
+-
+-### 자료·변환·분할 경계
+-
+-| 확인 대상 | 설명 |
+-| --- | --- |
+-| 변환·평가 범위 | 변환 범위, 검증 쌍 양쪽과 검색 학습·검증 자료 처리, 질의·갤러리의 평가 조건은 10차 학습 안내와 코드에 근거해 해석합니다. |
+-| 자기 원본 제외 | 자기 원본 제외는 동일 픽셀 중복 및 모든 형태의 누수 제거와 동의어가 아닙니다. |
+-| 중복·정제 설계 | 저자 원본 목록의 중복 한계와 4~6차 정제 파생 설계의 차이를 보존합니다. |
+-| 자료 역할 | NIH가 학습과 내부 평가의 원천이며 COVID-19는 외부 평가입니다. |
+-
+-<a id="level-5--공격-성능과-해석"></a>
+-
+-### 공격 성능과 해석
+-
+-| 확인 대상 | 설명 |
+-| --- | --- |
+-| 공격·분모 구분 | 학습된 조건에 맞춘 공격 성능과 고정 공격 모델의 21 조건 평가 결과를 같은 분모로 합치지 않습니다. |
+-| PrivacyScore 의미 | PrivacyScore @1은 고정된 실험 조건의 1 순위 재식별 실패율이고 익명성·법적 비식별성·유용성 보장이 아닙니다. |
+-| 결과 미측정 | 결과가 없으면 미측정으로 남깁니다. |
+-
+-<a id="level-5--완료검증-증거"></a>
+-
+-### 완료·검증 증거
+-
+-| 확인 대상 | 설명 |
+-| --- | --- |
+-| 종료·실행 경계 | 원본 전체 종료 증거와 정상 산출물, 큐 중복 실행 방지, 조건별 지문·UUID·체크포인트 경계와 실제 화면 조회를 검증 대상으로 둡니다. |
+-| 전체 완료 근거 | 단순 파일 존재나 학습 단계의 완료만으로 후속 평가·전체 실험 완료를 선언하지 않습니다. |
+-| 검사·학습 성과 | 구현과 동작 검사 통과는 전체 20 조건의 학습 성과 재현을 뜻하지 않습니다. |
+-| 실제 실행 결과 | 실제 수치와 완료 여부는 해당 실행 결과로 확인합니다. |
+-
+-| 자료 | 연결 |
+-| --- | --- |
+-| 같은 수준 10차 | [LEVEL 5 설명](../../10차/README.md#user-content-reading-level-5) |
+-| 실제 코드와 설정 | [10차 폴더](../../10차/) |
+-| 직전 비교 | [9차와의 전체 비교](../../10차/이전_차수_비교.md) |
+-
+-<a id="level-59차-학습-진행-화면"></a>
+-
+-## 9차 학습 진행 화면
+-
+-9차는 **관측 시각화의 변경**이며 7차 실험 프로토콜 수정이나 논문 성능 재현 완료가 아닙니다.
+-
+-검증 모델 최대 100/검색 출력부 30/검색 전체 50에폭을 각각 분모로 사용하고, 에폭 내부 배치 비율과 단계 진행 비율을 구분합니다.
+-
+-| 검토 축 |9차에서 확인할 근거 | 배제할 잘못된 해석 |
+-| --- | --- | --- |
+-| 진행률 | 원 에폭·배치·분모와 계산 함수·경계 회귀 | 세 단계 평균을 전체 시간 완료율로 환산 |
+-| 종료 | 조기 종료·단계 완료 저장 증거·현재 상태 | 최대 100에폭 미달을 실패 또는 미완료로 단정 |
+-| 처리량 | global_step과 AMP 생략 가능성 | 처리 배치를 실제 optimizer 적용 횟수로 단정 |
+-| 시계열 | 유한한 로그 범위·정상 관측·단계·학습/검증 구분 | 최근 꼬리 곡선을 전체 실행 이력으로 설명 |
+-| 미측정 | 없는 분모·원값·오래된 기록의 unknown 처리 | 누락 손실·진행률을 0으로 대체 |
+-| 변경 범위 |8→9 공개 파일 전체 patch·바이너리 크기/SHA | 화면 수정으로 모델·분할·최종 성능이 달라졌다고 주장 |
+-
+-7차 원 저자 목록·RNP·검증 CBM enqueue, 본문과 공식 코드의 검증 쌍 서술 차이, 현대 런타임·난수·동률·AUC 신뢰구간 차이는 8차의 과학 검토 한계를 유지합니다.
+-
+-4~6차의 정제·검증 큐 방어와 7차의 원 저자 구현 경로를 소급해 합치지 않습니다.
+-
+-원본 1·블러 10·모자이크 10은 고정 모델의 평가 조건이며 강도마다 학습하는 실험이 아닙니다.
+-
+-새 손실 그래프는 저장된 관측을 설명하며 논문의 AUC·P @1·mAP @R·R-Precision을 대체하지 않습니다.
+-
+-시간 추정이나 미측정 성과를 만들지 않고, 실제 UI 동작·회귀 검사·학습 생존·전체 학습 및 평가 완 주를 서로 다른 증거로 보고합니다.
+-
+-특정 운영 식별자·로그·원영상·가중치·개인 지침은 공개 범위에서 제외합니다.
+-
+-## 현재 전체 차수와 같은 수준 연결
+-
+-| 차수 | 핵심 변경 | 자료 |
+-| --- | --- | --- |
+-| 1차 | 로컬 실험 제어와 화면 | [폴더](../../1차/) · [상세](../../1차/README.md#user-content-reading-level-5) · [비교](../../1차/COMPARISON.md) |
+-| 2차 | 평가 재현 정밀 감사 | [폴더](../../2차/) · [상세](../../2차/README.md#user-content-reading-level-5) · [비교](../../2차/COMPARISON.md) |
+-| 3차 | 새 학습 경로 분리 | [폴더](../../3차/) · [상세](../../3차/README.md#user-content-reading-level-5) · [비교](../../3차/COMPARISON.md) |
+-| 4차 | 한글 경로와 NIH 중복 방어 | [폴더](../../4차/) · [상세](../../4차/README.md#user-content-reading-level-5) · [비교](../../4차/이전_차수_비교.md) |
+-| 5차 | COVID 외부 검증 정제 | [폴더](../../5차/) · [상세](../../5차/README.md#user-content-reading-level-5) · [비교](../../5차/이전_차수_비교.md) |
+-| 6차 | 평가 단계·강도 탐색 | [폴더](../../6차/) · [상세](../../6차/README.md#user-content-reading-level-5) · [비교](../../6차/이전_차수_비교.md) |
+-| 7차 | 저자 원본 목록 기반 새 학습 | [폴더](../../7차/) · [상세](../../7차/README.md#user-content-reading-level-5) · [비교](../../7차/이전_차수_비교.md) |
+-| 8차 | 7차 실시간 연결과 실행 분리 | [폴더](../../8차/) · [상세](../../8차/README.md#user-content-reading-level-5) · [비교](../../8차/이전_차수_비교.md) |
+-| 9차 | 학습 진행률·세 단계·손실 추이 | [폴더](../../9차/) · [상세](../../9차/README.md#user-content-reading-level-5) · [비교](../../9차/이전_차수_비교.md) |
+-
+-[9차의 같은 수준 상세](../../9차/README.md#user-content-reading-level-5) · [8차의 같은 수준 상세](../../8차/README.md#user-content-reading-level-5) · [8→9 전체 비교](../../9차/이전_차수_비교.md)
+-
+-<a id="level-58차까지의-안내-원문"></a>
+-
+-## 8차까지의 안내 원문
+-
+-아래는 8차까지의 설명입니다.
+-
+-당시 화면 8차의 조건·절차·관측을 그대로 보존하며 현재 9차의 완주나 성능으로 바꾸지 않습니다.
+-
+-<a id="level-5--전문-검토-시-먼저-확인할-계약"></a>
+-
+-## 전문 검토 시 먼저 확인할 계약
+-
+-| 검토 축 | 현재 7차/8차 근거 | 앞선 차수와의 구분 | 남은 판정 |
+-| --- | --- | --- | --- |
+-| 모델·입력 | 공식 ImageNet 초기값·원 NIH112,120/COVID781 | 1차 최종 모델 평가와 별개; 3차 중복 차단·준비 실패, 4차부터 NIH112,086장 정제, 5차부터 COVID777장 정제, 6차는 5차 연결과 구분 | 역사적 바이너리·난수 흐름 동일성은 미확인 |
+-| 학습 선택 | 검증 best/검색 phase 최종·RNP 공식 분기 | 본문 고정 검증 설명과 randomized validation 차이 | 시험 선택 금지·전체 학습 종료 별도 확인 |
+-| CBM·AMP | PML0.9.94 validation 큐갱신/native AMP skip | 3~6차큐차단·동일배치재시도와 다름 | 처리 batch·optimizer 적용·저장 checkpoint 분리 |
+-| 평가·구간 | 고정 모델·L2·자기대각제외·tie·pair bootstrap | FAISS/원 bootstrap 버그 복제 안함 | 원 논문 모든 cohort/ablation 수행 아님 |
+-| 대시보드 | 고정 UUID/read-only·현재 프로세스 +신선도 | 6차의 5차 제어 연결을 제거 | 관측캐시한계·전체 성능 미확인 유지 |
+-
+-현재 7차 계산·8차 표시와 전문 원문을 대조할 때 global_step은 **단계 내 처리 배치 기록**으로 읽습니다.
+-
+-비유한 기울기에서 AMP가 optimizer 적용을 생략할 수 있으므로 마지막 이벤트를 마지막 optimizer 적용으로 부르지 않습니다.
+-
+-전문 원문에 나타난 운영 관측과 본문·공식 코드·환경의 차이를 함께 확인하며, 다음은 기존 전문 설명과 전체 차수 연결을 보존한 내용입니다.
+-
+-## 목적과 입출력
+-
+-| 입력 | 처리 | 출력 |
+-| --- | --- | --- |
+-| 흉부 X 선 두 장 | 같은 사람 여부 검증 | 점수·AUC·정확도 |
+-| 기준 사진과 후보 사진들 | 같은 환자의 다른 영상 검색 | P@1·mAP@R·R-Precision |
+-| 학습·평가 기록 파일 | 8차 조회 화면에서 읽기 | 현재 단계·강도·측정값 |
+-
+-원 저자의 NIH·COVID 목록과 학습 구성을 기준으로 새 ImageNet 초기값에서 시작하는 Windows 포팅입니다.
+-
+-이전 5차 모델을 이어받거나 공개 최종 CXR 가중치만 평가하는 경로가 아닙니다.
+-
+-재현 단위는 논문 본문의 프로토콜, 고정한 저자 커밋의 실제 분기, 현재 포팅의 실행 환경으로 분리합니다.
+-
+-verification pair 분모와 retrieval의 적격 질의·전체 gallery 분모를 대조합니다.
+-
+-duplicate를 보존한 저자 목록과 중복 제거 파생 목록을 동등한 시험 집합으로 취급하지 않습니다.
+-
+-exact-image 대각 제외와 동률 정렬이 original FAISS의 첫 이웃 제거 가정과 달라질 수 있음을 기록합니다.
+-
+-## 구성과 조건
+-
+-| 부분 | 현재 7차 기준 | 확인할 점 |
+-| --- | --- | --- |
+-| 검증 학습 | 256px·배치 32·Adam0.0001·최대 100 에폭·patience5 | 최저 검증 손실 가중치 선택 |
+-| 검색 학습 | 1024px·128차원·출력부 30/전체 50에폭 | 단계별 최종 가중치·SGD/OneCycle |
+-| 평가 | 원본 1 +블러 10 +모자이크 10 | NIH·COVID, 검증·검색을 각각 구분 |
+-| 변환 강도 | 두 변환 모두 0,1,2,4,8,16,32,64,128,256 | 질의만 변형, 원본 갤러리 고정 |
+-| 결과 묶음 | 42 데이터 행·84과제 조건 | 항등 변환의 원본 결과 재사용 명시 |
+-
+-검증은 256px·배치 32·Adam0.0001·최대 100 에폭·patience5·최저 검증 손실 모델 선택입니다.
+-
+-검색은 1024px·128차원·30/50에폭·SGD momentum0.9·weight decay1e-5·OneCycle maxLR0.158489·block8·CBM128을 사용합니다.
+-
+-모델 토폴로지·RNP train/validation 생성·strict threshold>0.5·best validation-loss 선택, retrieval phase1 freeze/BNtrain·phase2 final-epoch 초기화·SGD/OneCycle·PML0.9.94 CBM128/block8을 공식 구현과 대조합니다.
+-
+-논문 본문의 고정 balanced validation 설명과 공식 randomized 분기의 매 epoch val negative 재추출은 서술상 차이가 있으므로 동일성의 근거를 분기별로 한정합니다.
+-
+-AMP overflow skip, activation checkpoint RNG/BN 복원, CBM validation enqueue를 포함한 포팅 범위를 공개합니다.
+-
+-## 사용과 오류 확인
+-
+-| 목적 | 실행 또는 자료 | 확인 사항 |
+-| --- | --- | --- |
+-| 현재 화면 | Node.js로 8차/server.mjs 실행 | 127.0.0.1:8787의 7차 연결 표시 |
+-| 기존 학습 재개 | 로컬 7차 All-In-One.ps1 -Action resume | 동일 실행·설정·분할·체크포인트 결합 |
+-| 새 학습 | 로컬 7차 start | 새로운 실행이며 기존 resume과 다름 |
+-| 상태 확인 | progress.json·events.jsonl·체크포인트 | 현재 상태와 마지막 정상 기록을 구분 |
+-| 평가 확인 | evaluation_results.json·privacy_results.csv | 실제 측정이 없으면 미측정 |
+-
+-Node.js로 8차/server.mjs를 실행하고127.0.0.1:8787에 접속합니다.
+-
+-현재 7차의 검증된 UUID 아래 기록만 읽고 화면에서 학습 시작·종료 명령을 보내지 않습니다.
+-
+-원본·강도 선택, 원값 확인, 테마·모션 제어는 조회입니다.
+-
+-실행은 source/config/split/environment binding과 UUID별 checkpoint provenance에 결합합니다.
+-
+-8차 서버는 7차 런 경계를 읽는 관측 계층으로 학습을 제어하지 않습니다.
+-
+-질의 처리만 변경하고 원본 gallery와 baseline weights를 고정한 확장 평가에서 항등 조건의 baseline reuse를 별도 표시합니다.
+-
+-두 데이터셋 42 행의 각 verification/retrieval 결과를 84taskcondition으로 집계하며, 조건 수와 학습 횟수·독립 환자 수를 혼동하지 않습니다.
+-
+-재개 감사는 실패 원문·원자 교체 임시 파일·마지막 이벤트·checkpoint hash·프로세스 신원을 보존한 뒤 진행합니다.
+-
+-terminal placeholder0과 마지막 처리 배치 관측을 분리하고 checkpoint 이후 재실행 구간과 worker augmentation RNG의 비트 연속성 한계를 밝힙니다.
+-
+-공식 지원 resume을 성공했다고 보고하려면 프로세스 존재뿐 아니라 새 global_step 전진이 필요합니다.
+-
+-파일 공유 충돌·AV·권한 등은 실제 증거 없이 원인으로 확정하지 않습니다.
+-
+-## 결과 읽기와 한계
+-
+-| 값 | 읽는 방법 | 한계 |
+-| --- | --- | --- |
+-| 손실 | 해당 학습·검증 단계의 저장 원값 | 시험 정확도와 다름 |
+-| 백분율 | 소수 첫째 자리 반올림·원비율 펼침 | 반올림 100.0%와 실제 1 구분 |
+-| PrivacyScore@1 | 100×(1−P@1) | 고정 공격의 실패율, 익명성 보장 아님 |
+-| 논문 기준 | 비교를 위한 외부 참고값 | 이번 실험의 관측 성능이 아님 |
+-
+-관측 결과와 논문 기준을 출처별로 분리하며 원비율·소수 첫째 자리 반올림·정확히 1의 의미를 보존합니다.
+-
+-PrivacyScore @1의 보수 변환은 고정 공격에 대한 operational metric이며 공식 프라이버시 보장이나 임상 utility를 대신하지 않습니다.
+-
+-원 논문 모든 cohort/ablation 및 역사적 실행 바이너리 동등성을 재현한 것은 아닙니다.
+-
+-공개 원문·전체 비교·라이선스를 보존하고 PHI·medical images·per-image manifests·weights·operational logs는 공개에서 제외합니다.
+-
+-## 전체 차수와 비교
+-
+-| 차수 | 핵심 변경 | 자료 |
+-| --- | --- | --- |
+-| 1차 | 로컬 실험 제어와 화면 | [폴더](../../1차/) · [상세](../../1차/README.md#user-content-reading-level-5) · [비교](../../1차/COMPARISON.md) |
+-| 2차 | 평가 재현 정밀 감사 | [폴더](../../2차/) · [상세](../../2차/README.md#user-content-reading-level-5) · [비교](../../2차/COMPARISON.md) |
+-| 3차 | 새 학습 경로 분리 | [폴더](../../3차/) · [상세](../../3차/README.md#user-content-reading-level-5) · [비교](../../3차/COMPARISON.md) |
+-| 4차 | 한글 경로와 NIH 중복 방어 | [폴더](../../4차/) · [상세](../../4차/README.md#user-content-reading-level-5) · [비교](../../4차/이전_차수_비교.md) |
+-| 5차 | COVID 외부 검증 정제 | [폴더](../../5차/) · [상세](../../5차/README.md#user-content-reading-level-5) · [비교](../../5차/이전_차수_비교.md) |
+-| 6차 | 평가 단계·강도 탐색 | [폴더](../../6차/) · [상세](../../6차/README.md#user-content-reading-level-5) · [비교](../../6차/이전_차수_비교.md) |
+-| 7차 | 저자 원본 목록 기반 새 학습 | [폴더](../../7차/) · [상세](../../7차/README.md#user-content-reading-level-5) · [비교](../../7차/이전_차수_비교.md) |
+-| 8차 | 7차 실시간 연결과 실행 분리 | [폴더](../../8차/) · [상세](../../8차/README.md#user-content-reading-level-5) · [비교](../../8차/이전_차수_비교.md) |
+-
+-각 차수의 상세는 현재 읽기 수준으로 이어집니다.
+-
+-1차의 공개 가중치 평가,2차의 감사,3~6차의 누수 방어 파생 실험,7차의 저자 원본 기반 포팅,8차의 조회 연결을 구분합니다.
+-
+-전체 비교에는 사소한 변경과 바이너리 크기·해시 근거를 따로 보존합니다.
+-
+-최종 학습·논문 성능 검증이 끝났다는 의미의 최종 본은 아직 없습니다.
+-
+-## 논문과 공식 코드
+-
+-[Packhäuser 등 원 논문](https://doi.org/10.1038/s41598-022-19045-3) · [원 저자 고정 코드](https://github.com/kaipackhaeuser/CXR-Patient-ReID/tree/880168f564afa07936a8d8fb3b868b140ab937d9)
+-
+-인용한 외부 논문은 이 프로젝트에서 작성한 원고가 아닙니다.
+-
+-현재 변경 묶음에는 별도 작성 논문 원고가 없으며 원고나 성능을 새로 만들어 넣지 않습니다.
+-
+-<a id="level-5--이전-원격-설명과의-관계"></a>
+-
+-## 이전 원격 설명과의 관계
+-
+-[11/13시점 원격 설명(보존) · 같은 LEVEL 5](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)에는 당시 6차까지의 표·조건·CUDA 중단 관측이 남아 있습니다.
+-
+-현재 7차 학습과 8차 읽기 전용 화면의 결과로 바꿔 읽지 않습니다.
+-
+-현재 문서의 차수 별 정제 시작 시점·원본 목록·처리 배치 해석을 우선 대조하고, 과거 설명 전체는 링크에서 확인할 수 있습니다.
+\ No newline at end of file
++# LEVEL 5 - Expert
++
++| 새 차수 | 같은 수준 상세 |
++|---|---|
++| 13차 | [설명](../../13차/docs/차수설명.md#reading-level-5) |
++| 14차 | [설명](../../14차/docs/차수설명.md#reading-level-5) |
++
++<!-- language-choice:start -->
++🔵 **한국어** · [English overview](../../en/README.md)
++<!-- language-choice:end -->
++
++
++## 현재 실행 정책 · 10차 처음부터
++
++| 확인 대상 | 설명 |
++| --- | --- |
++| 현재 원본 | 7차 학습과 이전 대기열을 중단하고 보관했으며 10차 새 원본 original_000부터 시작합니다. |
++| 21조건 초기화 | 원본 1·블러 10·모자이크 10의 21조건을 공통 ImageNet 초기값·시드3에서 각각 새로 학습합니다. |
++| 이전 체크포인트 | 7차 완료를 기다리거나 이전 CXR 체크포인트를 넘겨받지 않습니다. |
++
++| 구분 | 현재 동작 | 보존 범위 |
++| --- | --- | --- |
++| 상단 학습 |10차 새 원본의 진행·손실·실행 관측 |7차 기록을 현재 진행으로 대신 표시하지 않음 |
++| 강도별 학습 |20조건 버튼과 새 원본 상세를 별도 조회 | 각 조건의 초기화·학습·같은 조건 평가만 결합 |
++| 이전 7차 | 사용자 요청으로 중단한 보관 이력 | 고정 모델 84평가를 새 21모델 결과와 합치지 않음 |
++
++아래 이전 설명의 ‘7차 유지·원본 완료 대기’는 재시작 요청 이전 설계로 보존하며 현재 동작을 뜻하지 않습니다.
++
++새 실행의 준비·학습·완료 여부는 실제 기록으로 확인합니다.
++
++외부 GPU 프로세스 목록은 관측 정보이며 CXR 중복 실행을 차단하고 기존 단계별 메모리 여유 기준은 유지합니다.
++
++CPU 실변환 검사는 import 시간 상한으로 미완료이며 실제 21조건 학습 완료를 주장하지 않습니다.
++
++**원문·코드·분모·재현 조건**을 대조합니다.
++
++원래 구현의 동작을 유지하는 것과 더 강한 누수 방어는 다른 실험입니다.
++
++<details>
++<summary>다른 읽기 수준 선택</summary>
++
++| 읽기 수준 | 설명의 출발점 |
++| --- | --- |
++| [LEVEL 1 - Beginner](../../docs/읽기안내/레벨1.md) | 배경과 용어부터 |
++| [LEVEL 2 - Explorer](../../docs/읽기안내/레벨2.md) | 구성과 연결 원리 |
++| [LEVEL 3 - Practitioner](../../docs/읽기안내/레벨3.md) | 실제 실행과 결과 확인 |
++| [LEVEL 4 - Advanced](../../docs/읽기안내/레벨4.md) | 구현과 실패 처리 |
++| [LEVEL 5 - Expert](../../docs/읽기안내/레벨5.md) | 논문·코드·프로토콜 검토 |
++
++</details>
++
++
++[프로젝트 첫 화면](../../README.md) · [같은 수준 프로필](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨5.md)
++
++<a id="level-510차-강도별-독립-학습"></a>
++
++## 10차 강도별 독립 학습
++
++이 절은 상단의 재시작 요청 이전 설계를 보존한 설명입니다.
++
++현재 실행 정책은 맨 위의 「10차 처음부터」를 따르며, 아래의 7차 유지·원본 완료 대기는 당시 조건으로 읽습니다.
++
++<a id="level-5--재현-프로토콜과-초기화"></a>
++
++### 재현 프로토콜과 초기화
++
++| 확인 대상 | 설명 |
++| --- | --- |
++| 확장 프로토콜 | 10차는 저자 원본 분할 기반 7차를 보존하면서 강도별 재학습을 추가한 확장 프로토콜입니다. |
++| 고정 모델 평가와 구분 | 원 논문 또는 원본 모델의 변환 후 평가와 동일한 실험이라고 주장하지 않습니다. |
++| 조건별 초기화 | 각 강도의 검증·검색 모델을 공통 ImageNet 초기화와 seed 기준에서 새로 생성합니다. |
++| 상태 승계·재개 | 강도 사이의 CXR 가중치·optimizer·scheduler·CBM·RNG 상태 승계는 금지하고, 같은 조건 자체의 검증된 재개와 내부 검색 두 과정 승계는 구분합니다. |
++| 강도·항등 실행 | 강도는 블러와 모자이크 각각 0·1·2·4·8·16·32·64·128·256이며 항등 조건도 독립 실행입니다. |
++
++<a id="level-5--자료변환분할-경계"></a>
++
++### 자료·변환·분할 경계
++
++| 확인 대상 | 설명 |
++| --- | --- |
++| 변환·평가 범위 | 변환 범위, 검증 쌍 양쪽과 검색 학습·검증 자료 처리, 질의·갤러리의 평가 조건은 10차 학습 안내와 코드에 근거해 해석합니다. |
++| 자기 원본 제외 | 자기 원본 제외는 동일 픽셀 중복 및 모든 형태의 누수 제거와 동의어가 아닙니다. |
++| 중복·정제 설계 | 저자 원본 목록의 중복 한계와 4~6차 정제 파생 설계의 차이를 보존합니다. |
++| 자료 역할 | NIH가 학습과 내부 평가의 원천이며 COVID-19는 외부 평가입니다. |
++
++<a id="level-5--공격-성능과-해석"></a>
++
++### 공격 성능과 해석
++
++| 확인 대상 | 설명 |
++| --- | --- |
++| 공격·분모 구분 | 학습된 조건에 맞춘 공격 성능과 고정 공격 모델의 21 조건 평가 결과를 같은 분모로 합치지 않습니다. |
++| PrivacyScore 의미 | PrivacyScore @1은 고정된 실험 조건의 1 순위 재식별 실패율이고 익명성·법적 비식별성·유용성 보장이 아닙니다. |
++| 결과 미측정 | 결과가 없으면 미측정으로 남깁니다. |
++
++<a id="level-5--완료검증-증거"></a>
++
++### 완료·검증 증거
++
++| 확인 대상 | 설명 |
++| --- | --- |
++| 종료·실행 경계 | 원본 전체 종료 증거와 정상 산출물, 큐 중복 실행 방지, 조건별 지문·UUID·체크포인트 경계와 실제 화면 조회를 검증 대상으로 둡니다. |
++| 전체 완료 근거 | 단순 파일 존재나 학습 단계의 완료만으로 후속 평가·전체 실험 완료를 선언하지 않습니다. |
++| 검사·학습 성과 | 구현과 동작 검사 통과는 전체 20 조건의 학습 성과 재현을 뜻하지 않습니다. |
++| 실제 실행 결과 | 실제 수치와 완료 여부는 해당 실행 결과로 확인합니다. |
++
++| 자료 | 연결 |
++| --- | --- |
++| 같은 수준 10차 | [LEVEL 5 설명](../../10차/README.md#user-content-reading-level-5) |
++| 실제 코드와 설정 | [10차 폴더](../../10차/) |
++| 직전 비교 | [9차와의 전체 비교](../../10차/이전_차수_비교.md) |
++
++<a id="level-59차-학습-진행-화면"></a>
++
++## 9차 학습 진행 화면
++
++9차는 **관측 시각화의 변경**이며 7차 실험 프로토콜 수정이나 논문 성능 재현 완료가 아닙니다.
++
++검증 모델 최대 100/검색 출력부 30/검색 전체 50에폭을 각각 분모로 사용하고, 에폭 내부 배치 비율과 단계 진행 비율을 구분합니다.
++
++| 검토 축 |9차에서 확인할 근거 | 배제할 잘못된 해석 |
++| --- | --- | --- |
++| 진행률 | 원 에폭·배치·분모와 계산 함수·경계 회귀 | 세 단계 평균을 전체 시간 완료율로 환산 |
++| 종료 | 조기 종료·단계 완료 저장 증거·현재 상태 | 최대 100에폭 미달을 실패 또는 미완료로 단정 |
++| 처리량 | global_step과 AMP 생략 가능성 | 처리 배치를 실제 optimizer 적용 횟수로 단정 |
++| 시계열 | 유한한 로그 범위·정상 관측·단계·학습/검증 구분 | 최근 꼬리 곡선을 전체 실행 이력으로 설명 |
++| 미측정 | 없는 분모·원값·오래된 기록의 unknown 처리 | 누락 손실·진행률을 0으로 대체 |
++| 변경 범위 |8→9 공개 파일 전체 patch·바이너리 크기/SHA | 화면 수정으로 모델·분할·최종 성능이 달라졌다고 주장 |
++
++7차 원 저자 목록·RNP·검증 CBM enqueue, 본문과 공식 코드의 검증 쌍 서술 차이, 현대 런타임·난수·동률·AUC 신뢰구간 차이는 8차의 과학 검토 한계를 유지합니다.
++
++4~6차의 정제·검증 큐 방어와 7차의 원 저자 구현 경로를 소급해 합치지 않습니다.
++
++원본 1·블러 10·모자이크 10은 고정 모델의 평가 조건이며 강도마다 학습하는 실험이 아닙니다.
++
++새 손실 그래프는 저장된 관측을 설명하며 논문의 AUC·P @1·mAP @R·R-Precision을 대체하지 않습니다.
++
++시간 추정이나 미측정 성과를 만들지 않고, 실제 UI 동작·회귀 검사·학습 생존·전체 학습 및 평가 완 주를 서로 다른 증거로 보고합니다.
++
++특정 운영 식별자·로그·원영상·가중치·개인 지침은 공개 범위에서 제외합니다.
++
++## 현재 전체 차수와 같은 수준 연결
++
++| 차수 | 핵심 변경 | 자료 |
++| --- | --- | --- |
++| 1차 | 로컬 실험 제어와 화면 | [폴더](../../1차/) · [상세](../../1차/README.md#user-content-reading-level-5) · [비교](../../1차/COMPARISON.md) |
++| 2차 | 평가 재현 정밀 감사 | [폴더](../../2차/) · [상세](../../2차/README.md#user-content-reading-level-5) · [비교](../../2차/COMPARISON.md) |
++| 3차 | 새 학습 경로 분리 | [폴더](../../3차/) · [상세](../../3차/README.md#user-content-reading-level-5) · [비교](../../3차/COMPARISON.md) |
++| 4차 | 한글 경로와 NIH 중복 방어 | [폴더](../../4차/) · [상세](../../4차/README.md#user-content-reading-level-5) · [비교](../../4차/이전_차수_비교.md) |
++| 5차 | COVID 외부 검증 정제 | [폴더](../../5차/) · [상세](../../5차/README.md#user-content-reading-level-5) · [비교](../../5차/이전_차수_비교.md) |
++| 6차 | 평가 단계·강도 탐색 | [폴더](../../6차/) · [상세](../../6차/README.md#user-content-reading-level-5) · [비교](../../6차/이전_차수_비교.md) |
++| 7차 | 저자 원본 목록 기반 새 학습 | [폴더](../../7차/) · [상세](../../7차/README.md#user-content-reading-level-5) · [비교](../../7차/이전_차수_비교.md) |
++| 8차 | 7차 실시간 연결과 실행 분리 | [폴더](../../8차/) · [상세](../../8차/README.md#user-content-reading-level-5) · [비교](../../8차/이전_차수_비교.md) |
++| 9차 | 학습 진행률·세 단계·손실 추이 | [폴더](../../9차/) · [상세](../../9차/README.md#user-content-reading-level-5) · [비교](../../9차/이전_차수_비교.md) |
++
++[9차의 같은 수준 상세](../../9차/README.md#user-content-reading-level-5) · [8차의 같은 수준 상세](../../8차/README.md#user-content-reading-level-5) · [8→9 전체 비교](../../9차/이전_차수_비교.md)
++
++<a id="level-58차까지의-안내-원문"></a>
++
++## 8차까지의 안내 원문
++
++아래는 8차까지의 설명입니다.
++
++당시 화면 8차의 조건·절차·관측을 그대로 보존하며 현재 9차의 완주나 성능으로 바꾸지 않습니다.
++
++<a id="level-5--전문-검토-시-먼저-확인할-계약"></a>
++
++## 전문 검토 시 먼저 확인할 계약
++
++| 검토 축 | 현재 7차/8차 근거 | 앞선 차수와의 구분 | 남은 판정 |
++| --- | --- | --- | --- |
++| 모델·입력 | 공식 ImageNet 초기값·원 NIH112,120/COVID781 | 1차 최종 모델 평가와 별개; 3차 중복 차단·준비 실패, 4차부터 NIH112,086장 정제, 5차부터 COVID777장 정제, 6차는 5차 연결과 구분 | 역사적 바이너리·난수 흐름 동일성은 미확인 |
++| 학습 선택 | 검증 best/검색 phase 최종·RNP 공식 분기 | 본문 고정 검증 설명과 randomized validation 차이 | 시험 선택 금지·전체 학습 종료 별도 확인 |
++| CBM·AMP | PML0.9.94 validation 큐갱신/native AMP skip | 3~6차큐차단·동일배치재시도와 다름 | 처리 batch·optimizer 적용·저장 checkpoint 분리 |
++| 평가·구간 | 고정 모델·L2·자기대각제외·tie·pair bootstrap | FAISS/원 bootstrap 버그 복제 안함 | 원 논문 모든 cohort/ablation 수행 아님 |
++| 대시보드 | 고정 UUID/read-only·현재 프로세스 +신선도 | 6차의 5차 제어 연결을 제거 | 관측캐시한계·전체 성능 미확인 유지 |
++
++현재 7차 계산·8차 표시와 전문 원문을 대조할 때 global_step은 **단계 내 처리 배치 기록**으로 읽습니다.
++
++비유한 기울기에서 AMP가 optimizer 적용을 생략할 수 있으므로 마지막 이벤트를 마지막 optimizer 적용으로 부르지 않습니다.
++
++전문 원문에 나타난 운영 관측과 본문·공식 코드·환경의 차이를 함께 확인하며, 다음은 기존 전문 설명과 전체 차수 연결을 보존한 내용입니다.
++
++## 목적과 입출력
++
++| 입력 | 처리 | 출력 |
++| --- | --- | --- |
++| 흉부 X 선 두 장 | 같은 사람 여부 검증 | 점수·AUC·정확도 |
++| 기준 사진과 후보 사진들 | 같은 환자의 다른 영상 검색 | P@1·mAP@R·R-Precision |
++| 학습·평가 기록 파일 | 8차 조회 화면에서 읽기 | 현재 단계·강도·측정값 |
++
++원 저자의 NIH·COVID 목록과 학습 구성을 기준으로 새 ImageNet 초기값에서 시작하는 Windows 포팅입니다.
++
++이전 5차 모델을 이어받거나 공개 최종 CXR 가중치만 평가하는 경로가 아닙니다.
++
++재현 단위는 논문 본문의 프로토콜, 고정한 저자 커밋의 실제 분기, 현재 포팅의 실행 환경으로 분리합니다.
++
++verification pair 분모와 retrieval의 적격 질의·전체 gallery 분모를 대조합니다.
++
++duplicate를 보존한 저자 목록과 중복 제거 파생 목록을 동등한 시험 집합으로 취급하지 않습니다.
++
++exact-image 대각 제외와 동률 정렬이 original FAISS의 첫 이웃 제거 가정과 달라질 수 있음을 기록합니다.
++
++## 구성과 조건
++
++| 부분 | 현재 7차 기준 | 확인할 점 |
++| --- | --- | --- |
++| 검증 학습 | 256px·배치 32·Adam0.0001·최대 100 에폭·patience5 | 최저 검증 손실 가중치 선택 |
++| 검색 학습 | 1024px·128차원·출력부 30/전체 50에폭 | 단계별 최종 가중치·SGD/OneCycle |
++| 평가 | 원본 1 +블러 10 +모자이크 10 | NIH·COVID, 검증·검색을 각각 구분 |
++| 변환 강도 | 두 변환 모두 0,1,2,4,8,16,32,64,128,256 | 질의만 변형, 원본 갤러리 고정 |
++| 결과 묶음 | 42 데이터 행·84과제 조건 | 항등 변환의 원본 결과 재사용 명시 |
++
++검증은 256px·배치 32·Adam0.0001·최대 100 에폭·patience5·최저 검증 손실 모델 선택입니다.
++
++검색은 1024px·128차원·30/50에폭·SGD momentum0.9·weight decay1e-5·OneCycle maxLR0.158489·block8·CBM128을 사용합니다.
++
++모델 토폴로지·RNP train/validation 생성·strict threshold>0.5·best validation-loss 선택, retrieval phase1 freeze/BNtrain·phase2 final-epoch 초기화·SGD/OneCycle·PML0.9.94 CBM128/block8을 공식 구현과 대조합니다.
++
++논문 본문의 고정 balanced validation 설명과 공식 randomized 분기의 매 epoch val negative 재추출은 서술상 차이가 있으므로 동일성의 근거를 분기별로 한정합니다.
++
++AMP overflow skip, activation checkpoint RNG/BN 복원, CBM validation enqueue를 포함한 포팅 범위를 공개합니다.
++
++## 사용과 오류 확인
++
++| 목적 | 실행 또는 자료 | 확인 사항 |
++| --- | --- | --- |
++| 현재 화면 | Node.js로 8차/server.mjs 실행 | 127.0.0.1:8787의 7차 연결 표시 |
++| 기존 학습 재개 | 로컬 7차 All-In-One.ps1 -Action resume | 동일 실행·설정·분할·체크포인트 결합 |
++| 새 학습 | 로컬 7차 start | 새로운 실행이며 기존 resume과 다름 |
++| 상태 확인 | progress.json·events.jsonl·체크포인트 | 현재 상태와 마지막 정상 기록을 구분 |
++| 평가 확인 | evaluation_results.json·privacy_results.csv | 실제 측정이 없으면 미측정 |
++
++Node.js로 8차/server.mjs를 실행하고127.0.0.1:8787에 접속합니다.
++
++현재 7차의 검증된 UUID 아래 기록만 읽고 화면에서 학습 시작·종료 명령을 보내지 않습니다.
++
++원본·강도 선택, 원값 확인, 테마·모션 제어는 조회입니다.
++
++실행은 source/config/split/environment binding과 UUID별 checkpoint provenance에 결합합니다.
++
++8차 서버는 7차 런 경계를 읽는 관측 계층으로 학습을 제어하지 않습니다.
++
++질의 처리만 변경하고 원본 gallery와 baseline weights를 고정한 확장 평가에서 항등 조건의 baseline reuse를 별도 표시합니다.
++
++두 데이터셋 42 행의 각 verification/retrieval 결과를 84taskcondition으로 집계하며, 조건 수와 학습 횟수·독립 환자 수를 혼동하지 않습니다.
++
++재개 감사는 실패 원문·원자 교체 임시 파일·마지막 이벤트·checkpoint hash·프로세스 신원을 보존한 뒤 진행합니다.
++
++terminal placeholder0과 마지막 처리 배치 관측을 분리하고 checkpoint 이후 재실행 구간과 worker augmentation RNG의 비트 연속성 한계를 밝힙니다.
++
++공식 지원 resume을 성공했다고 보고하려면 프로세스 존재뿐 아니라 새 global_step 전진이 필요합니다.
++
++파일 공유 충돌·AV·권한 등은 실제 증거 없이 원인으로 확정하지 않습니다.
++
++## 결과 읽기와 한계
++
++| 값 | 읽는 방법 | 한계 |
++| --- | --- | --- |
++| 손실 | 해당 학습·검증 단계의 저장 원값 | 시험 정확도와 다름 |
++| 백분율 | 소수 첫째 자리 반올림·원비율 펼침 | 반올림 100.0%와 실제 1 구분 |
++| PrivacyScore@1 | 100×(1−P@1) | 고정 공격의 실패율, 익명성 보장 아님 |
++| 논문 기준 | 비교를 위한 외부 참고값 | 이번 실험의 관측 성능이 아님 |
++
++관측 결과와 논문 기준을 출처별로 분리하며 원비율·소수 첫째 자리 반올림·정확히 1의 의미를 보존합니다.
++
++PrivacyScore @1의 보수 변환은 고정 공격에 대한 operational metric이며 공식 프라이버시 보장이나 임상 utility를 대신하지 않습니다.
++
++원 논문 모든 cohort/ablation 및 역사적 실행 바이너리 동등성을 재현한 것은 아닙니다.
++
++공개 원문·전체 비교·라이선스를 보존하고 PHI·medical images·per-image manifests·weights·operational logs는 공개에서 제외합니다.
++
++## 전체 차수와 비교
++
++| 차수 | 핵심 변경 | 자료 |
++| --- | --- | --- |
++| 1차 | 로컬 실험 제어와 화면 | [폴더](../../1차/) · [상세](../../1차/README.md#user-content-reading-level-5) · [비교](../../1차/COMPARISON.md) |
++| 2차 | 평가 재현 정밀 감사 | [폴더](../../2차/) · [상세](../../2차/README.md#user-content-reading-level-5) · [비교](../../2차/COMPARISON.md) |
++| 3차 | 새 학습 경로 분리 | [폴더](../../3차/) · [상세](../../3차/README.md#user-content-reading-level-5) · [비교](../../3차/COMPARISON.md) |
++| 4차 | 한글 경로와 NIH 중복 방어 | [폴더](../../4차/) · [상세](../../4차/README.md#user-content-reading-level-5) · [비교](../../4차/이전_차수_비교.md) |
++| 5차 | COVID 외부 검증 정제 | [폴더](../../5차/) · [상세](../../5차/README.md#user-content-reading-level-5) · [비교](../../5차/이전_차수_비교.md) |
++| 6차 | 평가 단계·강도 탐색 | [폴더](../../6차/) · [상세](../../6차/README.md#user-content-reading-level-5) · [비교](../../6차/이전_차수_비교.md) |
++| 7차 | 저자 원본 목록 기반 새 학습 | [폴더](../../7차/) · [상세](../../7차/README.md#user-content-reading-level-5) · [비교](../../7차/이전_차수_비교.md) |
++| 8차 | 7차 실시간 연결과 실행 분리 | [폴더](../../8차/) · [상세](../../8차/README.md#user-content-reading-level-5) · [비교](../../8차/이전_차수_비교.md) |
++
++각 차수의 상세는 현재 읽기 수준으로 이어집니다.
++
++1차의 공개 가중치 평가,2차의 감사,3~6차의 누수 방어 파생 실험,7차의 저자 원본 기반 포팅,8차의 조회 연결을 구분합니다.
++
++전체 비교에는 사소한 변경과 바이너리 크기·해시 근거를 따로 보존합니다.
++
++최종 학습·논문 성능 검증이 끝났다는 의미의 최종 본은 아직 없습니다.
++
++## 논문과 공식 코드
++
++[Packhäuser 등 원 논문](https://doi.org/10.1038/s41598-022-19045-3) · [원 저자 고정 코드](https://github.com/kaipackhaeuser/CXR-Patient-ReID/tree/880168f564afa07936a8d8fb3b868b140ab937d9)
++
++인용한 외부 논문은 이 프로젝트에서 작성한 원고가 아닙니다.
++
++현재 변경 묶음에는 별도 작성 논문 원고가 없으며 원고나 성능을 새로 만들어 넣지 않습니다.
++
++<a id="level-5--이전-원격-설명과의-관계"></a>
++
++## 이전 원격 설명과의 관계
++
++[11/13시점 원격 설명(보존) · 같은 LEVEL 5](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)에는 당시 6차까지의 표·조건·CUDA 중단 관측이 남아 있습니다.
++
++현재 7차 학습과 8차 읽기 전용 화면의 결과로 바꿔 읽지 않습니다.
++
++현재 문서의 차수 별 정제 시작 시점·원본 목록·처리 배치 해석을 우선 대조하고, 과거 설명 전체는 링크에서 확인할 수 있습니다.
+diff --git a/en/README.md b/en/README.md
+index 75f2357..fd05d1d 100644
+--- a/en/README.md
++++ b/en/README.md
+@@ -1,3 +1,26 @@
++# CXR-Privacy-Lab
++
++[한국어](../README.md)
++
++**Independent-training source and a read-only viewer for chest-X-ray re-identification.**
++Revision 13 covers source and CPU checks; revision 14 covers the viewer. Neither establishes newly completed GPU performance.
++
++| Reading level | Focus |
++|---|---|
++| [LEVEL 1 - Beginner](docs/levels/level1.md) | Purpose and outcome |
++| [LEVEL 2 - Explorer](docs/levels/level2.md) | Data and flow |
++| [LEVEL 3 - Practitioner](docs/levels/level3.md) | Implementation and setup |
++| [LEVEL 4 - Advanced](docs/levels/level4.md) | Contracts and failure boundaries |
++| [LEVEL 5 - Expert](docs/levels/level5.md) | Evaluation and reproduction limits |
++
++| Revision | Detailed explanation |
++|---|---|
++| 13차 | [Read](docs/round13.md) |
++| 14차 | [Read](docs/round14.md) |
++
++<details>
++<summary>Earlier revision descriptions</summary>
++
+ <a id="흉부-엑스레이-환자-재식별-실험"></a>
+ <!-- readme-header32:start -->
+ <a name="chest-x-ray-patient-re-identification-experiment"></a>
+@@ -265,3 +288,5 @@ Its complete tables, settings, and execution guide are preserved and distinguish
+ Each level's earlier descriptions are linked from the current LEVEL 1–5 guides.
+ 
+ </details>
++
++</details>
+diff --git a/en/docs/levels/level1.md b/en/docs/levels/level1.md
+new file mode 100644
+index 0000000..9515a43
+--- /dev/null
++++ b/en/docs/levels/level1.md
+@@ -0,0 +1,14 @@
++# LEVEL 1 - Beginner
++
++[Project home](../../README.md) · [한국어](../../../docs/읽기안내/레벨1.md)
++
++[LEVEL 2](level2.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
++
++**Read the new revisions at the selected level.**
++
++| Revision | Same-level explanation |
++|---|---|
++| 13차 | [Read](../round13.md#reading-level-1) |
++| 14차 | [Read](../round14.md#reading-level-1) |
++
++Earlier revisions remain available in the [Korean historical guide](../../../docs/읽기안내/레벨1.md). New source validation is distinct from completed research performance.
+diff --git a/en/docs/levels/level2.md b/en/docs/levels/level2.md
+new file mode 100644
+index 0000000..ec7854e
+--- /dev/null
++++ b/en/docs/levels/level2.md
+@@ -0,0 +1,14 @@
++# LEVEL 2 - Explorer
++
++[Project home](../../README.md) · [한국어](../../../docs/읽기안내/레벨2.md)
++
++[LEVEL 1](level1.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
++
++**Read the new revisions at the selected level.**
++
++| Revision | Same-level explanation |
++|---|---|
++| 13차 | [Read](../round13.md#reading-level-2) |
++| 14차 | [Read](../round14.md#reading-level-2) |
++
++Earlier revisions remain available in the [Korean historical guide](../../../docs/읽기안내/레벨2.md). New source validation is distinct from completed research performance.
+diff --git a/en/docs/levels/level3.md b/en/docs/levels/level3.md
+new file mode 100644
+index 0000000..4e5a91d
+--- /dev/null
++++ b/en/docs/levels/level3.md
+@@ -0,0 +1,14 @@
++# LEVEL 3 - Practitioner
++
++[Project home](../../README.md) · [한국어](../../../docs/읽기안내/레벨3.md)
++
++[LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
++
++**Read the new revisions at the selected level.**
++
++| Revision | Same-level explanation |
++|---|---|
++| 13차 | [Read](../round13.md#reading-level-3) |
++| 14차 | [Read](../round14.md#reading-level-3) |
++
++Earlier revisions remain available in the [Korean historical guide](../../../docs/읽기안내/레벨3.md). New source validation is distinct from completed research performance.
+diff --git a/en/docs/levels/level4.md b/en/docs/levels/level4.md
+new file mode 100644
+index 0000000..d741196
+--- /dev/null
++++ b/en/docs/levels/level4.md
+@@ -0,0 +1,14 @@
++# LEVEL 4 - Advanced
++
++[Project home](../../README.md) · [한국어](../../../docs/읽기안내/레벨4.md)
++
++[LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 3](level3.md) · [LEVEL 5](level5.md)
++
++**Read the new revisions at the selected level.**
++
++| Revision | Same-level explanation |
++|---|---|
++| 13차 | [Read](../round13.md#reading-level-4) |
++| 14차 | [Read](../round14.md#reading-level-4) |
++
++Earlier revisions remain available in the [Korean historical guide](../../../docs/읽기안내/레벨4.md). New source validation is distinct from completed research performance.
+diff --git a/en/docs/levels/level5.md b/en/docs/levels/level5.md
+new file mode 100644
+index 0000000..3b6d148
+--- /dev/null
++++ b/en/docs/levels/level5.md
+@@ -0,0 +1,14 @@
++# LEVEL 5 - Expert
++
++[Project home](../../README.md) · [한국어](../../../docs/읽기안내/레벨5.md)
++
++[LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md)
++
++**Read the new revisions at the selected level.**
++
++| Revision | Same-level explanation |
++|---|---|
++| 13차 | [Read](../round13.md#reading-level-5) |
++| 14차 | [Read](../round14.md#reading-level-5) |
++
++Earlier revisions remain available in the [Korean historical guide](../../../docs/읽기안내/레벨5.md). New source validation is distinct from completed research performance.
+diff --git a/en/docs/round13.md b/en/docs/round13.md
+new file mode 100644
+index 0000000..de896ca
+--- /dev/null
++++ b/en/docs/round13.md
+@@ -0,0 +1,68 @@
++# Round 13 · Saved 41-condition independent-training source
++
++[한국어](../../13차/docs/차수설명.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++**Source validation and actual training results are distinct.**
++
++| Item | Behavior and condition | Meaning and boundary |
++|---|---|---|
++| Problem | Verify whether two X-rays belong to one patient and retrieve matching patients | Greater attack success indicates greater re-identification under that attack |
++| Conditions | Original 1 + blur 20 + mosaic 20 = 41 | Independent ImageNet initialization and seed 3 for each condition |
++| Saved revision | Repaired source and CPU-scoped validation | No actual training was started in this revision |
++| Interpretation | Retain errors and unmeasured states | Missing performance is neither zero nor success |
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++**Source validation and actual training results are distinct.**
++
++| Item | Behavior and condition | Meaning and boundary |
++|---|---|---|
++| Data | NIH training/internal evaluation; COVID external test | COVID is excluded from training and calibration |
++| Flow | Calibrate nMSE on NIH training samples → prepare → verification → retrieval head → full retrieval → evaluate | Equal nMSE is not equal privacy |
++| Retrieval | Exclude the exact query image index | Removing the first neighbor unconditionally is retained only as an author-style auxiliary comparison |
++| Separation | Image separation, patient separation and duplicate checks differ | NIH and COVID results are not pooled into one accuracy |
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++**Source validation and actual training results are distinct.**
++
++| Item | Behavior and condition | Meaning and boundary |
++|---|---|---|
++| Implementation | src/cxr13 preparation, training, evaluation, seals and tests | This public copy is a Python-source subset |
++| Original execution boundary | The Windows revision-13 runner restricts execution to the original E research directory | Restriction retained; installer ZIP, embedded PowerShell package and private environment are not distributed |
++| Resume | Restore model, optimizer, scheduler, AMP, CBM and RNG for the same condition | Reject other-condition checkpoints and changed source/environment |
++| Checks | Distinguish changed-scope CPU and synthetic test evidence | Do not claim a final 48/48 aggregate pass or CUDA success |
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++**Source validation and actual training results are distinct.**
++
++| Item | Behavior and condition | Meaning and boundary |
++|---|---|---|
++| Completion contract | READY, condition, initialization, preceding weights, history and evaluation seals | File existence alone is insufficient |
++| Repair | Separate the Torch parent from a FAISS child process | Retain actual FAISS IndexFlatL2 without permitting duplicate OpenMP runtimes |
++| Evaluation | AUC, accuracy, specificity, recall, precision, F1; P@1, mAP@R, R-Precision | Separate valid-query, gallery, patient and singleton denominators |
++| Failure | Reject timeouts, child failures, damaged files and mismatched results | Retain the original failure instead of merging it into success |
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++**Source validation and actual training results are distinct.**
++
++| Item | Behavior and condition | Meaning and boundary |
++|---|---|---|
++| Verification | Siamese ResNet50, input256, RNP, Adam 1e−4, BCE logits, batch32, max100/patience5 | Fixed 50,000 validation pairs differs from per-epoch author RNP regeneration |
++| Retrieval | ResNet50, input1024, concatenated Max/Avg5×5, embedding128, CBM128, block8 | SGD/OneCycle, head30 then full50 epochs |
++| Evaluation precision | FP32 embedding evaluation with batch32 | Separate from mixed-precision training |
++| Reproduction limit | Compare with fixed author commit 880168f564afa07936a8d8fb3b868b140ab937d9 and paper | Bitwise equality in modern Torch/CUDA/FAISS and reproduction of paper metrics remain unproven |
+diff --git a/en/docs/round14.md b/en/docs/round14.md
+new file mode 100644
+index 0000000..aac0fd6
+--- /dev/null
++++ b/en/docs/round14.md
+@@ -0,0 +1,64 @@
++# Round 14 · Read-only experiment dashboard
++
++[한국어](../../14차/docs/차수설명.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++**The viewer is not an experiment controller.**
++
++| Item | Behavior and condition | Meaning and boundary |
++|---|---|---|
++| Purpose | Read-only display of saved revision-13 records | No training start, stop or resume control |
++| Views | Eight views: overview, conditions, curves, media, evaluation, data, methods and verification | Do not fabricate scores or images |
++| State | Separate not-run, completed and awaiting verification | Saved state does not prove process liveness |
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++**The viewer is not an experiment controller.**
++
++| Item | Behavior and condition | Meaning and boundary |
++|---|---|---|
++| Input | Revision-13 records, calibration, seals and media from this project | Do not mix revision-7 or revision-10 results |
++| Flow | Check local files → state adapter → GET API → browser | Refresh saved records every three seconds |
++| Representation | 41 conditions × verification, retrieval head and full retrieval | Before calibration, show level identifiers and uncalibrated status |
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++**The viewer is not an experiment controller.**
++
++| Item | Behavior and condition | Meaning and boundary |
++|---|---|---|
++| Run | Node server.mjs --port 8787 or the read-only PowerShell launcher | Do not launch the training PowerShell file to open this dashboard |
++| Dependencies | Node standard library and Python bridge for completed-result seals | Use CXR_DASHBOARD_PYTHON or python on PATH; research dependencies remain separate |
++| Public tests | npm test runs synthetic Node adapter tests | Browser tests require installed Playwright and a separate read-only server |
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++**The viewer is not an experiment controller.**
++
++| Item | Behavior and condition | Meaning and boundary |
++|---|---|---|
++| Read boundary | Accept loopback Host and GET/HEAD; POST405 and unknown API404 | Reject path traversal, symbolic links and oversized files |
++| Completion verification | Validate canonical condition, calibration fingerprint, source, weights, history and result seals | Unverified completion records are not confirmed results |
++| Cache | Invalidate verification cache after source or result changes | Exclude mismatched conditions and phase histories |
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++**The viewer is not an experiment controller.**
++
++| Item | Behavior and condition | Meaning and boundary |
++|---|---|---|
++| Inherited evidence | Six Node tests, three separate synthetic seal checks; 1440/768/390px and eight views | Bound to original source on 2026-11-25; not medical-data or GPU training evidence |
++| Interaction | Zero values, mAP@R, hover/focus/Enter/Escape, touch, zoom, themes and selection persistence | Synthetic curves and shapes replace browser responses; they are not research results |
++| This public copy | Make the Python fallback and browser imports portable | Recheck the changed adapter with current Node tests; do not claim all browser tests were rerun |
++| Excluded | Medical images, source lists, weights, private instructions and operational records | No newly completed experimental performance is presented |

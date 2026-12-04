@@ -1,0 +1,64 @@
+# Round 14 · Read-only experiment dashboard
+
+[한국어](../../14차/docs/차수설명.md)
+
+<a id="reading-level-1"></a>
+
+## LEVEL 1 - Beginner
+
+**The viewer is not an experiment controller.**
+
+| Item | Behavior and condition | Meaning and boundary |
+|---|---|---|
+| Purpose | Read-only display of saved revision-13 records | No training start, stop or resume control |
+| Views | Eight views: overview, conditions, curves, media, evaluation, data, methods and verification | Do not fabricate scores or images |
+| State | Separate not-run, completed and awaiting verification | Saved state does not prove process liveness |
+
+<a id="reading-level-2"></a>
+
+## LEVEL 2 - Explorer
+
+**The viewer is not an experiment controller.**
+
+| Item | Behavior and condition | Meaning and boundary |
+|---|---|---|
+| Input | Revision-13 records, calibration, seals and media from this project | Do not mix revision-7 or revision-10 results |
+| Flow | Check local files → state adapter → GET API → browser | Refresh saved records every three seconds |
+| Representation | 41 conditions × verification, retrieval head and full retrieval | Before calibration, show level identifiers and uncalibrated status |
+
+<a id="reading-level-3"></a>
+
+## LEVEL 3 - Practitioner
+
+**The viewer is not an experiment controller.**
+
+| Item | Behavior and condition | Meaning and boundary |
+|---|---|---|
+| Run | Node server.mjs --port 8787 or the read-only PowerShell launcher | Do not launch the training PowerShell file to open this dashboard |
+| Dependencies | Node standard library and Python bridge for completed-result seals | Use CXR_DASHBOARD_PYTHON or python on PATH; research dependencies remain separate |
+| Public tests | npm test runs synthetic Node adapter tests | Browser tests require installed Playwright and a separate read-only server |
+
+<a id="reading-level-4"></a>
+
+## LEVEL 4 - Advanced
+
+**The viewer is not an experiment controller.**
+
+| Item | Behavior and condition | Meaning and boundary |
+|---|---|---|
+| Read boundary | Accept loopback Host and GET/HEAD; POST405 and unknown API404 | Reject path traversal, symbolic links and oversized files |
+| Completion verification | Validate canonical condition, calibration fingerprint, source, weights, history and result seals | Unverified completion records are not confirmed results |
+| Cache | Invalidate verification cache after source or result changes | Exclude mismatched conditions and phase histories |
+
+<a id="reading-level-5"></a>
+
+## LEVEL 5 - Expert
+
+**The viewer is not an experiment controller.**
+
+| Item | Behavior and condition | Meaning and boundary |
+|---|---|---|
+| Inherited evidence | Six Node tests, three separate synthetic seal checks; 1440/768/390px and eight views | Bound to original source on 2026-11-25; not medical-data or GPU training evidence |
+| Interaction | Zero values, mAP@R, hover/focus/Enter/Escape, touch, zoom, themes and selection persistence | Synthetic curves and shapes replace browser responses; they are not research results |
+| This public copy | Make the Python fallback and browser imports portable | Recheck the changed adapter with current Node tests; do not claim all browser tests were rerun |
+| Excluded | Medical images, source lists, weights, private instructions and operational records | No newly completed experimental performance is presented |

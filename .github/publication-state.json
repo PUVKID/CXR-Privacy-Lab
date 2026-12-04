@@ -1,0 +1,11 @@
+{
+  "published": {
+    "cxr13-14-source-and-viewer": {
+      "published_at": "2026-12-04T13:12:09.372403+00:00",
+      "allocated_date": "2026-12-04",
+      "payload_commit": "c0326bc652cd28a975c79b843152d07e4e99b2a2",
+      "files": 86,
+      "source_parent": "fbb2323a8f7846196c4bdb673bf79244841f1fd3"
+    }
+  }
+}
