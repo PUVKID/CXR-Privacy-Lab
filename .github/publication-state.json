@@ -6,6 +6,13 @@
       "payload_commit": "c0326bc652cd28a975c79b843152d07e4e99b2a2",
       "files": 86,
       "source_parent": "fbb2323a8f7846196c4bdb673bf79244841f1fd3"
+    },
+    "cxr15-manager-tools": {
+      "published_at": "2026-12-11T14:07:17.671346+00:00",
+      "allocated_date": "2026-12-11",
+      "payload_commit": "bfe8499007f750583aeb8b69afeb9cc47724f616",
+      "files": 30,
+      "source_parent": "392b60ab9148558b50e4c6bd50e85f91276ddcab"
     }
   }
 }

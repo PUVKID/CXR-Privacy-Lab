@@ -6,6 +6,11 @@
 
 # LEVEL 1 - Beginner
 
+| Revision | Same-level details |
+|---|---|
+| 15차 | [LEVEL 1](../round15.md#reading-level-1) |
+
+
 [Project home](../../README.md) · [한국어](../../../docs/읽기안내/레벨1.md)
 
 [LEVEL 2](level2.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
