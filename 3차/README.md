@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=3%EC%B0%A8%2FREADME.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=3%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 3차 — 새 학습 경로 분리
@@ -18,8 +17,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner · 배경과 용어부터 읽기
 
@@ -59,15 +56,12 @@
 | **CBM·검증 자료** | CBM은 최근 사진 특징을 기억하는 공간입니다. 3차는 따로 보는 검증 자료가 그 학습 기억을 바꾸지 않게 막습니다. |
 | **체크포인트·UUID** | 체크포인트는 모델과 학습 상태의 저장 파일이고 UUID는 서로 다른 실행을 구분하는 고유 표지입니다. |
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer · 구성과 조건의 관계
 
@@ -98,15 +92,12 @@
 
 [2수준 프로젝트 안내](../docs/읽기안내/레벨2.md) · [직전 차수](../2차/README.md#user-content-reading-level-2) · [다음 차수](../4차/README.md#user-content-reading-level-2) · [전체 파일 비교](COMPARISON.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner · 실행·점검 절차
 
@@ -137,15 +128,12 @@
 
 [3수준 프로젝트 안내](../docs/읽기안내/레벨3.md) · [직전 차수](../2차/README.md#user-content-reading-level-3) · [다음 차수](../4차/README.md#user-content-reading-level-3) · [전체 파일 비교](COMPARISON.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced · 설계 경계와 변경 영향
 
@@ -176,7 +164,6 @@ AMP 비유한 값에서 상태를 복원하고 같은 배치를 재시도하는 
 
 [4수준 프로젝트 안내](../docs/읽기안내/레벨4.md) · [직전 차수](../2차/README.md#user-content-reading-level-4) · [다음 차수](../4차/README.md#user-content-reading-level-4) · [전체 파일 비교](COMPARISON.md)
 
-
 </details>
 
 <details>
@@ -184,15 +171,11 @@ AMP 비유한 값에서 상태를 복원하고 같은 배치를 재시도하는 
 
 <a id="reading-level-5"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert · 전체 상세와 근거
 
 [11/13시점 원격 설명(보존) · 같은 LEVEL 5](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/3%EC%B0%A8/README.md#reading-level-5) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
 <a id="-3차--학습부터-다시-수행하는-흉부-x-선-재식별-실험"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 3차 — 학습부터 다시 수행하는 흉부 X 선 재식별 실험
 
@@ -201,8 +184,6 @@ AMP 비유한 값에서 상태를 복원하고 같은 배치를 재시도하는 
 데이터 준비·검증이 끝나면 검증 모델, 검색 모델 출력부, 검색 모델 전체를 순서대로 학습하고 이 실행에서 생성한 가중치로 원본·블러·모자이크를 평가합니다. ImageNet 초기화는 논문상 설정이며 CXR 최종 가중치 재사용과 구분합니다.
 
 <a id="-실행"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실행
 
@@ -234,8 +215,6 @@ AMP 비유한 값에서 상태를 복원하고 같은 배치를 재시도하는 
 
 <a id="-지표-해석"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 지표 해석
 
 프라이버시 점수 `100 × (1 − CMC@1)`는 고정된 공격 모델과 검색 집합에서의 1 순위 재식별 실패율입니다.
@@ -248,8 +227,6 @@ AMP 비유한 값에서 상태를 복원하고 같은 배치를 재시도하는 
 
 <a id="-검증과-공개-경계"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 검증과 공개 경계
 
 **검사와 독립 검토 결과는 실제 실행 뒤 별도로 기록합니다.**
@@ -259,8 +236,6 @@ AMP 비유한 값에서 상태를 복원하고 같은 배치를 재시도하는 
 의료 원영상·영상별 목록·환자 식별자·학습 가중치·실행 로그·개인 지침은 공개하지 않습니다. 제공 패키지 자체의 재배포 권한이 확인되지 않은 평가 엔진은 로컬에서 보존하며 공개 대상에서 보류합니다.
 
 <a id="-근거"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 근거
 
@@ -275,4 +250,3 @@ AMP 비유한 값에서 상태를 복원하고 같은 배치를 재시도하는 
 [5수준 프로젝트 안내](../docs/읽기안내/레벨5.md) · [직전 차수](../2차/README.md#user-content-reading-level-5) · [다음 차수](../4차/README.md#user-content-reading-level-5)
 
 </details>
-

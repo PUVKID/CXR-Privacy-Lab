@@ -1,8 +1,5 @@
 # 도구 구성
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
 | 소스 | 역할 |
 | :--- | :--- |
 | **통합관리/실험_통합관리.ps1** | WinForms·상태 판정·1회 재개 요청·ZIP 버튼 |

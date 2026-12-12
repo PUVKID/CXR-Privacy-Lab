@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=6%EC%B0%A8%2FREADME.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=6%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 6차 — 평가 단계·강도 탐색
@@ -18,8 +17,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner · 배경과 용어부터 읽기
 
@@ -56,15 +53,12 @@
 | **AUC·Rank1·원비율** | AUC는 두 환자 여부 점수의 구별 정도, Rank1은 맨 앞 후보 성공률입니다.<br>원비율은 백분율로 바꾸기 전 저장 숫자입니다. |
 | **CUDA·실행 버전** | CUDA는 GPU 계산 도구입니다.<br>화면 6차와 실제 계산 5차는 버전이 다르며 계산 오류는 화면 선택 기능의 성공과 별개입니다. |
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer · 구성과 조건의 관계
 
@@ -95,15 +89,12 @@
 
 [2수준 프로젝트 안내](../docs/읽기안내/레벨2.md) · [직전 차수](../5차/README.md#user-content-reading-level-2) · [다음 차수](../7차/README.md#user-content-reading-level-2) · [전체 파일 비교](이전_차수_비교.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner · 실행·점검 절차
 
@@ -134,15 +125,12 @@ CUDA 오류가 있는 과거 실행은 중단 상태로 남기고 오류 0을 �
 
 [3수준 프로젝트 안내](../docs/읽기안내/레벨3.md) · [직전 차수](../5차/README.md#user-content-reading-level-3) · [다음 차수](../7차/README.md#user-content-reading-level-3) · [전체 파일 비교](이전_차수_비교.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced · 설계 경계와 변경 영향
 
@@ -173,7 +161,6 @@ API executionRoot는 5차, 정적 root는 6차여서 제어·로그·결과 모�
 
 [4수준 프로젝트 안내](../docs/읽기안내/레벨4.md) · [직전 차수](../5차/README.md#user-content-reading-level-4) · [다음 차수](../7차/README.md#user-content-reading-level-4) · [전체 파일 비교](이전_차수_비교.md)
 
-
 </details>
 
 <details>
@@ -181,15 +168,11 @@ API executionRoot는 5차, 정적 root는 6차여서 제어·로그·결과 모�
 
 <a id="reading-level-5"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert · 전체 상세와 근거
 
 [11/13시점 원격 설명(보존) · 같은 LEVEL 5](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/6%EC%B0%A8/README.md#reading-level-5) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
 <a id="-6차--단계와-강도를-골라-보는-재식별-실험"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 6차 — 단계와 강도를 골라 보는 재식별 실험
 
@@ -199,11 +182,9 @@ API executionRoot는 5차, 정적 root는 6차여서 제어·로그·결과 모�
 
 <a id="-학습과-평가"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 학습과 평가
 
-**검증 모델 학습 → 검색 모델 출력 부 학습 → 검색 모델 전체 학습을 마친 뒤, 같은 실행에서 만든 두 모델로 21 조건을 평가합니다.**
+검증 모델 학습 → 검색 모델 출력 부 학습 → 검색 모델 전체 학습을 마친 뒤, 같은 실행에서 만든 두 모델로 21 조건을 평가합니다.
 
 강도마다 모델을 다시 학습하는 구조는 아닙니다. 강도별 재학습은 별도 실험 설계입니다.
 
@@ -217,8 +198,6 @@ API executionRoot는 5차, 정적 root는 6차여서 제어·로그·결과 모�
 
 <a id="-화면-사용"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 화면 사용
 
 **단계 선택 → 강도 선택 → 상세 정보 순서로 확인합니다.**
@@ -228,8 +207,6 @@ API executionRoot는 5차, 정적 root는 6차여서 제어·로그·결과 모�
 백분율은 **소수 첫째 자리 반올림** 표시입니다. 저장 원비율과 전체 자릿수는 펼쳐 확인하고 반올림 100.0%와 실제 원비율 1을 구분합니다. AUC·손실·학습률 원값도 유지하며 결과 CSV·JSON을 표시 목적으로 변경하지 않습니다.
 
 흰색·회청색, 나눔고딕 Bold700, 양 쪽 테마·모션 제어를 유지합니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## ▶️ 실행과 보존
 
@@ -244,8 +221,6 @@ API executionRoot는 5차, 정적 root는 6차여서 제어·로그·결과 모�
 실험 코드와 학습 설정은 5차의 보존 사본이며 이번 변경으로 강도별 재학습을 추가한 것은 아닙니다.
 
 <a id="-검증과-해석"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 검증과 해석
 
@@ -262,4 +237,3 @@ NIH34장·COVID4장 제외, 검증 메모리 혼입 방어와 Windows 포팅으�
 [5수준 프로젝트 안내](../docs/읽기안내/레벨5.md) · [직전 차수](../5차/README.md#user-content-reading-level-5) · [다음 차수](../7차/README.md#user-content-reading-level-5)
 
 </details>
-

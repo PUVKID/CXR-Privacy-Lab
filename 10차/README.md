@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=10%EC%B0%A8%2FREADME.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=10%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 10차 새 원본·강도별 독립 학습 안내
@@ -18,8 +17,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -41,15 +38,12 @@ Adam·SGD는 모델 수치를 고치는 학습 방법이고 OneCycle은 학습�
 
 [같은 수준 프로젝트](../docs/읽기안내/레벨1.md) · [직전 9차](../9차/README.md#user-content-reading-level-1) · [9차와 초기 10차 비교](이전_차수_비교.md) · [학습 안내](학습안내.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
@@ -68,15 +62,12 @@ NIH의 학습·검증·시험 역할과 COVID-19의 외부 평가 역할을 구�
 
 [같은 수준 프로젝트](../docs/읽기안내/레벨2.md) · [직전 9차](../9차/README.md#user-content-reading-level-2) · [9차와 초기 10차 비교](이전_차수_비교.md) · [학습 안내](학습안내.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -94,15 +85,12 @@ NIH의 학습·검증·시험 역할과 COVID-19의 외부 평가 역할을 구�
 
 [같은 수준 프로젝트](../docs/읽기안내/레벨3.md) · [직전 9차](../9차/README.md#user-content-reading-level-3) · [9차와 초기 10차 비교](이전_차수_비교.md) · [학습 안내](학습안내.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -122,7 +110,6 @@ CXR 동일 프로젝트의 중복 학습·평가는 차단하고 기존 단계�
 
 [같은 수준 프로젝트](../docs/읽기안내/레벨4.md) · [직전 9차](../9차/README.md#user-content-reading-level-4) · [9차와 초기 10차 비교](이전_차수_비교.md) · [학습 안내](학습안내.md)
 
-
 </details>
 
 <details>
@@ -130,15 +117,13 @@ CXR 동일 프로젝트의 중복 학습·평가는 차단하고 기존 단계�
 
 <a id="reading-level-5"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert · 현재 10차 구현 안내 전체
 
 [같은 수준 프로젝트](../docs/읽기안내/레벨5.md) · [직전 9차](../9차/README.md#user-content-reading-level-5) · [9차와 초기 10차 비교](이전_차수_비교.md)
 
 # 새 원본부터 시작하는 강도별 독립 학습 · 10차
 
-**10차에서 원본 모델부터 새로 학습한 뒤 블러·모자이크의 각 강도에서도 별도 모델을 학습합니다.**
+10차에서 원본 모델부터 새로 학습한 뒤 블러·모자이크의 각 강도에서도 별도 모델을 학습합니다.
 
 이전 7차 학습과 대기열은 사용자 요청으로 중단하고 보관했습니다. 기존 CXR 체크포인트를 이어받거나 7차의 완료를 기다리지 않습니다.
 
@@ -154,8 +139,6 @@ NIH는 학습·내부 검증·시험, COVID-19는 외부 평가에 사용합니�
 
 원논문의 방법과 실제 구현 차이는 따로 대조합니다.
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 학습 조건과 데이터 처리
 
 | 과정 | 설정 | 상태 연결 |
@@ -169,8 +152,6 @@ NIH는 학습·내부 검증·시험, COVID-19는 외부 평가에 사용합니�
 같은 조건의 명시적 재개는 전체 프로토콜·조건·실행 지문이 일치할 때만 허용합니다. 이번 새 원본은 이전 체크포인트의 재개로 시작하지 않습니다.
 
 원영상에 조건 변환을 적용한 뒤 모델별 크기 변환과 정규화를 수행합니다. 검증쌍 양쪽과 검색 학습·검증 영상에 같은 조건을 적용하며, 평가의 질의와 갤러리도 같은 조건입니다. 원본 파일은 수정하지 않습니다. 구체적인 변환 정의·원저자 분모·최적화 설정과 실행 조건은 [학습 안내](학습안내.md)를 따릅니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실행과 조회의 경계
 
@@ -189,11 +170,9 @@ NIH는 학습·내부 검증·시험, COVID-19는 외부 평가에 사용합니�
 
 대시보드는 읽기 전용입니다. 모션 정지·화면 종료는 학습 중지 요청이 아니며 시작·종료 API를 제공하지 않습니다. 기본 서버는 `node server.mjs`로 로컬 8787에 연결합니다. 시험용 `createDashboard()`는 별도 포트에서 사용할 수 있습니다. 기존 7차 형식의 격리 fixture에 명시적 `executionRoot`를 전달하는 호환 모드와 달리 새 원본 fixture에는 `freshOriginal:true`를 사용합니다. 실제 서버 교체와 학습은 별도 프로세스입니다.
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 관측과 검증 범위
 
-**2026-11-20 새 21개 조건의 계획이 준비됐고 새 원본 학습 자식이 재개 인자 없이 시작된 것을 확인했습니다.**
+2026-11-20 새 21개 조건의 계획이 준비됐고 새 원본 학습 자식이 재개 인자 없이 시작된 것을 확인했습니다.
 
 실행 준비·자료 읽기와 실제 학습 배치 관측은 구분합니다. 이 안내는 전체 21개 조건의 학습·평가 완료나 성능을 주장하지 않습니다.
 
@@ -202,8 +181,6 @@ NIH는 학습·내부 검증·시험, COVID-19는 외부 평가에 사용합니�
 같은 전체 검사를 반복하지 않았습니다. CPU 실변환 검사는 import 시간 상한으로 미완료이며, 실제 hover도 도구 미지원으로 미검증입니다. 밝고 어두운 테마·나눔고딕 Bold 700·모션 제어를 유지합니다.
 
 원저자 분할과 그 중복·검색 검증 CBM 정책의 한계는 [학습 안내](학습안내.md)에 남깁니다. 자기 원본 제외가 모든 동일 픽셀 중복 제거를 뜻하지 않습니다. PrivacyScore@1은 해당 공격 조건의 1순위 재식별 실패율이며 익명성·진단 유용성을 보장하지 않습니다. 의료 영상·환자 목록·가중치·운영 식별자·개인 지침은 공개하지 않습니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 이전 설명과 비교
 
@@ -216,4 +193,3 @@ NIH는 학습·내부 검증·시험, COVID-19는 외부 평가에 사용합니�
 **이번 새 원본 재시작의 실제 전체 변경**은 [5397 이후 코드·문서 전체 비교](https://github.com/PUVKID/CXR-Privacy-Lab/compare/5397ebc6294086217c84be56aca126c13a1f4ea3...main)에서 확인합니다. 위 836,006 B 분할 원문은 초기 10차와 9차의 비교 이력입니다. main은 이후 바뀔 수 있으며 이번 확정 반영 커밋은 비공개 반영 기록으로 구분합니다.
 
 </details>
-

@@ -1,7 +1,7 @@
 # CXR 13·14차 예약 / Source and viewer publication queue
 
 | 항목 / Item | 내용 / Detail |
-|---|---|
+| :--- | :--- |
 | 배정 / Allocation | 2026-12-04 · slot 2 |
 | 일정 / Schedule | 한국 시간09:00, 실패 시10:00 / KST09:00; retry10:00 |
 | 연구 / Research | 41조건 독립 학습 저장 소스와 조회 전용 화면 / Saved41-condition source and read-only viewer |

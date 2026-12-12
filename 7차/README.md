@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=7%EC%B0%A8%2FREADME.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=7%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 7차 — 저자 원본 목록 기반 새 학습
@@ -18,8 +17,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner · 배경과 용어부터 읽기
 
@@ -81,15 +78,12 @@ NIH로 학습·내부 시험을 하고 COVID는 외부 시험으로 남깁니다
 
 [1수준 프로젝트 안내](../docs/읽기안내/레벨1.md) · [직전 차수](../6차/README.md#user-content-reading-level-1) · [다음 차수](../8차/README.md#user-content-reading-level-1) · [전체 파일 비교](이전_차수_비교.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer · 구성과 조건의 관계
 
@@ -122,15 +116,12 @@ NIH로 학습·내부 시험을 하고 COVID는 외부 시험으로 남깁니다
 
 [2수준 프로젝트 안내](../docs/읽기안내/레벨2.md) · [직전 차수](../6차/README.md#user-content-reading-level-2) · [다음 차수](../8차/README.md#user-content-reading-level-2) · [전체 파일 비교](이전_차수_비교.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner · 실행·점검 절차
 
@@ -163,15 +154,12 @@ NIH로 학습·내부 시험을 하고 COVID는 외부 시험으로 남깁니다
 
 [3수준 프로젝트 안내](../docs/읽기안내/레벨3.md) · [직전 차수](../6차/README.md#user-content-reading-level-3) · [다음 차수](../8차/README.md#user-content-reading-level-3) · [전체 파일 비교](이전_차수_비교.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced · 설계 경계와 변경 영향
 
@@ -200,7 +188,6 @@ AMP overflow에서는 native scaler가 optimizer 적용을 생략하며 global_s
 
 [4수준 프로젝트 안내](../docs/읽기안내/레벨4.md) · [직전 차수](../6차/README.md#user-content-reading-level-4) · [다음 차수](../8차/README.md#user-content-reading-level-4) · [전체 파일 비교](이전_차수_비교.md)
 
-
 </details>
 
 <details>
@@ -208,15 +195,11 @@ AMP overflow에서는 native scaler가 optimizer 적용을 생략하며 global_s
 
 <a id="reading-level-5"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert · 전체 상세와 근거
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 7차 — 저자 원본 목록 기반 새 학습
 
-**원 저자의 NIH·COVID 목록과 학습 구성을 기준으로 새 ImageNet 초기값에서 시작하는 Windows 포팅입니다.**
+원 저자의 NIH·COVID 목록과 학습 구성을 기준으로 새 ImageNet 초기값에서 시작하는 Windows 포팅입니다.
 
 이전 5차 모델을 이어받거나 공개 최종 CXR 가중치만 평가하는 경로가 아닙니다.
 
@@ -244,11 +227,8 @@ AMP overflow에서는 native scaler가 optimizer 적용을 생략하며 global_s
 
 [제공 실행 안내 공개본](실행_안내_공개본.md) · [제공 당시 검증 범위](검증_범위_원본.md)
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 공개 사본의 실행 범위
 
 이 폴더는 의료 목록·가중치·설치 CMD와 운영 식별자가 내장된 `src/cxr7_process_guard.py` 및 해당 검사를 포함하지 않습니다. 완전한 실행 패키지가 아니므로 공개 사본만으로 학습을 시작할 수 있다고 해석하지 않습니다. 실제 학습의 원본 모듈과 실행 기록은 로컬 7차에 그대로 보존합니다.
 
 </details>
-

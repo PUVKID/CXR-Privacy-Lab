@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="training_protocol.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=3%EC%B0%A8%2Fdocs%2Ftraining_protocol.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="training_protocol.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=3%EC%B0%A8%2Fdocs%2Ftraining_protocol.md">웹에서 보기 ↗</a></p>
+<p><a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 새 CXR 모델 학습과 평가 조건
@@ -20,8 +19,6 @@
 
 </details>
 <!-- reading-levels17:end -->
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 원 논문과 맞춘 조건
 
@@ -42,7 +39,6 @@
 | <a id="layout18-table-1-row-7"></a> 검색 단계 | 출력 부 30에폭 → 같은 실행의 가중치로 전체 50에폭.<br>각 단계의 optimizer·scheduler·CBM은 새로 구성 |
 | <a id="layout18-table-1-row-8"></a> 선택과 평가 | 검증 모델은 validation BCE 기준, 검색은 공식 경로의 마지막 에폭.<br>시험 영상과 COVID를 학습·선택에 사용하지 않음 |
 
-
 Windows·Python3.12·PyTorch2.7.1 포팅은 논문 당시 Linux 환경과 동일하지 않습니다. GPU 메모리를 절약하기 위한 활성값 재계산을 선택할 경우 같은 배치·난수·BatchNorm 상태와 기울기를 보존하는지 검사하고 실행 설정에 기록합니다.  
 배치 크기를 묵시적으로 줄이지 않습니다.
 
@@ -52,8 +48,6 @@ Windows·Python3.12·PyTorch2.7.1 포팅은 논문 당시 Linux 환경과 동일
 validation은 검색 지표를 별도로 계산하며 모델 선택에 시험 집합을 쓰지 않습니다.
 
 이 누수 방어와 AMP 재시도·활성 값 재계산은 원 공식 실행과의 의도된 차이이며, 모든 학습 동작을 그대로 복제했다고 주장하지 않습니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실행과 기록
 
@@ -69,8 +63,6 @@ validation은 검색 지표를 별도로 계산하며 모델 선택에 시험 �
 진행 상태, 초기화 출처, optimizer와 난수 상태, 가중치 해시와 선택 근거를 실행별로 저장합니다.  
 재개는 동일 실행에 명시적으로 요청하고 입력·소스·설정이 일치할 때만 허용합니다.  
 평가에는 해당 실행이 생성한 순수 state_dict를 전달합니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 해석 범위
 

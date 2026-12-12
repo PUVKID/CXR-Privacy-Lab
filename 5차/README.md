@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=5%EC%B0%A8%2FREADME.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=5%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 5차 — COVID 외부 검증 정제
@@ -18,8 +17,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner · 배경과 용어부터 읽기
 
@@ -57,15 +54,12 @@
 | **원비율·버림·반올림** | 원비율 0.9878은 백분율 98.78입니다. 5차의 둘째 자리 버림과 6차 이후 첫째 자리 반올림은 표시 방식 차이이며 원래 결과를 바꾸지 않습니다. |
 | **시드 3·배치 32·작업자 0** | 무작위 시작 값·한 번에 처리하는 묶음·입력을 읽는 추가 프로세스 수를 각각 뜻합니다.<br>서로 다른 설정입니다. |
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer · 구성과 조건의 관계
 
@@ -96,15 +90,12 @@ COVID는 777 영상·1,534 검증 쌍·508 유효 질의처럼 과제마다 분�
 
 [2수준 프로젝트 안내](../docs/읽기안내/레벨2.md) · [직전 차수](../4차/README.md#user-content-reading-level-2) · [다음 차수](../6차/README.md#user-content-reading-level-2) · [전체 파일 비교](이전_차수_비교.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner · 실행·점검 절차
 
@@ -133,15 +124,12 @@ NIH34장과 COVID4장 제외 가 명세에 일치하는지, 검증 쌍과 검색
 
 [3수준 프로젝트 안내](../docs/읽기안내/레벨3.md) · [직전 차수](../4차/README.md#user-content-reading-level-3) · [다음 차수](../6차/README.md#user-content-reading-level-3) · [전체 파일 비교](이전_차수_비교.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced · 설계 경계와 변경 영향
 
@@ -172,7 +160,6 @@ NIH34장과 COVID4장 제외 가 명세에 일치하는지, 검증 쌍과 검색
 
 [4수준 프로젝트 안내](../docs/읽기안내/레벨4.md) · [직전 차수](../4차/README.md#user-content-reading-level-4) · [다음 차수](../6차/README.md#user-content-reading-level-4) · [전체 파일 비교](이전_차수_비교.md)
 
-
 </details>
 
 <details>
@@ -180,15 +167,11 @@ NIH34장과 COVID4장 제외 가 명세에 일치하는지, 검증 쌍과 검색
 
 <a id="reading-level-5"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert · 전체 상세와 근거
 
 [11/13시점 원격 설명(보존) · 같은 LEVEL 5](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/5%EC%B0%A8/README.md#reading-level-5) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
 <a id="-5차--중복-영상을-제외하고-다시-학습하는-흉부-엑스레이-재식별-실험"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 5차 — 중복 영상을 제외하고 다시 학습하는 흉부 엑스레이 재식별 실험
 
@@ -197,8 +180,6 @@ NIH34장과 COVID4장 제외 가 명세에 일치하는지, 검증 쌍과 검색
 데이터 준비·검증이 끝나면 검증 모델, 검색 모델 출력부, 검색 모델 전체를 순서대로 학습하고 이 실행에서 생성한 가중치로 원본·블러·모자이크를 평가합니다. ImageNet 초기화는 논문상 설정이며 CXR 최종 가중치 재사용과 구분합니다.
 
 <a id="-실행"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실행
 
@@ -230,8 +211,6 @@ NIH34장과 COVID4장 제외 가 명세에 일치하는지, 검증 쌍과 검색
 
 <a id="-지표-해석"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 지표 해석
 
 프라이버시 점수 `100 × (1 − CMC@1)`는 고정된 공격 모델과 검색 집합에서의 1 순위 재식별 실패율입니다.
@@ -244,8 +223,6 @@ NIH34장과 COVID4장 제외 가 명세에 일치하는지, 검증 쌍과 검색
 
 <a id="-검증과-공개-경계"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 검증과 공개 경계
 
 **검사와 독립 검토 결과는 실제 실행 뒤 별도로 기록합니다.**
@@ -255,8 +232,6 @@ NIH34장과 COVID4장 제외 가 명세에 일치하는지, 검증 쌍과 검색
 의료 원영상·영상별 목록·환자 식별자·학습 가중치·실행 로그·개인 지침은 공개하지 않습니다. 제공 패키지 자체의 재배포 권한이 확인되지 않은 평가 엔진은 로컬에서 보존하며 공개 대상에서 보류합니다.
 
 <a id="-근거"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 근거
 
@@ -269,8 +244,6 @@ NIH34장과 COVID4장 제외 가 명세에 일치하는지, 검증 쌍과 검색
 측정하지 않은 성능이나 예상 완료 시각은 표시하지 않습니다.
 
 <a id="-5차의-데이터-검증-경계"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 5차의 데이터 검증 경계
 
@@ -285,8 +258,6 @@ NIH34장과 COVID4장 제외 가 명세에 일치하는지, 검증 쌍과 검색
 실제 가중치 갱신이 0회이면 화면에 첫 갱신 대기를 표시하며, 갱신 수가 기록되지 않았다면 확인 전으로 표시합니다.
 
 <a id="-한글-폴더와-시작-방법"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 한글 폴더와 시작 방법
 
@@ -316,11 +287,9 @@ Python 모듈·패키지·의존성 및 도구 고정 이름(`cxr_reid`, `traini
 
 <a id="-실제-데이터에서-확인한-중복"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 실제 데이터에서 확인한 중복
 
-**NIH 원본 112,120장을 모두 디코딩한 결과 손상은 0개, 정확히 같은 픽셀의 중복은 25 그룹 51장이었습니다.**
+NIH 원본 112,120장을 모두 디코딩한 결과 손상은 0개, 정확히 같은 픽셀의 중복은 25 그룹 51장이었습니다.
 
 이 중 14 그룹은 환자 기록 충돌·분할 중복 또는 평가의 동일 영상 비교 문제로 준비 단계에서 차단됐습니다. 원본과 이 실패 기록은 보존합니다.
 
@@ -336,8 +305,6 @@ Python 모듈·패키지·의존성 및 도구 고정 이름(`cxr_reid`, `traini
 
 최종 준비 검증과 실제 실행 기록에서 이 수량과 동일 픽셀 잔여 중복 0을 다시 확인해야 합니다.
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 수치 표시와 원값 보존
 
 백분율은 소수 둘째 자리까지 버려 표시하고, 같은 행에서 저장된 원비율과 전체 정밀도의 원값을 펼쳐 확인할 수 있게합니다.
@@ -351,4 +318,3 @@ AUC·손실·학습률의 표시 자릿수와 원값도 구분합니다.
 [5수준 프로젝트 안내](../docs/읽기안내/레벨5.md) · [직전 차수](../4차/README.md#user-content-reading-level-5) · [다음 차수](../6차/README.md#user-content-reading-level-5)
 
 </details>
-

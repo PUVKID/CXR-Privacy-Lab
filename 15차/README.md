@@ -1,8 +1,5 @@
 # 15차 · 통합 관리와 검토 자료 수집 도구
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
 [English](../en/docs/round15.md)
 
 | 읽기 수준 | 설명 |

@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=9%EC%B0%A8%2FREADME.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=9%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 흉부 엑스레이 학습 진행 화면·9차
@@ -18,8 +17,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -53,7 +50,6 @@
 
 [같은 수준 프로젝트 안내](../docs/읽기안내/레벨1.md) · [직전8차 상세](../8차/README.md#user-content-reading-level-1) · [8→9 전체 비교](이전_차수_비교.md)
 
-
 </details>
 
 <details>
@@ -61,11 +57,9 @@
 
 <a id="reading-level-2"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 2 - Explorer
 
-**9차는 7차 계산 결과를 새로 만드는 학습기가 아니라, 기존 기록을 진행률·단계·추세로 연결하는 읽기 전용 화면입니다.**
+9차는 7차 계산 결과를 새로 만드는 학습기가 아니라, 기존 기록을 진행률·단계·추세로 연결하는 읽기 전용 화면입니다.
 
 에폭, 학습 단계, 전체 평가 조건은 분모가 다른 세 축입니다.
 
@@ -85,7 +79,6 @@
 
 [같은 수준 프로젝트 안내](../docs/읽기안내/레벨2.md) · [직전8차 상세](../8차/README.md#user-content-reading-level-2) · [8→9 전체 비교](이전_차수_비교.md)
 
-
 </details>
 
 <details>
@@ -93,14 +86,12 @@
 
 <a id="reading-level-3"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 3 - Practitioner
 
 **7차 계산을 유지한 채 9차 화면을 여는 절차**입니다. 공개 사본에는 의료 자료·가중치·운영 원문이 없으며 로컬 연구 환경과 연결된 경우에만 실제 관측을 읽을 수 있습니다.
 
 | 순서 | 확인할 내용 | 보고할 근거 |
-| :---: | :--- | :--- |
+| ---: | :--- | :--- |
 | **1** | 9차 서버·화면과 7차 실험 연결 표시 | 다른 차수의 예전 화면과 구분 |
 | **2** | 현재 학습 단계·프로세스·기록 시각 | 살아 있는 실행과 과거 로그를 구분 |
 | **3** | 에폭·배치 원수와 에폭 막대 | 배치 분모를 확인한 해당 에폭의 진행률 |
@@ -120,15 +111,12 @@
 
 [같은 수준 프로젝트 안내](../docs/읽기안내/레벨3.md) · [직전8차 상세](../8차/README.md#user-content-reading-level-3) · [8→9 전체 비교](이전_차수_비교.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -154,7 +142,6 @@
 
 [같은 수준 프로젝트 안내](../docs/읽기안내/레벨4.md) · [직전8차 상세](../8차/README.md#user-content-reading-level-4) · [8→9 전체 비교](이전_차수_비교.md)
 
-
 </details>
 
 <details>
@@ -162,14 +149,11 @@
 
 <a id="reading-level-5"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert · 동결 구현의 전체 설명
 
 **다음은 9차 구현자가 동결한 안내의 전체 본문입니다.**
 
 수준별 해설을 추가하며 실제 코드·관측 값을 바꾸지 않았습니다.
-
 
 현재 계산은 **7차 학습**, 화면은 **9차 읽기 전용 대시보드**입니다. 7차 학습 코드·설정·가중치와 8차 화면을 보존합니다. 이 화면은 학습을 시작하거나 중단하지 않습니다.
 
@@ -181,8 +165,6 @@
 | **학습 손실** | 최근 정상 training 이벤트 | 가로축은 단계 내 누적 처리 배치; 손실 감소가 시험 성능을 뜻하지 않음 |
 | **검증 손실** | 실제 epoch_complete의 validation_loss | 가로 축은 에폭; 학습 배치 손실과 별도 그래프 |
 | **결과** | 현재 실행의 평가 JSON/CSV | 2 데이터셋 ×2 과제 ×21 조건 =84개 상태; 미측정은 0으로 대체하지 않음 |
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 진행과 그래프를 읽는 방법
 
@@ -216,8 +198,6 @@
 
 처리 배치는 AMP에서 생략되는 가중치 적용 횟수와 다릅니다.
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## PowerShell 창과 학습 실행
 
 표시 창과 실제 학습 프로세스는 별개일 수 있습니다.
@@ -229,8 +209,6 @@
 실행기나 실제 학습 프로세스 트리를 종료하면 학습이 중단될 수 있습니다.
 
 이 화면의 모션 정지는 화면 움직임만 멈춥니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실행과 검사
 
@@ -253,9 +231,6 @@ node --test 검사/server.test.mjs
 
 진행 막대의 요약 백분율은 원 정수 분자·분모에서 0.1% 단위로 직접 반올림합니다. 나눗셈 후 이진 부동 소수 오차 때문에 경계 값이 낮아지는 문제를 막고, 원비율과 저장 값은 그대로 보존합니다. 2,100개 경계 조합과 별도 재현 사례를 검사합니다.
 
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 공개 사본의 검증 범위
 
 | 근거 | 실제 확인 | 한계 |
@@ -269,4 +244,3 @@ node --test 검사/server.test.mjs
 [같은 수준 프로젝트 안내](../docs/읽기안내/레벨5.md) · [직전8차 상세](../8차/README.md#user-content-reading-level-5) · [전체 파일 비교](이전_차수_비교.md)
 
 </details>
-

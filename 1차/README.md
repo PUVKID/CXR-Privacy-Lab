@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=1%EC%B0%A8%2FREADME.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=1%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 1차 — 로컬 실험 제어와 화면
@@ -18,8 +17,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner · 배경과 용어부터 읽기
 
@@ -56,15 +53,12 @@
 | **Node·Python 관리자** | Node는 화면 서버를, Python 관리자는 준비·평가 실행 순서를 담당합니다.<br>화면과 계산의 역할이 다릅니다. |
 | **GPU·CSV·원값** | GPU는 계산 장치이고 CSV는 표 형태의 결과 파일입니다.<br>원값은 그 파일에 저장된 수치이며 예시 사진이나 목표 수치가 아닙니다. |
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer · 구성과 조건의 관계
 
@@ -93,15 +87,12 @@ Python 관리자에 데이터 준비가 있어도 그 다음이 반드시 새 �
 
 [2수준 프로젝트 안내](../docs/읽기안내/레벨2.md) · 최초 차수 · 이전 비교 대상 없음 · [다음 차수](../2차/README.md#user-content-reading-level-2) · [전체 파일 비교](COMPARISON.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner · 실행·점검 절차
 
@@ -132,15 +123,12 @@ START_DASHBOARD.cmd 또는 Node 서버를 열고 GPU 정보·다운로드 크기
 
 [3수준 프로젝트 안내](../docs/읽기안내/레벨3.md) · 최초 차수 · 이전 비교 대상 없음 · [다음 차수](../2차/README.md#user-content-reading-level-3) · [전체 파일 비교](COMPARISON.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced · 설계 경계와 변경 영향
 
@@ -171,7 +159,6 @@ CSV·상태·부분 다운로드 크기는 관측 입력이며 대표 미리 보
 
 [4수준 프로젝트 안내](../docs/읽기안내/레벨4.md) · 최초 차수 · 이전 비교 대상 없음 · [다음 차수](../2차/README.md#user-content-reading-level-4) · [전체 파일 비교](COMPARISON.md)
 
-
 </details>
 
 <details>
@@ -179,23 +166,17 @@ CSV·상태·부분 다운로드 크기는 관측 입력이며 대표 미리 보
 
 <a id="reading-level-5"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert · 전체 상세와 근거
 
 [11/13시점 원격 설명(보존) · 같은 LEVEL 5](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/1%EC%B0%A8/README.md#reading-level-5) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
 <a id="-1차--로컬-실험-제어와-대시보드"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 1차 — 로컬 실험 제어와 대시보드
 
 첫 구현 차수입니다.
 
 앞선 차수나 최종본은 없습니다. 원본·블러·모자이크는 실험의 세 단계이며 파일 저장 차수와 다릅니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 화면과 동작
 
@@ -205,8 +186,6 @@ CSV·상태·부분 다운로드 크기는 관측 입력이며 대표 미리 보
 - GPU 정보와 데이터 다운로드 파일 크기, 환경 설치·실험 로그, 실제 CSV 결과를 표시합니다.
 - 결과가 없으면 빈 상태를 표시합니다. 표시된 데이터셋 수량은 목표와 관측값을 구분합니다.
 - 서버는 로컬 주소에만 바인딩하고 Host·Origin을 검사합니다. 경로 탐색과 임의 명령 입력을 허용하지 않습니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실행과 검증
 
@@ -223,4 +202,3 @@ CSV·상태·부분 다운로드 크기는 관측 입력이며 대표 미리 보
 [5수준 프로젝트 안내](../docs/읽기안내/레벨5.md) · 최초 차수 · 이전 비교 대상 없음 · [다음 차수](../2차/README.md#user-content-reading-level-5)
 
 </details>
-

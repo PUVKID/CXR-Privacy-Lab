@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=2%EC%B0%A8%2FREADME.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=2%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 2차 — 평가 재현 정밀 감사
@@ -18,8 +17,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner · 배경과 용어부터 읽기
 
@@ -58,15 +55,12 @@
 | **캐시·출처·동률** | 캐시는 이전 계산을 저장한 것, 출처는 어떤 모델과 사진에서 계산했는지의 근거, 동률은 후보들의 거리가 같은 경우입니다. |
 | **분모·제어 사례** | 분모는 성공률에서 전체로 세는 사진·쌍·질의 수입니다.<br>제어 사례는 검사가 잘 막는지 알려고 일부러 잘못된 입력을 넣는 시험입니다. |
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer · 구성과 조건의 관계
 
@@ -97,15 +91,12 @@
 
 [2수준 프로젝트 안내](../docs/읽기안내/레벨2.md) · [직전 차수](../1차/README.md#user-content-reading-level-2) · [다음 차수](../3차/README.md#user-content-reading-level-2) · [전체 파일 비교](COMPARISON.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner · 실행·점검 절차
 
@@ -136,15 +127,12 @@
 
 [3수준 프로젝트 안내](../docs/읽기안내/레벨3.md) · [직전 차수](../1차/README.md#user-content-reading-level-3) · [다음 차수](../3차/README.md#user-content-reading-level-3) · [전체 파일 비교](COMPARISON.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced · 설계 경계와 변경 영향
 
@@ -175,7 +163,6 @@ VRAM·공간 사전 검사와 EER·신뢰구간·그래프 글꼴/음수 표시�
 
 [4수준 프로젝트 안내](../docs/읽기안내/레벨4.md) · [직전 차수](../1차/README.md#user-content-reading-level-4) · [다음 차수](../3차/README.md#user-content-reading-level-4) · [전체 파일 비교](COMPARISON.md)
 
-
 </details>
 
 <details>
@@ -183,15 +170,11 @@ VRAM·공간 사전 검사와 EER·신뢰구간·그래프 글꼴/음수 표시�
 
 <a id="reading-level-5"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert · 전체 상세와 근거
 
 [11/13시점 원격 설명(보존) · 같은 LEVEL 5](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/2%EC%B0%A8/README.md#reading-level-5) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
 <a id="-2차--평가-재현-정밀-감사"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 2차 — 평가 재현 정밀 감사
 
@@ -210,4 +193,3 @@ VRAM·공간 사전 검사와 EER·신뢰구간·그래프 글꼴/음수 표시�
 [5수준 프로젝트 안내](../docs/읽기안내/레벨5.md) · [직전 차수](../1차/README.md#user-content-reading-level-5) · [다음 차수](../3차/README.md#user-content-reading-level-5)
 
 </details>
-

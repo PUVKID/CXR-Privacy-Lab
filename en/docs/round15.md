@@ -4,8 +4,6 @@
 
 <a id="reading-level-1"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 1 - Beginner
 
 | Tool | Purpose | Scope |
@@ -16,12 +14,10 @@
 
 <a id="reading-level-2"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 2 - Explorer
 
 | Step | Behavior |
-| :---: | :--- |
+| ---: | :--- |
 | **1** | Read owner,user intent and queue state |
 | **2** | Keep a live run;respect completion and baseline-review holds |
 | **3** | Request permitted checkpoint recovery once |
@@ -30,8 +26,6 @@
 Automatic recovery respects user pause/stop. Only an explicit recovery-button click preserves the prior intent and requests a new recovery.
 
 <a id="reading-level-3"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -48,8 +42,6 @@ It is not standalone without the server and training files. Publication preparat
 
 <a id="reading-level-4"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 4 - Advanced
 
 | Boundary | Implementation |
@@ -61,8 +53,6 @@ It is not standalone without the server and training files. Publication preparat
 | **Storage** | Check source size plus1 GiB reserve;write a separate temporary ZIP first |
 
 <a id="reading-level-5"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 

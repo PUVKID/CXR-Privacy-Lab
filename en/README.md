@@ -1,14 +1,14 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="../README.md">한국어</a> &nbsp; · &nbsp; <a href="README.md">English</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=CXR-Privacy-Lab"><strong>Open explorer ↗</strong></a></p>
-<p align="center"><a href="docs/levels/level1.md"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="docs/levels/level2.md"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="docs/levels/level3.md"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="docs/levels/level4.md"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="docs/levels/level5.md"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/ky/mark-static.svg"><img src="../assets/ky/mark.svg" width="34" alt="" /></picture></p>
+<p><a href="../README.md">한국어</a> &nbsp;·&nbsp; <a href="README.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=CXR-Privacy-Lab">Open explorer ↗</a></p>
+<p><a href="docs/levels/level1.md">LEVEL 1 · Beginner</a> &nbsp;·&nbsp; <a href="docs/levels/level2.md">LEVEL 2 · Explorer</a> &nbsp;·&nbsp; <a href="docs/levels/level3.md">LEVEL 3 · Practitioner</a> &nbsp;·&nbsp; <a href="docs/levels/level4.md">LEVEL 4 · Advanced</a> &nbsp;·&nbsp; <a href="docs/levels/level5.md">LEVEL 5 · Expert</a></p>
 <!-- ky-reader:end -->
 
 # CXR-Privacy-Lab
 
 [한국어](../README.md)
 
-**Independent-training source and a read-only viewer for chest-X-ray re-identification.**
+Independent-training source and a read-only viewer for chest-X-ray re-identification.
 Revision 13 covers source and CPU checks; revision 14 covers the viewer. Neither establishes newly completed GPU performance.
 
 | Reading level | Focus |
@@ -24,15 +24,11 @@ Revision 13 covers source and CPU checks; revision 14 covers the viewer. Neither
 | **13차** | [Read](docs/round13.md) |
 | **14차** | [Read](docs/round14.md) |
 
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Round15 · integrated manager utility source
 
 | Revision | Files | Details | Comparison |
 | :---: | :---: | :---: | :---: |
 | **15차** | [Source](../15차/) | [LEVEL 1–5](docs/round15.md) | [Compare](../15차/docs/차수비교.md) |
-
 
 <details>
 <summary><strong>Earlier revision descriptions</strong></summary>
@@ -64,14 +60,11 @@ Revision 13 covers source and CPU checks; revision 14 covers the viewer. Neither
 </picture>
 <!-- readme-header32:end -->
 
-
 <a id="현재-실행-정책--10차-처음부터"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Current execution policy: revision 10 starts from scratch
 
-**Revision 7 training and the previous queue were stopped and archived.**
+Revision 7 training and the previous queue were stopped and archived.
 
 Execution starts with the new revision 10 original condition, original_000.
 
@@ -115,8 +108,6 @@ The dashboard reads actual records; it does not signify completed training.
 
 <a id="읽기-수준"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Reading levels
 
 | Reading level | Starting point |
@@ -131,12 +122,10 @@ The dashboard reads actual records; it does not signify completed training.
 
 <a id="전체-차수"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## All revisions
 
 | Revision | Main change | Materials |
-| :---: | :--- | :--- |
+| ---: | :--- | :--- |
 | **1** | Local experiment controls and screen | [Folder (Korean source)](../1차/) · [Details (Korean source)](../1차/README.md) · [Previous comparison (Korean source)](../1차/COMPARISON.md) |
 | **2** | Detailed audit of evaluation reproducibility | [Folder (Korean source)](../2차/) · [Details (Korean source)](../2차/README.md) · [Previous comparison (Korean source)](../2차/COMPARISON.md) |
 | **3** | Separate new-training path | [Folder (Korean source)](../3차/) · [Details (Korean source)](../3차/README.md) · [Previous comparison (Korean source)](../3차/COMPARISON.md) |
@@ -161,11 +150,9 @@ Exact reproduction of the entire original paper or guaranteed anonymity is not c
 
 <a id="9차까지의-첫-화면-원문"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Original home page through revision 9
 
-**The following is the original guide through revision 9.**
+The following is the original guide through revision 9.
 
 Its descriptions of the then-current screen and training connection must not be retroactively read as revision 10's current independent training by strength.
 
@@ -189,8 +176,6 @@ Screen changes do not alter training settings, weights, or data splits.
 
 <a id="현재-화면과-계산"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Current screen and calculations
 
 | Area | Role | Limitation to check |
@@ -208,12 +193,10 @@ Decreasing loss does not guarantee accuracy or anonymity. See the [revision 8 re
 
 <a id="전체-차수-1"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## All revisions
 
 | Revision | Main change | Materials |
-| :---: | :--- | :--- |
+| ---: | :--- | :--- |
 | **1** | Local experiment controls and screen | [Folder (Korean source)](../1차/) · [Details (Korean source)](../1차/README.md) · [Previous comparison (Korean source)](../1차/COMPARISON.md) |
 | **2** | Detailed audit of evaluation reproducibility | [Folder (Korean source)](../2차/) · [Details (Korean source)](../2차/README.md) · [Previous comparison (Korean source)](../2차/COMPARISON.md) |
 | **3** | Separate new-training path | [Folder (Korean source)](../3차/) · [Details (Korean source)](../3차/README.md) · [Previous comparison (Korean source)](../3차/COMPARISON.md) |
@@ -228,11 +211,9 @@ Decreasing loss does not guarantee accuracy or anonymity. See the [revision 8 re
 
 <a id="8차까지의-첫-화면-원문"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Original home page through revision 8
 
-**The following is the actual guide through revision 8.**
+The following is the actual guide through revision 8.
 
 It preserves the then-current revision 8 screen and the earlier revision 6 text; do not retroactively read them as current revision 9 behavior.
 
@@ -247,8 +228,6 @@ This local research tool observes training and evaluation of patient re-identifi
 | **[LEVEL 5 - Expert (Korean source)](../docs/읽기안내/레벨5.md)** | Reviewing the paper, code, and protocol |
 
 <a id="현재-연결"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Current connections
 
@@ -269,12 +248,10 @@ There is no retraining by strength; transformation conditions are evaluated usin
 
 <a id="전체-차수-2"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## All revisions
 
 | Revision | Main change | Materials |
-| :---: | :--- | :--- |
+| ---: | :--- | :--- |
 | **1** | Local experiment controls and screen | [Folder (Korean source)](../1차/) · [Details (Korean source)](../1차/README.md) · [Previous comparison (Korean source)](../1차/COMPARISON.md) |
 | **2** | Detailed audit of evaluation reproducibility | [Folder (Korean source)](../2차/) · [Details (Korean source)](../2차/README.md) · [Previous comparison (Korean source)](../2차/COMPARISON.md) |
 | **3** | Separate new-training path | [Folder (Korean source)](../3차/) · [Details (Korean source)](../3차/README.md) · [Previous comparison (Korean source)](../3차/COMPARISON.md) |
@@ -286,14 +263,10 @@ There is no retraining by strength; transformation conditions are evaluated usin
 
 <a id="6차까지의-기존-안내-원문"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Original guide through revision 6
 
 <a id="-흉부-엑스레이-환자-재식별-실험"></a>
 <a id="흉부-엑스레이-환자-재식별-실험-2"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Chest X-ray Patient Re-identification Experiment
 
@@ -303,8 +276,6 @@ Evaluation with publicly released final CXR weights is distinct from new trainin
 
 <a id="-현재-화면"></a>
 <a id="현재-화면"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Current screen
 
@@ -316,8 +287,6 @@ A rounded 100.0% is distinguished from an actual raw ratio of 1, and raw values 
 
 <a id="-현재-실험"></a>
 <a id="현재-실험"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Current experiment
 
@@ -342,12 +311,10 @@ Training start and end, and reproduction of paper metrics, must be checked separ
 <a id="-전체-차수"></a>
 <a id="전체-차수-3"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## All revisions
 
 | Revision | Materials | Description | Previous comparison |
-| :---: | :--- | :--- | :--- |
+| ---: | :--- | :--- | :--- |
 | **1** | [Code (Korean source)](../1차/) | [Description (Korean source)](../1차/README.md) | [Initial additions (Korean source)](../1차/COMPARISON.md) |
 | **2** | [Audit (Korean source)](../2차/) | [Description (Korean source)](../2차/README.md) | [Audit details (Korean source)](../2차/COMPARISON.md) |
 | **3** | [New-training path (Korean source)](../3차/) | [Description (Korean source)](../3차/README.md) | [Change comparison (Korean source)](../3차/COMPARISON.md) |
@@ -358,8 +325,6 @@ Training start and end, and reproduction of paper metrics, must be checked separ
 [Revision index (Korean source)](../문서/차수_목차.md) · [Change log (Korean source)](../변경_기록.md)
 
 <a id="-화면과-실행"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Screen and execution
 
@@ -378,8 +343,6 @@ New-training code is in `5차/실험 코드/training/`. The execution manager re
 <a id="-지표와-공개-경계"></a>
 <a id="지표와-공개-경계"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Metrics and publication boundaries
 
 The privacy score `100 × (1 − CMC@1)` is the top-1 re-identification failure rate for a fixed attack model and retrieval set. It is not a guarantee of anonymity or an overall measure of personal-data protection. Bypasses using the query's own original or exact pixel duplicates are blocked, and changed query/retrieval denominators are recorded.
@@ -392,8 +355,6 @@ The original authors' GPL code, PML's MIT attribution, and the font's OFL are pr
 - [Pinned original author code](https://github.com/kaipackhaeuser/CXR-Patient-ReID/tree/880168f564afa07936a8d8fb3b868b140ab937d9)
 
 <a id="이전-원격-첫-화면-보존"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Preserved earlier remote home page
 

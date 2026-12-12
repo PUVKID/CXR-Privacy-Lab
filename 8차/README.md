@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=8%EC%B0%A8%2FREADME.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=8%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 8차 — 7차 실시간 연결과 실행 분리
@@ -18,8 +17,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner · 배경과 용어부터 읽기
 
@@ -61,15 +58,12 @@
 | **처리 배치·AMP** | 처리 배치는 다룬 입력 묶음입니다.<br>작은 정밀도를 쓰는 AMP가 유효하지 않은 숫자를 만나면 모델 숫자 적용을 생략할 수 있습니다. |
 | **256 KiB·캐시·신선도** | KiB는 파일 크기 단위입니다.<br>캐시는 잠시 조회 결과를 재사용하는 방식, 신선도는 기록이 최근인지 보는 기준이며 그 자체로 프로세스 생존 증명은 아닙니다. |
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer · 구성과 조건의 관계
 
@@ -98,15 +92,12 @@ Windows 가상환경의 실행 전달 프로세스와 실제 Python 자식은 �
 
 [2수준 프로젝트 안내](../docs/읽기안내/레벨2.md) · [직전 차수](../7차/README.md#user-content-reading-level-2) · [전체 파일 비교](이전_차수_비교.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner · 실행·점검 절차
 
@@ -137,15 +128,12 @@ NIH/COVID19와 검증/검색을 고르고 원본·블러·모자이크의 원하
 
 [3수준 프로젝트 안내](../docs/읽기안내/레벨3.md) · [직전 차수](../7차/README.md#user-content-reading-level-3) · [전체 파일 비교](이전_차수_비교.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced · 설계 경계와 변경 영향
 
@@ -176,7 +164,6 @@ JSON/CSV의 UTF8 엄격 해석, JSONL의 LF·256KiB 범위·불완전 꼬리 표
 
 [4수준 프로젝트 안내](../docs/읽기안내/레벨4.md) · [직전 차수](../7차/README.md#user-content-reading-level-4) · [전체 파일 비교](이전_차수_비교.md)
 
-
 </details>
 
 <details>
@@ -184,15 +171,11 @@ JSON/CSV의 UTF8 엄격 해석, JSONL의 LF·256KiB 범위·불완전 꼬리 표
 
 <a id="reading-level-5"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert · 전체 상세와 근거
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 8차 — 7차 실시간 연결과 실행 분리
 
-**기존 대시보드의 5차 고정 연결을 7차 실제 실행 기록으로 바꾸는 화면 차수입니다.**
+기존 대시보드의 5차 고정 연결을 7차 실제 실행 기록으로 바꾸는 화면 차수입니다.
 
 학습 모델·설정·데이터 분할은 이 화면 변경으로 바꾸지 않습니다.
 
@@ -208,11 +191,8 @@ Node.js로 8차/server.mjs를 실행하고127.0.0.1:8787에 접속합니다. 현
 
 [5수준 프로젝트 안내](../docs/읽기안내/레벨5.md) · [직전 차수](../7차/README.md#user-content-reading-level-5)
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 공개 화면 실행 범위
 
 공개 화면은 Node.js를 준비한 뒤 `node server.mjs`로 실행합니다. 로컬 환경에 고정된 `대시보드_시작.cmd`는 공개 사본에서 제외하고 실제 로컬 원본에 보존합니다. 실험 7차와의 폴더 관계가 필요하며, 이 화면이 학습을 생성하거나 중단하지 않습니다.
 
 </details>
-

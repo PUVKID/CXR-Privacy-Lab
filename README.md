@@ -1,7 +1,7 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="README.md"><img src="assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="en/README.md">English</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="assets/ky/rule.svg" alt="" width="560"/></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/ky/mark-static.svg"><img src="assets/ky/mark.svg" width="34" alt="" /></picture></p>
+<p><a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="en/README.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab">웹에서 보기 ↗</a></p>
+<p><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1 · Beginner</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2 · Explorer</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3 · Practitioner</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4 · Advanced</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5 · Expert</a></p>
 <!-- ky-reader:end -->
 
 # CXR-Privacy-Lab
@@ -18,8 +18,6 @@
 | **[LEVEL 3 - Practitioner](docs/읽기안내/레벨3.md)** | 구현과 사용 조건 |
 | **[LEVEL 4 - Advanced](docs/읽기안내/레벨4.md)** | 계약과 오류 처리 |
 | **[LEVEL 5 - Expert](docs/읽기안내/레벨5.md)** | 평가와 재현 한계 |
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 전체 차수
 
@@ -40,15 +38,11 @@
 
 [전체 차수 목차](docs/REVISION_INDEX.md)
 
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 15차 · 통합 관리 도구 소스
 
 | 차수 | 자료 | 설명 | 직전 비교 |
 | :---: | :---: | :---: | :---: |
 | **15차** | [Source](15차/) | [LEVEL 1–5](15차/docs/차수설명.md) | [Compare](15차/docs/차수비교.md) |
-
 
 <details>
 <summary><strong>이전 차수의 당시 설명</strong></summary>
@@ -78,12 +72,9 @@
 </picture>
 <!-- readme-header32:end -->
 
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 현재 실행 정책 · 10차 처음부터
 
-**7차 학습과 이전 대기열을 중단하고 보관했으며 10차 새 원본 original_000부터 시작합니다.**
+7차 학습과 이전 대기열을 중단하고 보관했으며 10차 새 원본 original_000부터 시작합니다.
 
 원본 1·블러 10·모자이크 10의 21조건을 공통 ImageNet 초기값·시드3에서 각각 새로 학습합니다. 7차 완료를 기다리거나 이전 CXR 체크포인트를 넘겨받지 않습니다.
 
@@ -96,7 +87,6 @@
 아래 이전 설명의 ‘7차 유지·원본 완료 대기’는 재시작 요청 이전 설계로 보존하며 현재 동작을 뜻하지 않습니다. 새 실행의 준비·학습·완료 여부는 실제 기록으로 확인합니다.
 
 외부 GPU 프로세스 목록은 관측 정보이며 CXR 중복 실행을 차단하고 기존 단계별 메모리 여유 기준은 유지합니다. CPU 실변환 검사는 import 시간 상한으로 미완료이며 실제21조건 학습 완료를 주장하지 않습니다.
-
 
 <details>
 <summary><strong>10차 재시작 이전의 설계</strong></summary>
@@ -112,10 +102,7 @@
 | **실행 순서** | 원본 전체가 정상 종료된 것을 확인한 뒤 한 조건씩 진행합니다.<br>대기 상태를 학습 중으로 표시하지 않습니다. |
 | **결과 해석** | 원본 모델의 21 조건 평가와 새 조건별 학습 결과를 분리합니다.<br>미측정은 미측정으로 남깁니다. |
 
-
 </details>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 읽기 수준
 
@@ -128,8 +115,6 @@
 | **[LEVEL 5 - Expert](docs/읽기안내/레벨5.md)** | 논문·코드·프로토콜 검토 |
 
 [10차 사용법과 한계](10차/README.md) · [강도별 학습 실행 안내](10차/학습안내.md) · [전체 차수 목차](문서/차수_목차.md)
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 전체 차수
 
@@ -153,8 +138,6 @@
 <details>
 <summary><strong>9차까지의 첫 화면과 이전 안내 원문</strong></summary>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 9차까지의 첫 화면 원문
 
 **아래는 9차까지의 안내 원문입니다.**
@@ -175,8 +158,6 @@
 | **[LEVEL 4 - Advanced](docs/읽기안내/레벨4.md)** | 구현과 실패 처리 |
 | **[LEVEL 5 - Expert](docs/읽기안내/레벨5.md)** | 논문·코드·프로토콜 검토 |
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 현재 화면과 계산
 
 | 구분 | 역할 | 확인할 한계 |
@@ -191,8 +172,6 @@
 세 과정의 단순 평균을 전체 실험 시간 비율로 표시하지 않습니다.
 
 손실 감소는 정확도·익명성 보장이 아닙니다. 원 논문과 공식 코드의 차이는 [8차 재검토](8차/논문과_실행_재검증.md), 이번 화면의 계산·사용법·한계는 [9차 상세](9차/README.md)에서 확인합니다.
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 전체 차수
 
@@ -210,8 +189,6 @@
 
 [전체 차수 목차](문서/차수_목차.md) · [변경 기록](변경_기록.md)
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 8차까지의 첫 화면 원문
 
 **아래는 8차까지의 실제 안내입니다.**
@@ -228,8 +205,6 @@
 | **[LEVEL 4 - Advanced](docs/읽기안내/레벨4.md)** | 구현과 실패 처리 |
 | **[LEVEL 5 - Expert](docs/읽기안내/레벨5.md)** | 논문·코드·프로토콜 검토 |
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 현재 연결
 
 | 항목 | 동작 |
@@ -245,8 +220,6 @@
 
 강도별 재학습은 하지 않으며 같은 모델로 변환 조건을 평가합니다.
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 전체 차수
 
 | 차&#8288;수 | 핵심 변경 | 자료 |
@@ -260,33 +233,25 @@
 | **7&#8288;차** | 저자 원본 목록 기반 새 학습 | [폴더](7차/) · [상세](7차/README.md) · [직전 비교](7차/이전_차수_비교.md) |
 | **8 &#8288;차** | 7차 실시간 연결과 실행 분리 | [폴더](8차/) · [상세](8차/README.md) · [직전 비교](8차/이전_차수_비교.md) |
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 6차까지의 기존 안내 원문
 
 <a id="-흉부-엑스레이-환자-재식별-실험"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 흉부 엑스레이 환자 재식별 실험
 
-**환자 재식별 모델을 새로 학습하고 원본·블러·모자이크의 재식별 성능을 비교하는 로컬 연구 도구입니다.**
+환자 재식별 모델을 새로 학습하고 원본·블러·모자이크의 재식별 성능을 비교하는 로컬 연구 도구입니다.
 
 공개 CXR 최종 가중치를 사용하는 평가와 ImageNet 초기화에서 시작하는 새 학습을 구분합니다.
 
 <a id="-현재-화면"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 현재 화면
 
-**6차 화면은 기존 5차 실험을 연결해 학습 3 과정과 평가 3 단계·21 강도 조건의 상세를 구분합니다.**
+6차 화면은 기존 5차 실험을 연결해 학습 3 과정과 평가 3 단계·21 강도 조건의 상세를 구분합니다.
 
 각 강도별 재학습을 수행하는 구조가 아니며 같은 새 모델로 평가합니다. 반올림 100.0%와 실제 원비율 1을 구분하고 원값을 펼쳐 확인합니다.
 
 <a id="-현재-실험"></a>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 현재 실험
 
@@ -306,8 +271,6 @@ NIH 원본 112,120장 전수 검사에서 정확한 픽셀 중복 25 그룹을 �
 
 <a id="-전체-차수"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 전체 차수
 
 | 차수 | 자료 | 설명 | 직전 비교 |
@@ -320,8 +283,6 @@ NIH 원본 112,120장 전수 검사에서 정확한 픽셀 중복 25 그룹을 �
 | **6차** | [단계·강도 탐색](6차/) | [설명](6차/README.md) | [5차와 전체 비교](6차/이전_차수_비교.md) |
 
 [차수 목차](문서/차수_목차.md) · [변경 기록](변경_기록.md)
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## ▶️ 화면과 실행
 
@@ -339,8 +300,6 @@ Node.js로 `6차/server.mjs`를 실행하면 로컬 포트 8787에서 대시보�
 
 <a id="-지표와-공개-경계"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 지표와 공개 경계
 
 프라이버시 점수 `100 × (1 − CMC@1)`는 고정된 공격 모델·검색 집합에서의 1 순위 재식별 실패율입니다. 익명성 보장이나 종합 개인 정보 보호 수준을 뜻하지 않습니다. 자기 원본과 동일 픽셀 중복을 이용한 우회를 차단하며, 변경된 질의·검색 집합 분모를 기록합니다.
@@ -349,8 +308,6 @@ Node.js로 `6차/server.mjs`를 실행하면 로컬 포트 8787에서 대시보�
 
 - [Packhäuser 등 원 논문](https://doi.org/10.1038/s41598-022-19045-3)
 - [고정한 원 저자 코드](https://github.com/kaipackhaeuser/CXR-Patient-ReID/tree/880168f564afa07936a8d8fb3b868b140ab937d9)
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 이전 원격 첫 화면 보존
 

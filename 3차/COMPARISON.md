@@ -1,15 +1,11 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="COMPARISON.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=3%EC%B0%A8%2FCOMPARISON.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="COMPARISON.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=3%EC%B0%A8%2FCOMPARISON.md">웹에서 보기 ↗</a></p>
+<p><a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 1차·2차 대비 3차 변경
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
-**2차는 읽기 전용 감사였으므로 연구 코드 비교 기준은 보존한 1차입니다. 3차는 새 모델 학습과 다음 평가를 연결하고 감사에서 확인한 문제를 수정합니다.**
+2차는 읽기 전용 감사였으므로 연구 코드 비교 기준은 보존한 1차입니다. 3차는 새 모델 학습과 다음 평가를 연결하고 감사에서 확인한 문제를 수정합니다.
 
 최초 공개 묶음에는 1·2·3차를 함께 보존하며 앞선 원격 커밋이 있었다고 가정하지 않습니다.
 
@@ -25,7 +21,6 @@
 | <a id="layout18-table-1-row-8"></a> 실행 | 현재 E 프로젝트와 runtime 경로, CMD 단일 진입, 노트북의 학습 가중치 명시 선택, 디스크·실측 GPU 검사 |
 | <a id="layout18-table-1-row-9"></a> 지표·그림 | 고정 공격의 Rank-1 실패율로 해석 한정, EER·CI·추가 해상도와 원 논문 범위 구분, 그래프 수식 글리프 수정 |
 | <a id="layout18-table-1-row-10"></a> 화면·관리 | 학습/준비/검증/평가 구분, 실제 에폭·단계·손실, 새 실행의 결과만 표시, 이전 차수 중단·보존 |
-
 
 공개 가능한 본문 전체 비교는 [1차 대비 공개 코드 차이](comparison/1%EC%B0%A8_%EB%8C%80%EB%B9%84_%EA%B3%B5%EA%B0%9C%EC%BD%94%EB%93%9C-%EC%97%B4%EB%9E%8C.md)에서 확인합니다. 공백·주석을 포함한 UTF-8 텍스트 차이를 저장하고 바이너리는 크기·SHA를 구분합니다. 비교 산출물 자신과 이 비교 설명은 자기 참조를 피하기 위해 해당 패치의 비교 대상에서 제외합니다.
 
