@@ -1,7 +1,11 @@
 <!-- ky-reader:start -->
-<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/ky/mark-static.svg"><img src="assets/ky/mark.svg" width="34" alt="" /></picture></p>
-<p><a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="en/README.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab">웹에서 보기 ↗</a></p>
-<p><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1 · Beginner</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2 · Explorer</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3 · Practitioner</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4 · Advanced</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5 · Expert</a></p>
+<p><a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab"><img alt="PUVKID" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/logo.svg" width="38" /></a></p>
+<p><strong>흉부 X선 재식별</strong></p>
+<p>흉부 X선에 블러와 모자이크를 적용해 재식별 결과를 살펴봅니다.</p>
+<p><a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab">포트폴리오에서 보기 ↗</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=rounds">전체 차수</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=docs">문서</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="en/README.md">English</a></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/CXR-Privacy-Lab-dark.svg" /><img alt="흉부 X선 → 블러·픽셀화 적용 → 조건별 학습·평가 → 환자 재식별 비교" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/CXR-Privacy-Lab-light.svg" width="540" /></picture></p>
+<p>흉부 X선 → 블러·픽셀화 적용 → 조건별 학습·평가 → 환자 재식별 비교</p>
+<p><strong>읽기 수준</strong> &nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">1 입문</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">2 초급</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">3 중급</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">4 고급</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">5 전문가</a></p>
 <!-- ky-reader:end -->
 
 # CXR-Privacy-Lab
