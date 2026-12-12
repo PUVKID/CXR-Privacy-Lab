@@ -1,17 +1,20 @@
 # 전체 변경 / Full comparison
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 Baseline `5d5752e31271ceb4c0771214d0ac9e62e04524c3`. Join raw parts in order; SHA-256 `478f0a7d555fdb03860639119da93a2451f4a915f8dba94c8b133255ed566092`. This generated index and its parts are excluded from their own diff.
 
 | Part | Bytes | SHA-256 |
-|---|---:|---|
-| [part-001.diff](cxr15-manager-parts/part-001.diff) | 79998 | `5e4a67e1ef95d7c5b8c3c33649fd5eb4526883f0d54c71f1bf40e712e41cca27` |
-| [part-002.diff](cxr15-manager-parts/part-002.diff) | 80000 | `252a6dbce8fef528b118044670448823d538d0d104da4d165d61e242ecd5ac37` |
-| [part-003.diff](cxr15-manager-parts/part-003.diff) | 79998 | `2911069a3ace320fbf028b18c2b9b99f80974d2682674d01356fa7168175519e` |
-| [part-004.diff](cxr15-manager-parts/part-004.diff) | 80000 | `d8aad253a0dd9611d0d27f5949d0e1af994605f10c0f71252300ceb69067167b` |
-| [part-005.diff](cxr15-manager-parts/part-005.diff) | 22138 | `74defe42a888315d4c6b26cc8b3f84557dc99f24155d701e7dfd438781aa59d6` |
+| :--- | ---: | :--- |
+| **[part-001.diff](cxr15-manager-parts/part-001.diff)** | 79998 | `5e4a67e1ef95d7c5b8c3c33649fd5eb4526883f0d54c71f1bf40e712e41cca27` |
+| **[part-002.diff](cxr15-manager-parts/part-002.diff)** | 80000 | `252a6dbce8fef528b118044670448823d538d0d104da4d165d61e242ecd5ac37` |
+| **[part-003.diff](cxr15-manager-parts/part-003.diff)** | 79998 | `2911069a3ace320fbf028b18c2b9b99f80974d2682674d01356fa7168175519e` |
+| **[part-004.diff](cxr15-manager-parts/part-004.diff)** | 80000 | `d8aad253a0dd9611d0d27f5949d0e1af994605f10c0f71252300ceb69067167b` |
+| **[part-005.diff](cxr15-manager-parts/part-005.diff)** | 22138 | `74defe42a888315d4c6b26cc8b3f84557dc99f24155d701e7dfd438781aa59d6` |
 
 | File | Change | Bytes | SHA-256 |
-|---|---|---:|---|
+| :--- | :--- | ---: | :--- |
 | `15차/README.md` | added | 633 | `37c04643ef0af415a89558b2229bb638387aa526be27793b0b04eb7f14343ea0` |
 | `15차/docs/code-map.md` | added | 465 | `f4d271ab59851b43983872dd2cf1d83dd7066fe8e590e2cdcd622aa33dfded79` |
 | `15차/docs/차수비교.md` | added | 449 | `88eda99805d95add90f355d01a4e10868f4093eeb413f0c74b9e42873cce6553` |

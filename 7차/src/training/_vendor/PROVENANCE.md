@@ -6,7 +6,10 @@
 
 # pytorch-metric-learning 0.9.94
 
-Repository: https://github.com/KevinMusgrave/pytorch-metric-learning
+<img src="../../../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
+**Repository**: https://github.com/KevinMusgrave/pytorch-metric-learning
 
 Tag: `v0.9.94`
 

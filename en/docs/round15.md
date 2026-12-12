@@ -4,60 +4,72 @@
 
 <a id="reading-level-1"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## LEVEL 1 - Beginner
 
 | Tool | Purpose | Scope |
-|---|---|---|
-| Integrated manager | Request recovery,open dashboard,create review/full ZIP | Local Windows utility |
-| Review ZIP | Collect source,configuration,logs,inventories and observed state | Not a public-release package |
-| Research result | Round15 remains in progress | No final performance or paper claim |
+| :--- | :--- | :--- |
+| **Integrated manager** | Request recovery,open dashboard,create review/full ZIP | Local Windows utility |
+| **Review ZIP** | Collect source,configuration,logs,inventories and observed state | Not a public-release package |
+| **Research result** | Round15 remains in progress | No final performance or paper claim |
 
 <a id="reading-level-2"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
 | Step | Behavior |
-|---|---|
-| 1 | Read owner,user intent and queue state |
-| 2 | Keep a live run;respect completion and baseline-review holds |
-| 3 | Request permitted checkpoint recovery once |
-| 4 | Open port8790 without terminating another port owner |
+| :---: | :--- |
+| **1** | Read owner,user intent and queue state |
+| **2** | Keep a live run;respect completion and baseline-review holds |
+| **3** | Request permitted checkpoint recovery once |
+| **4** | Open port8790 without terminating another port owner |
 
 Automatic recovery respects user pause/stop. Only an explicit recovery-button click preserves the prior intent and requests a new recovery.
 
 <a id="reading-level-3"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## LEVEL 3 - Practitioner
 
 | Requirement | Contract |
-|---|---|
-| Layout | Place 15차/ and 통합관리/ as siblings in the experiment project |
-| Environment | Pinned project Python,Node,Windows PowerShell and WinForms |
-| Dependencies | Round15 server.mjs,control_bridge.py,실행_안정화_재개.py and project recovery launcher |
-| Launch | Use 통합관리/더블클릭_실행.cmd only with the original runtime dependencies available |
+| :---: | :--- |
+| **Layout** | Place 15차/ and 통합관리/ as siblings in the experiment project |
+| **Environment** | Pinned project Python,Node,Windows PowerShell and WinForms |
+| **Dependencies** | Round15 server.mjs,control_bridge.py,실행_안정화_재개.py and project recovery launcher |
+| **Launch** | Use 통합관리/더블클릭_실행.cmd only with the original runtime dependencies available |
 
-This release contains utility source excerpts,not the complete running round15 environment or dataset. It is not standalone without the server and training files. Publication preparation does not launch the manager.
+This release contains utility source excerpts,not the complete running round15 environment or dataset.
+
+It is not standalone without the server and training files. Publication preparation does not launch the manager.
 
 <a id="reading-level-4"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
 | Boundary | Implementation |
-|---|---|
-| Duplication | Named GUI mutex and live-manager count |
-| Recovery refusal | Missing state,incomplete migration or integrity/leakage/nonfinite error candidates |
-| Retries | Do not repeatedly retry when launch is unconfirmed after10 seconds |
-| Collection | Do not follow symlinks or junctions;record partial reads and missing files |
-| Storage | Check source size plus1 GiB reserve;write a separate temporary ZIP first |
+| :--- | :--- |
+| **Duplication** | Named GUI mutex and live-manager count |
+| **Recovery refusal** | Missing state,incomplete migration or integrity/leakage/nonfinite error candidates |
+| **Retries** | Do not repeatedly retry when launch is unconfirmed after10 seconds |
+| **Collection** | Do not follow symlinks or junctions;record partial reads and missing files |
+| **Storage** | Check source size plus1 GiB reserve;write a separate temporary ZIP first |
 
 <a id="reading-level-5"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 
 | Evidence and limits | Meaning |
-|---|---|
-| Original producer checks | Five synthetic collection tests,ten recovery-decision cases and WinForms construction check |
-| Snapshot | Sequential reads,not a single simultaneous snapshot |
-| Confidentiality | Review filters do not guarantee removal of all secrets or personal data;full backup may include environments,images and weights |
-| Excluded | Actual ZIPs,system observations,Windows logs,patient lists,images,models and unpublished manuscripts |
-| Research status | Do not infer final performance,successful restoration or uninterrupted completion |
+| :--- | :--- |
+| **Original producer checks** | Five synthetic collection tests,ten recovery-decision cases and WinForms construction check |
+| **Snapshot** | Sequential reads,not a single simultaneous snapshot |
+| **Confidentiality** | Review filters do not guarantee removal of all secrets or personal data;full backup may include environments,images and weights |
+| **Excluded** | Actual ZIPs,system observations,Windows logs,patient lists,images,models and unpublished manuscripts |
+| **Research status** | Do not infer final performance,successful restoration or uninterrupted completion |

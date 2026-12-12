@@ -8,18 +8,20 @@
 
 <!-- reading-levels17:start -->
 <details>
-<summary>읽기 수준 선택</summary>
+<summary><strong>읽기 수준 선택</strong></summary>
 
 | 레벨 | 읽는 목적 |
-| --- | --- |
-| [LEVEL 1 - Beginner](../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) | 목적과 입력·출력을 쉬운 말로 이해하기 |
-| [LEVEL 2 - Explorer](../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) | 주요 기능과 전체 처리 흐름 살펴보기 |
-| [LEVEL 3 - Practitioner](../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) | 설정·실행 순서와 결과 확인하기 |
-| [LEVEL 4 - Advanced](../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) | 구현 선택과 조건·한계 비교하기 |
-| [LEVEL 5 - Expert](../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md) | 세부 근거와 재현 조건 검토하기 |
+| :---: | :--- |
+| **[LEVEL 1 - Beginner](../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)** | 목적과 입력·출력을 쉬운 말로 이해하기 |
+| **[LEVEL 2 - Explorer](../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)** | 주요 기능과 전체 처리 흐름 살펴보기 |
+| **[LEVEL 3 - Practitioner](../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)** | 설정·실행 순서와 결과 확인하기 |
+| **[LEVEL 4 - Advanced](../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)** | 구현 선택과 조건·한계 비교하기 |
+| **[LEVEL 5 - Expert](../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)** | 세부 근거와 재현 조건 검토하기 |
 
 </details>
 <!-- reading-levels17:end -->
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 원 논문과 맞춘 조건
 
@@ -30,7 +32,7 @@
 원 논문의 ImageNet 초기화 파일 `resnet50-19c8e357.pth`와 새 head 초기화·새 optimizer를 사용하며 파일 SHA를 기록합니다.
 
 | 항목 | 조건 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-1-row-1"></a> 검증 모델 | 입력 256, 배치 32, BCEWithLogitsLoss, Adam lr0.0001, 최대 100 에폭, validation BCE 기준 patience5 |
 | <a id="layout18-table-1-row-2"></a> 검증 쌍 | 양성 396,147 쌍과 매에 폭 다시 구성한 음성 396,147 쌍. validation은 별도 환자 집합에서 음성 재구성 |
 | <a id="layout18-table-1-row-3"></a> 검증 분할 | 학습 75,708장·validation10,816장·test25,596장.<br>검색 분할의 수량과 구분 |
@@ -51,6 +53,8 @@ validation은 검색 지표를 별도로 계산하며 모델 선택에 시험 �
 
 이 누수 방어와 AMP 재시도·활성 값 재계산은 원 공식 실행과의 의도된 차이이며, 모든 학습 동작을 그대로 복제했다고 주장하지 않습니다.
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 실행과 기록
 
 `train_from_scratch.py --project <연구 폴더> --output <새 실행 폴더> --seed 3 --tasks both --validated-snapshot <완료 검증 스냅샷>`이 새 학습 진입점입니다.
@@ -65,6 +69,8 @@ validation은 검색 지표를 별도로 계산하며 모델 선택에 시험 �
 진행 상태, 초기화 출처, optimizer와 난수 상태, 가중치 해시와 선택 근거를 실행별로 저장합니다.  
 재개는 동일 실행에 명시적으로 요청하고 입력·소스·설정이 일치할 때만 허용합니다.  
 평가에는 해당 실행이 생성한 순수 state_dict를 전달합니다.
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 해석 범위
 

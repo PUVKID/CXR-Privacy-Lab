@@ -1,34 +1,37 @@
 # 전체 변경 / Full comparison
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 Baseline `982ad676af3a12931a099d0e47287a39b742bef0`. Join raw parts in order; SHA-256 `2ceba2773474c01bec0f728718a978b1c15de0946a853bac430ee3b804871a02`. This generated index and its parts are excluded from their own diff.
 
 | Part | Bytes | SHA-256 |
-|---|---:|---|
-| [part-001.diff](cxr13-14-parts/part-001.diff) | 80000 | `6eac5fdaa095bcb997ecb61fb4a5ee81dbd640fbc77dd19b662c542189bb6d41` |
-| [part-002.diff](cxr13-14-parts/part-002.diff) | 80000 | `b1393a57e70d8cc83f33d00f8561c588465b54ea6a18a99ffee0f4ab94296268` |
-| [part-003.diff](cxr13-14-parts/part-003.diff) | 80000 | `bbeebbc60851baf6815d8433b5c503ef35a7a028cc46f2901a70fe8636556666` |
-| [part-004.diff](cxr13-14-parts/part-004.diff) | 80000 | `961621c2c2ac93367de85228a614b82a52f66fe1af8038935b5f4c4f09debba8` |
-| [part-005.diff](cxr13-14-parts/part-005.diff) | 80000 | `92feef4bbfc8e16dd61e831f5e53ca4d9f2a48ab0df495ca776b94d1c8500526` |
-| [part-006.diff](cxr13-14-parts/part-006.diff) | 80000 | `13136a14932e3c05b30aae0f2ced7e8efc5f5a0d5e19780c72f3e1904f7897f9` |
-| [part-007.diff](cxr13-14-parts/part-007.diff) | 80000 | `68568e73d96d78481f08d359cdeedd8acf8b10c002083065e07c74dfeea10a04` |
-| [part-008.diff](cxr13-14-parts/part-008.diff) | 80000 | `7494ddc03645569e2a6b2b617e883bd73fb08b8cf4de4e0d34270b7ca6237ad1` |
-| [part-009.diff](cxr13-14-parts/part-009.diff) | 80000 | `f7c9bc77b0bfd151844b8cc4a89bdcffd2152ec50cef53f42349e3772bb2faee` |
-| [part-010.diff](cxr13-14-parts/part-010.diff) | 80000 | `6e80001444978add59eb7a01c6e408815b06cabb53d2b76f709377e219a4ea00` |
-| [part-011.diff](cxr13-14-parts/part-011.diff) | 80000 | `0df9a7fc62f52278f640ef3e79e84f6c4df0136644a000fb70c03edca52a34c4` |
-| [part-012.diff](cxr13-14-parts/part-012.diff) | 80000 | `d4dcd33e45c2f75572beef716172a539a9881725373c7cd84d2981b502e4f81f` |
-| [part-013.diff](cxr13-14-parts/part-013.diff) | 80000 | `91d897db59d134bcefd82930cb7950b1d1bbd98fe5cbb591ab174d950b986199` |
-| [part-014.diff](cxr13-14-parts/part-014.diff) | 80000 | `c5120320e418f162f028624ca315c5317955be5919f93262fccdd140ce4966a5` |
-| [part-015.diff](cxr13-14-parts/part-015.diff) | 80000 | `c762441732ca9ca4dae115e010475c3e504209b0b0c75ab5c4426845fc490bfb` |
-| [part-016.diff](cxr13-14-parts/part-016.diff) | 80000 | `1bec7eb1dc80ba4a533df5a1c0330ed59da1d1693526e312cbe9147014315c42` |
-| [part-017.diff](cxr13-14-parts/part-017.diff) | 80000 | `619bf37a79a776296e90f91bd54c595944f1e719f3c64c3e8ef553d6a13cbd36` |
-| [part-018.diff](cxr13-14-parts/part-018.diff) | 80000 | `1b781bd429741b87132ecbae53a286a1a7189146040b01c549a14e943c40c715` |
-| [part-019.diff](cxr13-14-parts/part-019.diff) | 80000 | `0a485afbf98912a56b7bfdc889e16683384a91b7abcaad521a60d9e7280935ba` |
-| [part-020.diff](cxr13-14-parts/part-020.diff) | 80000 | `1fcb04dfc5933e06811bcd9d31f8eb4490c6604b22285c2d896c57cf498b943a` |
-| [part-021.diff](cxr13-14-parts/part-021.diff) | 80000 | `b6ccb7bdb0479be621f52861638d2cabd20e455a7b7093f51db4688842918e64` |
-| [part-022.diff](cxr13-14-parts/part-022.diff) | 52227 | `233965ac8611ce9f45a17c3f843ec7b4fb6c58a7cda99cd777fd7a18a015609a` |
+| :--- | ---: | :--- |
+| **[part-001.diff](cxr13-14-parts/part-001.diff)** | 80000 | `6eac5fdaa095bcb997ecb61fb4a5ee81dbd640fbc77dd19b662c542189bb6d41` |
+| **[part-002.diff](cxr13-14-parts/part-002.diff)** | 80000 | `b1393a57e70d8cc83f33d00f8561c588465b54ea6a18a99ffee0f4ab94296268` |
+| **[part-003.diff](cxr13-14-parts/part-003.diff)** | 80000 | `bbeebbc60851baf6815d8433b5c503ef35a7a028cc46f2901a70fe8636556666` |
+| **[part-004.diff](cxr13-14-parts/part-004.diff)** | 80000 | `961621c2c2ac93367de85228a614b82a52f66fe1af8038935b5f4c4f09debba8` |
+| **[part-005.diff](cxr13-14-parts/part-005.diff)** | 80000 | `92feef4bbfc8e16dd61e831f5e53ca4d9f2a48ab0df495ca776b94d1c8500526` |
+| **[part-006.diff](cxr13-14-parts/part-006.diff)** | 80000 | `13136a14932e3c05b30aae0f2ced7e8efc5f5a0d5e19780c72f3e1904f7897f9` |
+| **[part-007.diff](cxr13-14-parts/part-007.diff)** | 80000 | `68568e73d96d78481f08d359cdeedd8acf8b10c002083065e07c74dfeea10a04` |
+| **[part-008.diff](cxr13-14-parts/part-008.diff)** | 80000 | `7494ddc03645569e2a6b2b617e883bd73fb08b8cf4de4e0d34270b7ca6237ad1` |
+| **[part-009.diff](cxr13-14-parts/part-009.diff)** | 80000 | `f7c9bc77b0bfd151844b8cc4a89bdcffd2152ec50cef53f42349e3772bb2faee` |
+| **[part-010.diff](cxr13-14-parts/part-010.diff)** | 80000 | `6e80001444978add59eb7a01c6e408815b06cabb53d2b76f709377e219a4ea00` |
+| **[part-011.diff](cxr13-14-parts/part-011.diff)** | 80000 | `0df9a7fc62f52278f640ef3e79e84f6c4df0136644a000fb70c03edca52a34c4` |
+| **[part-012.diff](cxr13-14-parts/part-012.diff)** | 80000 | `d4dcd33e45c2f75572beef716172a539a9881725373c7cd84d2981b502e4f81f` |
+| **[part-013.diff](cxr13-14-parts/part-013.diff)** | 80000 | `91d897db59d134bcefd82930cb7950b1d1bbd98fe5cbb591ab174d950b986199` |
+| **[part-014.diff](cxr13-14-parts/part-014.diff)** | 80000 | `c5120320e418f162f028624ca315c5317955be5919f93262fccdd140ce4966a5` |
+| **[part-015.diff](cxr13-14-parts/part-015.diff)** | 80000 | `c762441732ca9ca4dae115e010475c3e504209b0b0c75ab5c4426845fc490bfb` |
+| **[part-016.diff](cxr13-14-parts/part-016.diff)** | 80000 | `1bec7eb1dc80ba4a533df5a1c0330ed59da1d1693526e312cbe9147014315c42` |
+| **[part-017.diff](cxr13-14-parts/part-017.diff)** | 80000 | `619bf37a79a776296e90f91bd54c595944f1e719f3c64c3e8ef553d6a13cbd36` |
+| **[part-018.diff](cxr13-14-parts/part-018.diff)** | 80000 | `1b781bd429741b87132ecbae53a286a1a7189146040b01c549a14e943c40c715` |
+| **[part-019.diff](cxr13-14-parts/part-019.diff)** | 80000 | `0a485afbf98912a56b7bfdc889e16683384a91b7abcaad521a60d9e7280935ba` |
+| **[part-020.diff](cxr13-14-parts/part-020.diff)** | 80000 | `1fcb04dfc5933e06811bcd9d31f8eb4490c6604b22285c2d896c57cf498b943a` |
+| **[part-021.diff](cxr13-14-parts/part-021.diff)** | 80000 | `b6ccb7bdb0479be621f52861638d2cabd20e455a7b7093f51db4688842918e64` |
+| **[part-022.diff](cxr13-14-parts/part-022.diff)** | 52227 | `233965ac8611ce9f45a17c3f843ec7b4fb6c58a7cda99cd777fd7a18a015609a` |
 
 | File | Change | Bytes | SHA-256 |
-|---|---|---:|---|
+| :--- | :--- | ---: | :--- |
 | `13차/README.md` | added | 621 | `03c8ecb0b00bc7c9427e400a2ca5d7e6777aca23efbadd0e85e4b101946a8fbd` |
 | `13차/docs/code-map.md` | added | 4476 | `f9acc8384dea93abce994fd911c74f99ebb01da3636af3e994e2ec049c203810` |
 | `13차/docs/차수비교.md` | added | 714 | `816a70268a3fdf9701b79e1bc9d6df6d232995a3bf2f46dd09a73a046bbced7a` |
