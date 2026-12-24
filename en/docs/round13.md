@@ -1,11 +1,14 @@
-<!-- ky-reader:start -->
-<p><a href="../README.md">Overview</a> &nbsp;·&nbsp; <a href="../../13%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md">한국어</a> &nbsp;·&nbsp; <a href="round13.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=CXR-Privacy-Lab&amp;view=doc&amp;file=en%2Fdocs%2Fround13.md">Open explorer ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
-<!-- ky-reader:end -->
-
 # Round 13 · Saved 41-condition independent-training source
 
-[한국어](../../13차/docs/차수설명.md)
+<!-- portfolio-doc-nav:start -->
+
+[Project overview](../README.md) · [View portfolio ↗](https://puvkid.github.io/PUVKID/?lang=en#project=CXR-Privacy-Lab&view=doc&file=en%2Fdocs%2Fround13.md)
+
+**Reading levels** · [1 Beginner](#user-content-reading-level-1) · [2 Explorer](#user-content-reading-level-2) · [3 Practitioner](#user-content-reading-level-3) · [4 Advanced](#user-content-reading-level-4) · [5 Expert](#user-content-reading-level-5)
+
+[한국어](../../13%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md)
+
+<!-- portfolio-doc-nav:end -->
 
 <a id="reading-level-1"></a>
 

@@ -1,7 +1,10 @@
-<!-- ky-reader:start -->
-<p><a href="../../README.md">Overview</a> &nbsp;·&nbsp; <a href="../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">한국어</a> &nbsp;·&nbsp; <a href="level1.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=CXR-Privacy-Lab&amp;view=doc&amp;file=en%2Fdocs%2Flevels%2Flevel1.md">Open explorer ↗</a></p>
-<p><strong><a href="level1.md">LEVEL 1</a></strong> &nbsp;·&nbsp; <a href="level2.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="level3.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="level4.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="level5.md">LEVEL 5</a></p>
-<!-- ky-reader:end -->
+<!-- portfolio-doc-nav:start -->
+
+[Project overview](../../README.md) · [한국어](../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) · [View portfolio ↗](https://puvkid.github.io/PUVKID/?lang=en#project=CXR-Privacy-Lab&view=level&level=1)
+
+**Reading levels** · **1 Beginner** · [2 Explorer](level2.md) · [3 Practitioner](level3.md) · [4 Advanced](level4.md) · [5 Expert](level5.md)
+
+<!-- portfolio-doc-nav:end -->
 
 # LEVEL 1 - Beginner
 

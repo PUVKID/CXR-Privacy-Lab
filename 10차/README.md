@@ -1,9 +1,14 @@
-<!-- ky-reader:start -->
-<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&amp;view=doc&amp;file=10%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
-<!-- ky-reader:end -->
-
 # 10차 새 원본·강도별 독립 학습 안내
+
+<!-- portfolio-doc-nav:start -->
+
+[프로젝트 개요](../README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&view=doc&file=10%EC%B0%A8%2FREADME.md)
+
+**읽기 수준** · [1 입문](#user-content-reading-level-1) · [2 초급](#user-content-reading-level-2) · [3 중급](#user-content-reading-level-3) · [4 고급](#user-content-reading-level-4) · [5 전문가](#user-content-reading-level-5)
+
+[English overview](../en/README.md)
+
+<!-- portfolio-doc-nav:end -->
 
 | 읽기 수준 | 자료 |
 | :--- | :---: |
@@ -18,7 +23,9 @@
 
 <a id="reading-level-1"></a>
 
-## LEVEL 1 - Beginner
+<a id="level-1---beginner"></a>
+
+## 레벨 1 · 입문
 
 | 용어 | 쉬운 뜻 | 이번 실험에서 하는 일 |
 | :---: | :--- | :--- |
@@ -45,7 +52,9 @@ Adam·SGD는 모델 수치를 고치는 학습 방법이고 OneCycle은 학습�
 
 <a id="reading-level-2"></a>
 
-## LEVEL 2 - Explorer
+<a id="level-2---explorer"></a>
+
+## 레벨 2 · 초급
 
 | 입력 | 연결 원리 | 출력 |
 | :--- | :--- | :--- |
@@ -69,7 +78,9 @@ NIH의 학습·검증·시험 역할과 COVID-19의 외부 평가 역할을 구�
 
 <a id="reading-level-3"></a>
 
-## LEVEL 3 - Practitioner
+<a id="level-3---practitioner"></a>
+
+## 레벨 3 · 중급
 
 | 순서 | 준비·조작 | 확인 |
 | :---: | :--- | :--- |
@@ -92,7 +103,9 @@ NIH의 학습·검증·시험 역할과 COVID-19의 외부 평가 역할을 구�
 
 <a id="reading-level-4"></a>
 
-## LEVEL 4 - Advanced
+<a id="level-4---advanced"></a>
+
+## 레벨 4 · 고급
 
 | 경계 | 구현 | 혼입 방지 |
 | :---: | :--- | :--- |

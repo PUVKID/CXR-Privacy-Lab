@@ -1,6 +1,10 @@
 # 15차 · 통합 관리와 검토 자료 수집 도구
 
-[English](../en/docs/round15.md)
+<!-- portfolio-doc-nav:start -->
+
+[프로젝트 개요](../README.md) · [English](../en/docs/round15.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&view=doc&file=15%EC%B0%A8%2FREADME.md)
+
+<!-- portfolio-doc-nav:end -->
 
 | 읽기 수준 | 설명 |
 | :--- | :--- |

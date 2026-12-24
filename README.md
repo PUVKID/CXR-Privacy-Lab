@@ -10,6 +10,14 @@
 
 # CXR-Privacy-Lab
 
+<!-- portfolio-doc-nav:start -->
+
+[한국어](README.md) · [English](en/README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=CXR-Privacy-Lab&view=rounds)
+
+**읽기 수준** · [1 입문](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) · [2 초급](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) · [3 중급](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) · [4 고급](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) · [5 전문가](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
+
+<!-- portfolio-doc-nav:end -->
+
 [English](en/README.md)
 
 **흉부 X-ray 재식별 실험의 독립 학습 코드와 조회 화면을 정리합니다.**
@@ -54,7 +62,7 @@
 <!-- readme-header32:start -->
 <a name="흉부-엑스레이-환자-재식별-실험"></a>
 <p align="center"><img src="assets/readme/icon.svg" alt="" width="72" height="72" /></p>
-<h1 align="center" id="project-title">흉부 엑스레이 환자 재식별 실험</h1>
+<h2 align="center" id="project-title">흉부 엑스레이 환자 재식별 실험</h2>
 <p align="center">변환 조건별 흉부 X선 재식별 실험</p>
 <p align="center">
   <a href="README.md"><img src="assets/readme/language-ko-active.svg" alt="한국어 · 현재 언어" width="126" height="32" /></a>
@@ -148,7 +156,7 @@
 
 당시 현재 화면·학습 연결에 대한 설명을 현재 10차 강도별 독립 학습으로 소급해 읽지 않습니다.
 
-# 흉부 엑스레이 환자 재식별 실험
+<a name="흉부-엑스레이-환자-재식별-실험-1"></a>
 
 같은 7차 환자 재식별 학습을 읽는 **9차 학습 진행 화면**입니다.
 

@@ -10,6 +10,14 @@
 
 # CXR-Privacy-Lab
 
+<!-- portfolio-doc-nav:start -->
+
+[한국어](../README.md) · [English](README.md) · [View portfolio ↗](https://puvkid.github.io/PUVKID/?lang=en#project=CXR-Privacy-Lab&view=rounds)
+
+**Reading levels** · [1 Beginner](docs/levels/level1.md) · [2 Explorer](docs/levels/level2.md) · [3 Practitioner](docs/levels/level3.md) · [4 Advanced](docs/levels/level4.md) · [5 Expert](docs/levels/level5.md)
+
+<!-- portfolio-doc-nav:end -->
+
 [한국어](../README.md)
 
 Independent-training source and a read-only viewer for chest-X-ray re-identification.
@@ -41,7 +49,7 @@ Revision 13 covers source and CPU checks; revision 14 covers the viewer. Neither
 <!-- readme-header32:start -->
 <a name="chest-x-ray-patient-re-identification-experiment"></a>
 <p align="center"><img src="../assets/readme/icon.svg" alt="" width="72" height="72" /></p>
-<h1 align="center" id="project-title">Chest X-ray Patient Re-identification Experiment</h1>
+<h2 align="center" id="project-title">Chest X-ray Patient Re-identification Experiment</h2>
 <p align="center">Chest X-ray re-identification under image transformations</p>
 <p align="center">
   <a href="../README.md"><img src="../assets/readme/language-ko-link.svg" alt="한국어" width="126" height="32" /></a>
@@ -162,7 +170,7 @@ Its descriptions of the then-current screen and training connection must not be 
 
 <a id="흉부-엑스레이-환자-재식별-실험-1"></a>
 
-# Chest X-ray Patient Re-identification Experiment
+<a name="chest-x-ray-patient-re-identification-experiment-1"></a>
 
 This is the **revision 9 training-progress screen** reading the same revision 7 patient re-identification training.
 
