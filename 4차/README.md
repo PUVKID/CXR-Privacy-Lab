@@ -25,6 +25,8 @@
 
 ## LEVEL 1 - Beginner · 배경과 용어부터 읽기
 
+[English · same level](../en/docs/round4.md#user-content-reading-level-1)
+
 [11/13시점 원격 설명(보존) · 같은 LEVEL 1](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/4%EC%B0%A8/README.md#reading-level-1) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
 | 구분 | 이 차수에서 하는 일 | 처음 읽을 때 확인할 뜻 |
@@ -68,6 +70,8 @@
 
 ## LEVEL 2 - Explorer · 구성과 조건의 관계
 
+[English · same level](../en/docs/round4.md#user-content-reading-level-2)
+
 [11/13시점 원격 설명(보존) · 같은 LEVEL 2](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/4%EC%B0%A8/README.md#reading-level-2) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
 | 구성 요소 | 연결되는 자료·조건 | 해석 경계 |
@@ -104,11 +108,13 @@ NIH 정제 완료는 COVID 검사까지 통과했다는 뜻이 아니므로 뒤�
 
 ## LEVEL 3 - Practitioner · 실행·점검 절차
 
+[English · same level](../en/docs/round4.md#user-content-reading-level-3)
+
 [11/13시점 원격 설명(보존) · 같은 LEVEL 3](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/4%EC%B0%A8/README.md#reading-level-3) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
 | 점검 영역 | 해당 차수의 실제 절차·기록 | 진행·보고 조건 |
 | :---: | :--- | :--- |
-| **목적** | 한글 폴더로 프로젝트를 통합하고 NIH의 정확 픽셀 중복을 제외하는 파생 학습 집합을 추가했습니다. | 현재 차수에 맞는 진입 점을 고릅니다. |
+| **목적** | 한글 폴더로 프로젝트를 통합하고 NIH의 정확 픽셀 중복을 제외하는 파생 학습 집합을 추가했습니다. | 현재 차수에 맞는 진입점을 고릅니다. |
 | **입력** | 원본 NIH112,120장을 그대로 보존하고 전수 디코드·원본 SHA256·픽셀 내용·환자 및 분할 관계를 확인한 명세를 사용합니다. | 누락·다른 모델·다른 목록을 대신 넣지 않습니다. |
 | **처리** | 환자가 서로 다른 동일 영상은 모두 제외하고 같은 환자의 동일 영상은 파일명 순 한 장을 남깁니다.<br>원본 삭제가 아닌 허용 목록의 파생입니다. | 실패한 앞 단계를 건너뛰지 않습니다. |
 | **설정·조건** | NIH34장을 제외한 허용 112,086장입니다.<br>검증 모델은 학습 75,690·검증 10,811·시험 25,585장, 검색 학습 61,735장으로 구분합니다.<br>시드 3·배치 32, 입력 작업자 0을 명시합니다. | 원 설정과 실제 실행 인자를 대조합니다. |
@@ -139,6 +145,8 @@ NIH 원본 112,120장 보존을 확인하고 허용 112,086장 및 환자별·�
 <a id="reading-level-4"></a>
 
 ## LEVEL 4 - Advanced · 설계 경계와 변경 영향
+
+[English · same level](../en/docs/round4.md#user-content-reading-level-4)
 
 [11/13시점 원격 설명(보존) · 같은 LEVEL 4](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/4%EC%B0%A8/README.md#reading-level-4) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
@@ -175,6 +183,8 @@ UI 호버 수정의 증거와 준비 실패/후속 학습 여부의 증거를 �
 <a id="reading-level-5"></a>
 
 ## LEVEL 5 - Expert · 전체 상세와 근거
+
+[English · same level](../en/docs/round4.md#user-content-reading-level-5)
 
 [11/13시점 원격 설명(보존) · 같은 LEVEL 5](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/4%EC%B0%A8/README.md#reading-level-5) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 

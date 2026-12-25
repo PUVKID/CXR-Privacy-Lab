@@ -132,7 +132,7 @@ The dashboard reads actual records; it does not signify completed training.
 | **[LEVEL 4 - Advanced (Korean source)](../docs/읽기안내/레벨4.md)** | Implementation and failure handling |
 | **[LEVEL 5 - Expert (Korean source)](../docs/읽기안내/레벨5.md)** | Reviewing the paper, code, and protocol |
 
-[Revision 10 usage and limitations (Korean source)](../10차/README.md) · [Training by strength (Korean source)](../10차/학습안내.md) · [Full revision index (Korean source)](../문서/차수_목차.md)
+[English guide](docs/round10.md) · [한국어](../10차/README.md) · [Training by strength (Korean source)](../10차/학습안내.md) · [Full revision index (Korean source)](../문서/차수_목차.md)
 
 <a id="전체-차수"></a>
 
@@ -140,16 +140,16 @@ The dashboard reads actual records; it does not signify completed training.
 
 | Revision | Main change | Materials |
 | ---: | :--- | :--- |
-| **1** | Local experiment controls and screen | [Folder (Korean source)](../1차/) · [Details (Korean source)](../1차/README.md) · [Previous comparison (Korean source)](../1차/COMPARISON.md) |
-| **2** | Detailed audit of evaluation reproducibility | [Folder (Korean source)](../2차/) · [Details (Korean source)](../2차/README.md) · [Previous comparison (Korean source)](../2차/COMPARISON.md) |
-| **3** | Separate new-training path | [Folder (Korean source)](../3차/) · [Details (Korean source)](../3차/README.md) · [Previous comparison (Korean source)](../3차/COMPARISON.md) |
-| **4** | Korean paths and protection against NIH duplicates | [Folder (Korean source)](../4차/) · [Details (Korean source)](../4차/README.md) · [Previous comparison (Korean source)](../4차/이전_차수_비교.md) |
-| **5** | Refined external COVID validation | [Folder (Korean source)](../5차/) · [Details (Korean source)](../5차/README.md) · [Previous comparison (Korean source)](../5차/이전_차수_비교.md) |
-| **6** | Exploring evaluation stages and transformation strengths | [Folder (Korean source)](../6차/) · [Details (Korean source)](../6차/README.md) · [Previous comparison (Korean source)](../6차/이전_차수_비교.md) |
-| **7** | New training based on the authors' original lists | [Folder (Korean source)](../7차/) · [Details (Korean source)](../7차/README.md) · [Previous comparison (Korean source)](../7차/이전_차수_비교.md) |
-| **8** | Live connection to revision 7 and separate execution | [Folder (Korean source)](../8차/) · [Details (Korean source)](../8차/README.md) · [Previous comparison (Korean source)](../8차/이전_차수_비교.md) |
-| **9** | Training progress, three stages, and loss trends | [Folder (Korean source)](../9차/) · [Details (Korean source)](../9차/README.md) · [Previous comparison (Korean source)](../9차/이전_차수_비교.md) |
-| **10** | Independent training per strength and per-condition status | [Folder (Korean source)](../10차/) · [Details (Korean source)](../10차/README.md) · [Previous comparison (Korean source)](../10차/이전_차수_비교.md) |
+| **1** | Local experiment controls and screen | [Folder (Korean source)](../1차/) · [English guide](docs/round1.md) · [한국어](../1차/README.md) · [Previous comparison (Korean source)](../1차/COMPARISON.md) |
+| **2** | Detailed audit of evaluation reproducibility | [Folder (Korean source)](../2차/) · [English guide](docs/round2.md) · [한국어](../2차/README.md) · [Previous comparison (Korean source)](../2차/COMPARISON.md) |
+| **3** | Separate new-training path | [Folder (Korean source)](../3차/) · [English guide](docs/round3.md) · [한국어](../3차/README.md) · [Previous comparison (Korean source)](../3차/COMPARISON.md) |
+| **4** | Korean paths and protection against NIH duplicates | [Folder (Korean source)](../4차/) · [English guide](docs/round4.md) · [한국어](../4차/README.md) · [Previous comparison (Korean source)](../4차/이전_차수_비교.md) |
+| **5** | Refined external COVID validation | [Folder (Korean source)](../5차/) · [English guide](docs/round5.md) · [한국어](../5차/README.md) · [Previous comparison (Korean source)](../5차/이전_차수_비교.md) |
+| **6** | Exploring evaluation stages and transformation strengths | [Folder (Korean source)](../6차/) · [English guide](docs/round6.md) · [한국어](../6차/README.md) · [Previous comparison (Korean source)](../6차/이전_차수_비교.md) |
+| **7** | New training based on the authors' original lists | [Folder (Korean source)](../7차/) · [English guide](docs/round7.md) · [한국어](../7차/README.md) · [Previous comparison (Korean source)](../7차/이전_차수_비교.md) |
+| **8** | Live connection to revision 7 and separate execution | [Folder (Korean source)](../8차/) · [English guide](docs/round8.md) · [한국어](../8차/README.md) · [Previous comparison (Korean source)](../8차/이전_차수_비교.md) |
+| **9** | Training progress, three stages, and loss trends | [Folder (Korean source)](../9차/) · [English guide](docs/round9.md) · [한국어](../9차/README.md) · [Previous comparison (Korean source)](../9차/이전_차수_비교.md) |
+| **10** | Independent training per strength and per-condition status | [Folder (Korean source)](../10차/) · [English guide](docs/round10.md) · [한국어](../10차/README.md) · [Previous comparison (Korean source)](../10차/이전_차수_비교.md) |
 
 Revision 10 is an extension experiment that transforms the original images and then newly trains that condition's verification and retrieval models.
 
@@ -203,7 +203,7 @@ The verification model retains the maximum 100 epochs and early-stopping rules; 
 
 The simple average of progress in the three processes is not presented as the fraction of total experiment time.
 
-Decreasing loss does not guarantee accuracy or anonymity. See the [revision 8 reassessment (Korean source)](../8차/논문과_실행_재검증.md) for differences between the original paper and official code, and [revision 9 details (Korean source)](../9차/README.md) for the screen's calculations, usage, and limitations.
+Decreasing loss does not guarantee accuracy or anonymity. See the [revision 8 reassessment (Korean source)](../8차/논문과_실행_재검증.md) for differences between the original paper and official code, and [English guide](docs/round9.md) · [한국어](../9차/README.md) for the screen's calculations, usage, and limitations.
 
 <a id="전체-차수-1"></a>
 
@@ -211,15 +211,15 @@ Decreasing loss does not guarantee accuracy or anonymity. See the [revision 8 re
 
 | Revision | Main change | Materials |
 | ---: | :--- | :--- |
-| **1** | Local experiment controls and screen | [Folder (Korean source)](../1차/) · [Details (Korean source)](../1차/README.md) · [Previous comparison (Korean source)](../1차/COMPARISON.md) |
-| **2** | Detailed audit of evaluation reproducibility | [Folder (Korean source)](../2차/) · [Details (Korean source)](../2차/README.md) · [Previous comparison (Korean source)](../2차/COMPARISON.md) |
-| **3** | Separate new-training path | [Folder (Korean source)](../3차/) · [Details (Korean source)](../3차/README.md) · [Previous comparison (Korean source)](../3차/COMPARISON.md) |
-| **4** | Korean paths and protection against NIH duplicates | [Folder (Korean source)](../4차/) · [Details (Korean source)](../4차/README.md) · [Previous comparison (Korean source)](../4차/이전_차수_비교.md) |
-| **5** | Refined external COVID validation | [Folder (Korean source)](../5차/) · [Details (Korean source)](../5차/README.md) · [Previous comparison (Korean source)](../5차/이전_차수_비교.md) |
-| **6** | Exploring evaluation stages and transformation strengths | [Folder (Korean source)](../6차/) · [Details (Korean source)](../6차/README.md) · [Previous comparison (Korean source)](../6차/이전_차수_비교.md) |
-| **7** | New training based on the authors' original lists | [Folder (Korean source)](../7차/) · [Details (Korean source)](../7차/README.md) · [Previous comparison (Korean source)](../7차/이전_차수_비교.md) |
-| **8** | Live connection to revision 7 and separate execution | [Folder (Korean source)](../8차/) · [Details (Korean source)](../8차/README.md) · [Previous comparison (Korean source)](../8차/이전_차수_비교.md) |
-| **9** | Training progress, three stages, and loss trends | [Folder (Korean source)](../9차/) · [Details (Korean source)](../9차/README.md) · [Previous comparison (Korean source)](../9차/이전_차수_비교.md) |
+| **1** | Local experiment controls and screen | [Folder (Korean source)](../1차/) · [English guide](docs/round1.md) · [한국어](../1차/README.md) · [Previous comparison (Korean source)](../1차/COMPARISON.md) |
+| **2** | Detailed audit of evaluation reproducibility | [Folder (Korean source)](../2차/) · [English guide](docs/round2.md) · [한국어](../2차/README.md) · [Previous comparison (Korean source)](../2차/COMPARISON.md) |
+| **3** | Separate new-training path | [Folder (Korean source)](../3차/) · [English guide](docs/round3.md) · [한국어](../3차/README.md) · [Previous comparison (Korean source)](../3차/COMPARISON.md) |
+| **4** | Korean paths and protection against NIH duplicates | [Folder (Korean source)](../4차/) · [English guide](docs/round4.md) · [한국어](../4차/README.md) · [Previous comparison (Korean source)](../4차/이전_차수_비교.md) |
+| **5** | Refined external COVID validation | [Folder (Korean source)](../5차/) · [English guide](docs/round5.md) · [한국어](../5차/README.md) · [Previous comparison (Korean source)](../5차/이전_차수_비교.md) |
+| **6** | Exploring evaluation stages and transformation strengths | [Folder (Korean source)](../6차/) · [English guide](docs/round6.md) · [한국어](../6차/README.md) · [Previous comparison (Korean source)](../6차/이전_차수_비교.md) |
+| **7** | New training based on the authors' original lists | [Folder (Korean source)](../7차/) · [English guide](docs/round7.md) · [한국어](../7차/README.md) · [Previous comparison (Korean source)](../7차/이전_차수_비교.md) |
+| **8** | Live connection to revision 7 and separate execution | [Folder (Korean source)](../8차/) · [English guide](docs/round8.md) · [한국어](../8차/README.md) · [Previous comparison (Korean source)](../8차/이전_차수_비교.md) |
+| **9** | Training progress, three stages, and loss trends | [Folder (Korean source)](../9차/) · [English guide](docs/round9.md) · [한국어](../9차/README.md) · [Previous comparison (Korean source)](../9차/이전_차수_비교.md) |
 
 [Full revision index (Korean source)](../문서/차수_목차.md) · [Change log (Korean source)](../변경_기록.md)
 
@@ -266,14 +266,14 @@ There is no retraining by strength; transformation conditions are evaluated usin
 
 | Revision | Main change | Materials |
 | ---: | :--- | :--- |
-| **1** | Local experiment controls and screen | [Folder (Korean source)](../1차/) · [Details (Korean source)](../1차/README.md) · [Previous comparison (Korean source)](../1차/COMPARISON.md) |
-| **2** | Detailed audit of evaluation reproducibility | [Folder (Korean source)](../2차/) · [Details (Korean source)](../2차/README.md) · [Previous comparison (Korean source)](../2차/COMPARISON.md) |
-| **3** | Separate new-training path | [Folder (Korean source)](../3차/) · [Details (Korean source)](../3차/README.md) · [Previous comparison (Korean source)](../3차/COMPARISON.md) |
-| **4** | Korean paths and protection against NIH duplicates | [Folder (Korean source)](../4차/) · [Details (Korean source)](../4차/README.md) · [Previous comparison (Korean source)](../4차/이전_차수_비교.md) |
-| **5** | Refined external COVID validation | [Folder (Korean source)](../5차/) · [Details (Korean source)](../5차/README.md) · [Previous comparison (Korean source)](../5차/이전_차수_비교.md) |
-| **6** | Exploring evaluation stages and transformation strengths | [Folder (Korean source)](../6차/) · [Details (Korean source)](../6차/README.md) · [Previous comparison (Korean source)](../6차/이전_차수_비교.md) |
-| **7** | New training based on the authors' original lists | [Folder (Korean source)](../7차/) · [Details (Korean source)](../7차/README.md) · [Previous comparison (Korean source)](../7차/이전_차수_비교.md) |
-| **8** | Live connection to revision 7 and separate execution | [Folder (Korean source)](../8차/) · [Details (Korean source)](../8차/README.md) · [Previous comparison (Korean source)](../8차/이전_차수_비교.md) |
+| **1** | Local experiment controls and screen | [Folder (Korean source)](../1차/) · [English guide](docs/round1.md) · [한국어](../1차/README.md) · [Previous comparison (Korean source)](../1차/COMPARISON.md) |
+| **2** | Detailed audit of evaluation reproducibility | [Folder (Korean source)](../2차/) · [English guide](docs/round2.md) · [한국어](../2차/README.md) · [Previous comparison (Korean source)](../2차/COMPARISON.md) |
+| **3** | Separate new-training path | [Folder (Korean source)](../3차/) · [English guide](docs/round3.md) · [한국어](../3차/README.md) · [Previous comparison (Korean source)](../3차/COMPARISON.md) |
+| **4** | Korean paths and protection against NIH duplicates | [Folder (Korean source)](../4차/) · [English guide](docs/round4.md) · [한국어](../4차/README.md) · [Previous comparison (Korean source)](../4차/이전_차수_비교.md) |
+| **5** | Refined external COVID validation | [Folder (Korean source)](../5차/) · [English guide](docs/round5.md) · [한국어](../5차/README.md) · [Previous comparison (Korean source)](../5차/이전_차수_비교.md) |
+| **6** | Exploring evaluation stages and transformation strengths | [Folder (Korean source)](../6차/) · [English guide](docs/round6.md) · [한국어](../6차/README.md) · [Previous comparison (Korean source)](../6차/이전_차수_비교.md) |
+| **7** | New training based on the authors' original lists | [Folder (Korean source)](../7차/) · [English guide](docs/round7.md) · [한국어](../7차/README.md) · [Previous comparison (Korean source)](../7차/이전_차수_비교.md) |
+| **8** | Live connection to revision 7 and separate execution | [Folder (Korean source)](../8차/) · [English guide](docs/round8.md) · [한국어](../8차/README.md) · [Previous comparison (Korean source)](../8차/이전_차수_비교.md) |
 
 <a id="6차까지의-기존-안내-원문"></a>
 
@@ -329,12 +329,12 @@ Training start and end, and reproduction of paper metrics, must be checked separ
 
 | Revision | Materials | Description | Previous comparison |
 | ---: | :--- | :--- | :--- |
-| **1** | [Code (Korean source)](../1차/) | [Description (Korean source)](../1차/README.md) | [Initial additions (Korean source)](../1차/COMPARISON.md) |
-| **2** | [Audit (Korean source)](../2차/) | [Description (Korean source)](../2차/README.md) | [Audit details (Korean source)](../2차/COMPARISON.md) |
-| **3** | [New-training path (Korean source)](../3차/) | [Description (Korean source)](../3차/README.md) | [Change comparison (Korean source)](../3차/COMPARISON.md) |
-| **4** | [Revised code (Korean source)](../4차/) | [Description (Korean source)](../4차/README.md) | [Korean paths, screen, and leakage fixes (Korean source)](../4차/이전_차수_비교.md) |
-| **5** | [External-validation deduplication (Korean source)](../5차/) | [Description (Korean source)](../5차/README.md) | [Full comparison with revision 4 (Korean source)](../5차/이전_차수_비교.md) |
-| **6** | [Stage and strength navigation (Korean source)](../6차/) | [Description (Korean source)](../6차/README.md) | [Full comparison with revision 5 (Korean source)](../6차/이전_차수_비교.md) |
+| **1** | [Code (Korean source)](../1차/) | [English guide](docs/round1.md) · [한국어](../1차/README.md) | [Initial additions (Korean source)](../1차/COMPARISON.md) |
+| **2** | [Audit (Korean source)](../2차/) | [English guide](docs/round2.md) · [한국어](../2차/README.md) | [Audit details (Korean source)](../2차/COMPARISON.md) |
+| **3** | [New-training path (Korean source)](../3차/) | [English guide](docs/round3.md) · [한국어](../3차/README.md) | [Change comparison (Korean source)](../3차/COMPARISON.md) |
+| **4** | [Revised code (Korean source)](../4차/) | [English guide](docs/round4.md) · [한국어](../4차/README.md) | [Korean paths, screen, and leakage fixes (Korean source)](../4차/이전_차수_비교.md) |
+| **5** | [External-validation deduplication (Korean source)](../5차/) | [English guide](docs/round5.md) · [한국어](../5차/README.md) | [Full comparison with revision 4 (Korean source)](../5차/이전_차수_비교.md) |
+| **6** | [Stage and strength navigation (Korean source)](../6차/) | [English guide](docs/round6.md) · [한국어](../6차/README.md) | [Full comparison with revision 5 (Korean source)](../6차/이전_차수_비교.md) |
 
 [Revision index (Korean source)](../문서/차수_목차.md) · [Change log (Korean source)](../변경_기록.md)
 

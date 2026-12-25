@@ -25,6 +25,8 @@
 
 ## LEVEL 1 - Beginner · 배경과 용어부터 읽기
 
+[English · same level](../en/docs/round3.md#user-content-reading-level-1)
+
 [11/13시점 원격 설명(보존) · 같은 LEVEL 1](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/3%EC%B0%A8/README.md#reading-level-1) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
 | 구분 | 이 차수에서 하는 일 | 처음 읽을 때 확인할 뜻 |
@@ -70,6 +72,8 @@
 
 ## LEVEL 2 - Explorer · 구성과 조건의 관계
 
+[English · same level](../en/docs/round3.md#user-content-reading-level-2)
+
 [11/13시점 원격 설명(보존) · 같은 LEVEL 2](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/3%EC%B0%A8/README.md#reading-level-2) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
 | 구성 요소 | 연결되는 자료·조건 | 해석 경계 |
@@ -105,6 +109,8 @@
 <a id="reading-level-3"></a>
 
 ## LEVEL 3 - Practitioner · 실행·점검 절차
+
+[English · same level](../en/docs/round3.md#user-content-reading-level-3)
 
 [11/13시점 원격 설명(보존) · 같은 LEVEL 3](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/3%EC%B0%A8/README.md#reading-level-3) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
@@ -142,6 +148,8 @@
 
 ## LEVEL 4 - Advanced · 설계 경계와 변경 영향
 
+[English · same level](../en/docs/round3.md#user-content-reading-level-4)
+
 [11/13시점 원격 설명(보존) · 같은 LEVEL 4](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/3%EC%B0%A8/README.md#reading-level-4) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
 | 구현 경계 | 보존하는 계약과 사실 | 변경 영향 |
@@ -177,6 +185,8 @@ AMP 비유한 값에서 상태를 복원하고 같은 배치를 재시도하는 
 <a id="reading-level-5"></a>
 
 ## LEVEL 5 - Expert · 전체 상세와 근거
+
+[English · same level](../en/docs/round3.md#user-content-reading-level-5)
 
 [11/13시점 원격 설명(보존) · 같은 LEVEL 5](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/3%EC%B0%A8/README.md#reading-level-5) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 

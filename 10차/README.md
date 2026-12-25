@@ -27,6 +27,8 @@
 
 ## 레벨 1 · 입문
 
+[English · same level](../en/docs/round10.md#user-content-reading-level-1)
+
 | 용어 | 쉬운 뜻 | 이번 실험에서 하는 일 |
 | :---: | :--- | :--- |
 | **새 모델** | 사진 특징을 배울 계산 장치를 처음 상태에서 준비 | 원본과 각 강도마다 별도로 시작 |
@@ -56,6 +58,8 @@ Adam·SGD는 모델 수치를 고치는 학습 방법이고 OneCycle은 학습�
 
 ## 레벨 2 · 초급
 
+[English · same level](../en/docs/round10.md#user-content-reading-level-2)
+
 | 입력 | 연결 원리 | 출력 |
 | :--- | :--- | :--- |
 | **원본·블러·모자이크 조건** | 변환 → 모델 입력 전처리 → 검증·검색 학습 | 조건별 독립 모델 |
@@ -82,6 +86,8 @@ NIH의 학습·검증·시험 역할과 COVID-19의 외부 평가 역할을 구�
 
 ## 레벨 3 · 중급
 
+[English · same level](../en/docs/round10.md#user-content-reading-level-3)
+
 | 순서 | 준비·조작 | 확인 |
 | :---: | :--- | :--- |
 | **자료 준비** | 합법적으로 확보한 NIH·COVID-19와 공식 목록·실행 환경 | 공개 저장소에 의료 자료·가중치는 없음 |
@@ -107,6 +113,8 @@ NIH의 학습·검증·시험 역할과 COVID-19의 외부 평가 역할을 구�
 
 ## 레벨 4 · 고급
 
+[English · same level](../en/docs/round10.md#user-content-reading-level-4)
+
 | 경계 | 구현 | 혼입 방지 |
 | :---: | :--- | :--- |
 | **기본 상단** | 10차 `original_000`의 strict 조건 조회 | 7차 진행·손실을 대신 채우지 않음 |
@@ -131,6 +139,8 @@ CXR 동일 프로젝트의 중복 학습·평가는 차단하고 기존 단계�
 <a id="reading-level-5"></a>
 
 ## LEVEL 5 - Expert · 현재 10차 구현 안내 전체
+
+[English · same level](../en/docs/round10.md#user-content-reading-level-5)
 
 [같은 수준 프로젝트](../docs/읽기안내/레벨5.md) · [직전 9차](../9차/README.md#user-content-reading-level-5) · [9차와 초기 10차 비교](이전_차수_비교.md)
 

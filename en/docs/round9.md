@@ -1,0 +1,45 @@
+# Round 9 · Training progress and loss history
+
+[Project overview](../README.md) · [한국어](../../9차/README.md) · [Recorded comparison in Korean](../../9차/이전_차수_비교.md)
+
+[1 Beginner](#user-content-reading-level-1) · [2 Explorer](#user-content-reading-level-2) · [3 Practitioner](#user-content-reading-level-3) · [4 Advanced](#user-content-reading-level-4) · [5 Expert](#user-content-reading-level-5)
+
+<a id="reading-level-1"></a>
+
+## LEVEL 1 · Beginner
+
+The ninth revision expands the viewer with training progress, three consecutive stages and separate loss trends.
+
+[Same level in Korean](../../9차/README.md#user-content-reading-level-1) · [Previous documented round](round8.md#user-content-reading-level-1) · [Next documented round (10)](round10.md#user-content-reading-level-1)
+
+<a id="reading-level-2"></a>
+
+## LEVEL 2 · Explorer
+
+The viewer uses recorded training-batch loss and completed-epoch validation loss. The two plots use different units on their horizontal axes.
+
+[Same level in Korean](../../9차/README.md#user-content-reading-level-2) · [Previous documented round](round8.md#user-content-reading-level-2) · [Next documented round (10)](round10.md#user-content-reading-level-2)
+
+<a id="reading-level-3"></a>
+
+## LEVEL 3 · Practitioner
+
+Read the current run, last observation time and saved completion evidence together. A configured maximum is not proof that training or evaluation finished.
+
+[Same level in Korean](../../9차/README.md#user-content-reading-level-3) · [Previous documented round](round8.md#user-content-reading-level-3) · [Next documented round (10)](round10.md#user-content-reading-level-3)
+
+<a id="reading-level-4"></a>
+
+## LEVEL 4 · Advanced
+
+The interface rounds percentage summaries to one decimal place directly from the integer numerator and denominator while preserving the underlying ratio.
+
+[Same level in Korean](../../9차/README.md#user-content-reading-level-4) · [Previous documented round](round8.md#user-content-reading-level-4) · [Next documented round (10)](round10.md#user-content-reading-level-4)
+
+<a id="reading-level-5"></a>
+
+## LEVEL 5 · Expert
+
+The public record reports 29 Node regressions, syntax checks and coverage of rounding boundaries. Those checks document viewer behavior. Missing evaluation data remain unmeasured.
+
+[Same level in Korean](../../9차/README.md#user-content-reading-level-5) · [Previous documented round](round8.md#user-content-reading-level-5) · [Next documented round (10)](round10.md#user-content-reading-level-5)

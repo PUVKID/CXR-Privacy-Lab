@@ -27,6 +27,8 @@
 
 ## 레벨 1 · 입문
 
+[English · same level](../en/docs/round9.md#user-content-reading-level-1)
+
 **현재 계산은 7차, 새 진행 화면은 9차입니다.**
 
 에폭은 학습 자료를 한 바퀴 도는 단위이고, 배치는 한 번에 처리하는 묶음입니다. 같은 7차 학습을 보면서 현재 바퀴가 얼마나 진행됐는지와 세 학습 과정 중 어디에 있는지를 구분합니다.
@@ -68,6 +70,8 @@
 
 ## 레벨 2 · 초급
 
+[English · same level](../en/docs/round9.md#user-content-reading-level-2)
+
 9차는 7차 계산 결과를 새로 만드는 학습기가 아니라, 기존 기록을 진행률·단계·추세로 연결하는 읽기 전용 화면입니다.
 
 에폭, 학습 단계, 전체 평가 조건은 분모가 다른 세 축입니다.
@@ -98,6 +102,8 @@
 <a id="level-3---practitioner"></a>
 
 ## 레벨 3 · 중급
+
+[English · same level](../en/docs/round9.md#user-content-reading-level-3)
 
 **7차 계산을 유지한 채 9차 화면을 여는 절차**입니다. 공개 사본에는 의료 자료·가중치·운영 원문이 없으며 로컬 연구 환경과 연결된 경우에만 실제 관측을 읽을 수 있습니다.
 
@@ -133,6 +139,8 @@
 
 ## 레벨 4 · 고급
 
+[English · same level](../en/docs/round9.md#user-content-reading-level-4)
+
 9차는 기존 읽기 경계와 상태 판정 위에 **진행 계산·이력 전달·시각화 경계**를 추가합니다.
 
 학습 소스·분할·손실·optimizer·scheduler는 이 화면 변경의 대상이 아닙니다.
@@ -163,6 +171,8 @@
 <a id="reading-level-5"></a>
 
 ## LEVEL 5 - Expert · 동결 구현의 전체 설명
+
+[English · same level](../en/docs/round9.md#user-content-reading-level-5)
 
 **다음은 9차 구현자가 동결한 안내의 전체 본문입니다.**
 

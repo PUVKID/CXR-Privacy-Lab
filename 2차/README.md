@@ -25,6 +25,8 @@
 
 ## LEVEL 1 - Beginner · 배경과 용어부터 읽기
 
+[English · same level](../en/docs/round2.md#user-content-reading-level-1)
+
 [11/13시점 원격 설명(보존) · 같은 LEVEL 1](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/2%EC%B0%A8/README.md#reading-level-1) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
 | 구분 | 이 차수에서 하는 일 | 처음 읽을 때 확인할 뜻 |
@@ -69,6 +71,8 @@
 
 ## LEVEL 2 - Explorer · 구성과 조건의 관계
 
+[English · same level](../en/docs/round2.md#user-content-reading-level-2)
+
 [11/13시점 원격 설명(보존) · 같은 LEVEL 2](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/2%EC%B0%A8/README.md#reading-level-2) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
 | 구성 요소 | 연결되는 자료·조건 | 해석 경계 |
@@ -105,11 +109,13 @@
 
 ## LEVEL 3 - Practitioner · 실행·점검 절차
 
+[English · same level](../en/docs/round2.md#user-content-reading-level-3)
+
 [11/13시점 원격 설명(보존) · 같은 LEVEL 3](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/2%EC%B0%A8/README.md#reading-level-3) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
 | 점검 영역 | 해당 차수의 실제 절차·기록 | 진행·보고 조건 |
 | :---: | :--- | :--- |
-| **목적** | 1차를 바꾸지 않고 논문·공식 코드·평가 구현을 대조한 읽기 전용 감사입니다.<br>학습기를 새로 실행한 차수가 아닙니다. | 현재 차수에 맞는 진입 점을 고릅니다. |
+| **목적** | 1차를 바꾸지 않고 논문·공식 코드·평가 구현을 대조한 읽기 전용 감사입니다.<br>학습기를 새로 실행한 차수가 아닙니다. | 현재 차수에 맞는 진입점을 고릅니다. |
 | **입력** | 1차 평가 소스, 공식 Verification·Retrieval 목록, 논문·저자 코드와 통제된 합성 사례를 검토합니다. | 누락·다른 모델·다른 목록을 대신 넣지 않습니다. |
 | **처리** | 분할 범위, 임베딩 정규화, 실행별 결과 보존, 캐시 출처, 동률, 파일·환자 검사, 재개 다운로드, Windows 경로와 자원·지표 보고를 점검합니다. | 실패한 앞 단계를 건너뛰지 않습니다. |
 | **설정·조건** | 당시 대상은 공개 최종 CXR 모델 평가였습니다.<br>공식 검증용 목록과 검색용 목록은 서로 다르므로 한쪽 수량을 다른 쪽에 강제하지 않습니다. | 원 설정과 실제 실행 인자를 대조합니다. |
@@ -120,7 +126,7 @@
 
 **검토 순서:**2차 보고서에서 판정과 각 결함의 파일·제어 사례·영향을 읽고 1차 보존 소스와 대조합니다.
 
-검증과 검색의 목록 계약, 손상 파일 처리, 환자 시험 소속, 캐시 재사용 근거, 결과 덮어쓰기와 Windows 진입 점을 각각 확인합니다.
+검증과 검색의 목록 계약, 손상 파일 처리, 환자 시험 소속, 캐시 재사용 근거, 결과 덮어쓰기와 Windows 진입점을 각각 확인합니다.
 
 실제 원본 목록에 학습 환자가 섞였다는 뜻인지, 잘못된 입력을 막는 방어가 빠졌다는 뜻인지 구별해 기록합니다.
 
@@ -140,6 +146,8 @@
 <a id="reading-level-4"></a>
 
 ## LEVEL 4 - Advanced · 설계 경계와 변경 영향
+
+[English · same level](../en/docs/round2.md#user-content-reading-level-4)
 
 [11/13시점 원격 설명(보존) · 같은 LEVEL 4](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/2%EC%B0%A8/README.md#reading-level-4) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
@@ -176,6 +184,8 @@ VRAM·공간 사전 검사와 EER·신뢰구간·그래프 글꼴/음수 표시�
 <a id="reading-level-5"></a>
 
 ## LEVEL 5 - Expert · 전체 상세와 근거
+
+[English · same level](../en/docs/round2.md#user-content-reading-level-5)
 
 [11/13시점 원격 설명(보존) · 같은 LEVEL 5](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/2%EC%B0%A8/README.md#reading-level-5) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 

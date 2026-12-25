@@ -14,7 +14,7 @@
 
 ## LEVEL 1 - Beginner
 
-[Same level in Korean](../../13차/docs/차수설명.md#user-content-reading-level-1)
+[Same level in Korean](../../13차/docs/차수설명.md#user-content-reading-level-1) · [Previous documented round (10)](round10.md#user-content-reading-level-1)
 
 Source validation and actual training results are distinct.
 
@@ -29,7 +29,7 @@ Source validation and actual training results are distinct.
 
 ## LEVEL 2 - Explorer
 
-[Same level in Korean](../../13차/docs/차수설명.md#user-content-reading-level-2)
+[Same level in Korean](../../13차/docs/차수설명.md#user-content-reading-level-2) · [Previous documented round (10)](round10.md#user-content-reading-level-2)
 
 Source validation and actual training results are distinct.
 
@@ -44,7 +44,7 @@ Source validation and actual training results are distinct.
 
 ## LEVEL 3 - Practitioner
 
-[Same level in Korean](../../13차/docs/차수설명.md#user-content-reading-level-3)
+[Same level in Korean](../../13차/docs/차수설명.md#user-content-reading-level-3) · [Previous documented round (10)](round10.md#user-content-reading-level-3)
 
 Source validation and actual training results are distinct.
 
@@ -59,7 +59,7 @@ Source validation and actual training results are distinct.
 
 ## LEVEL 4 - Advanced
 
-[Same level in Korean](../../13차/docs/차수설명.md#user-content-reading-level-4)
+[Same level in Korean](../../13차/docs/차수설명.md#user-content-reading-level-4) · [Previous documented round (10)](round10.md#user-content-reading-level-4)
 
 Source validation and actual training results are distinct.
 
@@ -74,7 +74,7 @@ Source validation and actual training results are distinct.
 
 ## LEVEL 5 - Expert
 
-[Same level in Korean](../../13차/docs/차수설명.md#user-content-reading-level-5)
+[Same level in Korean](../../13차/docs/차수설명.md#user-content-reading-level-5) · [Previous documented round (10)](round10.md#user-content-reading-level-5)
 
 Source validation and actual training results are distinct.
 
