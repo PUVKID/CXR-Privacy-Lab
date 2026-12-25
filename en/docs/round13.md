@@ -14,6 +14,8 @@
 
 ## LEVEL 1 - Beginner
 
+[Same level in Korean](../../13차/docs/차수설명.md#user-content-reading-level-1)
+
 Source validation and actual training results are distinct.
 
 | Item | Behavior and condition | Meaning and boundary |
@@ -26,6 +28,8 @@ Source validation and actual training results are distinct.
 <a id="reading-level-2"></a>
 
 ## LEVEL 2 - Explorer
+
+[Same level in Korean](../../13차/docs/차수설명.md#user-content-reading-level-2)
 
 Source validation and actual training results are distinct.
 
@@ -40,6 +44,8 @@ Source validation and actual training results are distinct.
 
 ## LEVEL 3 - Practitioner
 
+[Same level in Korean](../../13차/docs/차수설명.md#user-content-reading-level-3)
+
 Source validation and actual training results are distinct.
 
 | Item | Behavior and condition | Meaning and boundary |
@@ -53,6 +59,8 @@ Source validation and actual training results are distinct.
 
 ## LEVEL 4 - Advanced
 
+[Same level in Korean](../../13차/docs/차수설명.md#user-content-reading-level-4)
+
 Source validation and actual training results are distinct.
 
 | Item | Behavior and condition | Meaning and boundary |
@@ -65,6 +73,8 @@ Source validation and actual training results are distinct.
 <a id="reading-level-5"></a>
 
 ## LEVEL 5 - Expert
+
+[Same level in Korean](../../13차/docs/차수설명.md#user-content-reading-level-5)
 
 Source validation and actual training results are distinct.
 

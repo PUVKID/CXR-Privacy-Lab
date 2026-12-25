@@ -33,14 +33,16 @@ Revision 13 covers source and CPU checks; revision 14 covers the viewer. Neither
 
 | Revision | Detailed explanation |
 | :---: | :---: |
-| **13차** | [Read](docs/round13.md) |
-| **14차** | [Read](docs/round14.md) |
+| **Round 13** | [Read](docs/round13.md) |
+| **Round 14** | [Read](docs/round14.md) |
 
-## Round15 · integrated manager utility source
+<a id="round15--integrated-manager-utility-source"></a>
+
+## Round 15 · integrated manager utility source
 
 | Revision | Files | Details | Comparison |
 | :---: | :---: | :---: | :---: |
-| **15차** | [Source](../15차/) | [LEVEL 1–5](docs/round15.md) | [Compare](../15차/docs/차수비교.md) |
+| **Round 15** | [Source](../15차/) | [LEVEL 1–5](docs/round15.md) | [Compare](../15차/docs/차수비교.md) |
 
 <details>
 <summary><strong>Earlier revision descriptions</strong></summary>
@@ -363,7 +365,7 @@ Original medical images, image-level lists, patient identifiers, weights, execut
 
 The original authors' GPL code, PML's MIT attribution, and the font's OFL are preserved; no new blanket license is assigned to the entire repository.
 
-- [Original paper by Packhäuser et al.](https://doi.org/10.1038/s41598-022-19045-3)
+- [Original paper by Packhäuser et al.](https://doi.org/10.1038/s41598-022-19045-3) · [PubMed record](https://pubmed.ncbi.nlm.nih.gov/36050406/)
 - [Pinned original author code](https://github.com/kaipackhaeuser/CXR-Patient-ReID/tree/880168f564afa07936a8d8fb3b868b140ab937d9)
 
 <a id="이전-원격-첫-화면-보존"></a>

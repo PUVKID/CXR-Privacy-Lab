@@ -8,19 +8,12 @@
 
 # LEVEL 3 - Practitioner
 
-| Revision | Same-level details |
-| :---: | :---: |
-| **15차** | [LEVEL 3](../round15.md#reading-level-3) |
+## Execution and evidence
 
-[Project home](../../README.md) · [한국어](../../../docs/읽기안내/레벨3.md)
+| Revision | Scope | Same-level guide |
+| --- | --- | --- |
+| **Round 13** | Source repair and CPU-scoped checks | [English](../round13.md#user-content-reading-level-3) · [한국어](../../../13차/docs/차수설명.md#user-content-reading-level-3) |
+| **Round 14** | Read-only display of saved experiment records | [English](../round14.md#user-content-reading-level-3) · [한국어](../../../14차/docs/차수설명.md#user-content-reading-level-3) |
+| **Round 15** | Integrated manager source and synthetic checks | [English](../round15.md#user-content-reading-level-3) · [한국어](../../../15차/docs/차수설명.md#user-content-reading-level-3) |
 
-[LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
-
-Read the new revisions at the selected level.
-
-| Revision | Same-level explanation |
-| :---: | :---: |
-| **13차** | [Read](../round13.md#reading-level-3) |
-| **14차** | [Read](../round14.md#reading-level-3) |
-
-Earlier revisions remain available in the [Korean historical guide](../../../docs/읽기안내/레벨3.md). New source validation is distinct from completed research performance.
+[Earlier revisions and original references in Korean](../../../docs/읽기안내/레벨3.md) · [Original paper (DOI)](https://doi.org/10.1038/s41598-022-19045-3) · [PubMed record](https://pubmed.ncbi.nlm.nih.gov/36050406/)

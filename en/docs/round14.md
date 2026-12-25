@@ -14,6 +14,8 @@
 
 ## LEVEL 1 - Beginner
 
+[Same level in Korean](../../14차/docs/차수설명.md#user-content-reading-level-1)
+
 **The viewer is not an experiment controller.**
 
 | Item | Behavior and condition | Meaning and boundary |
@@ -25,6 +27,8 @@
 <a id="reading-level-2"></a>
 
 ## LEVEL 2 - Explorer
+
+[Same level in Korean](../../14차/docs/차수설명.md#user-content-reading-level-2)
 
 **The viewer is not an experiment controller.**
 
@@ -38,6 +42,8 @@
 
 ## LEVEL 3 - Practitioner
 
+[Same level in Korean](../../14차/docs/차수설명.md#user-content-reading-level-3)
+
 **The viewer is not an experiment controller.**
 
 | Item | Behavior and condition | Meaning and boundary |
@@ -50,6 +56,8 @@
 
 ## LEVEL 4 - Advanced
 
+[Same level in Korean](../../14차/docs/차수설명.md#user-content-reading-level-4)
+
 **The viewer is not an experiment controller.**
 
 | Item | Behavior and condition | Meaning and boundary |
@@ -61,6 +69,8 @@
 <a id="reading-level-5"></a>
 
 ## LEVEL 5 - Expert
+
+[Same level in Korean](../../14차/docs/차수설명.md#user-content-reading-level-5)
 
 **The viewer is not an experiment controller.**
 
