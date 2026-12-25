@@ -8,6 +8,17 @@
 
 # LEVEL 4 - Advanced
 
+## Trace the validation boundaries
+
+| Layer | What to inspect |
+| --- | --- |
+| Revision 13 condition | Resume requires the matching condition and source/environment context. A checkpoint from another condition cannot establish continuity. |
+| Revision 13 completion | The record checks preparation, condition and initialization alongside weight, history and evaluation evidence. A file's existence alone is insufficient. |
+| Revision 14 viewer | Its read-only interface distinguishes a reported completion from a verified one and invalidates checks after source or result changes. |
+| Revision 15 manager | Recovery follows the recorded owner, queue and user intent and can be refused when state is missing or inconsistent. Its review ZIP is distinct from a public release package. |
+
+Read the matching revision before comparing the viewer state and training state. The source-level contracts describe program behavior; they do not establish a final score.
+
 ## Design choices and safeguards
 
 | Revision | Scope | Same-level guide |

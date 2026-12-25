@@ -8,6 +8,18 @@
 
 # LEVEL 1 - Beginner
 
+## Read the research question
+
+This project asks how reliably a model can match chest X-rays belonging to the same patient after blur or mosaic transformations. Verification compares a pair of images. Retrieval asks whether an image's matches can be found among a set of candidates.
+
+| Public revision | What you can read |
+| --- | --- |
+| 13 | Independent-training source and scoped CPU checks. |
+| 14 | A viewer that reads saved records and distinguishes missing, completed and unverified states. |
+| 15 | Source for a local experiment manager and review tools. |
+
+Treat source checks, viewer checks and research results as separate evidence. The revision 15 publication does not supply final measured performance.
+
 ## Purpose and outcomes
 
 | Revision | Scope | Same-level guide |

@@ -8,6 +8,19 @@
 
 # LEVEL 2 - Explorer
 
+## Follow data from condition to evaluation
+
+Revision 13 describes 41 conditions: one original condition, 20 blur levels and 20 mosaic levels. Each condition has its own initialization and training record. NIH supplies training and internal evaluation observations. The COVID collection is reserved for external testing and stays out of calibration and training.
+
+| Stage | What to look for |
+| --- | --- |
+| Calibration | The normalized mean squared error (nMSE) of a transformation uses NIH training samples. |
+| Verification | Pair scores record how a model distinguishes matching and nonmatching patients. |
+| Retrieval | Query results are interpreted using the documented gallery, query exclusions and denominators. |
+| Viewer | Revision 14 reads saved records; its display does not establish whether a process is currently running. |
+
+Matching nMSE does not establish matching privacy effects.
+
 ## Steps and supporting material
 
 | Revision | Scope | Same-level guide |

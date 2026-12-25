@@ -8,6 +8,18 @@
 
 # LEVEL 5 - Expert
 
+## Interpret evaluation and reproduction limits
+
+The revision 13 report separates verification measures such as AUC and F1 from retrieval measures such as P@1, mAP@R and R-Precision. Preserve the valid-query, gallery, patient and singleton denominators. Removing the exact query image is distinct from dropping the first nearest neighbor as an auxiliary author-style comparison.
+
+| Evidence | Scope |
+| --- | --- |
+| Revision 13 source and CPU checks | The checked paths and fixtures, without a new trained result or proof of numerical equality with the reference. |
+| Revision 14 saved records and synthetic viewer checks | Read-only behavior and evidence display, separate from GPU training or dataset performance. |
+| Revision 15 utility checks | Local manager behavior in the documented tests, without a final performance or completed recovery claim. |
+
+The public contents exclude patient images, lists and model weights. Check the cited paper and the specific experiment record separately when comparing methods.
+
 ## Evidence and limitations
 
 | Revision | Scope | Same-level guide |
