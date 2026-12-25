@@ -21,7 +21,7 @@
 [한국어](../README.md)
 
 Independent-training source and a read-only viewer for chest-X-ray re-identification.
-Revision 13 covers source and CPU checks; revision 14 covers the viewer. Neither establishes newly completed GPU performance.
+Revision 13 covers training source and CPU checks. Revision 14 covers the read-only viewer. [Revision 15](docs/round15.md) documents the source for a local Windows management utility. Final research performance for revision 15 remains unverified.
 
 | Reading level | Focus |
 | :--- | :--- |
@@ -229,7 +229,7 @@ Decreasing loss does not guarantee accuracy or anonymity. See the [revision 8 re
 
 The following is the actual guide through revision 8.
 
-It preserves the then-current revision 8 screen and the earlier revision 6 text; do not retroactively read them as current revision 9 behavior.
+This record preserves the revision 8 screen used at the time and the earlier revision 6 text. See the revision 9 guide for revision 9 behavior.
 
 This local research tool observes training and evaluation of patient re-identification models under original, blur, and mosaic conditions. **The revision 8 screen queries the revision 7 experiment.**
 
@@ -374,7 +374,7 @@ The original authors' GPL code, PML's MIT attribution, and the font's OFL are pr
 
 The [remote description as of 11/13 (preserved)](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/README.md) was the home page describing the revision 6 screen and revision 5 derivative experiment.
 
-Its complete tables, settings, and execution guide are preserved and distinguished from the current revision 8 screen and revision 7 original-list experiment described at that time.
+Its tables, settings and execution guide are preserved separately from the revision 8 screen and revision 7 original-list experiment recorded later.
 
 Each level's earlier descriptions are linked from the current LEVEL 1–5 guides.
 
