@@ -138,7 +138,9 @@ CXR 동일 프로젝트의 중복 학습·평가는 차단하고 기존 단계�
 
 <div id="reading-level-5"></div>
 
-## LEVEL 5 - Expert · 현재 10차 구현 안내 전체
+<div id="level-5---expert--현재-10차-구현-안내-전체"></div>
+
+## 레벨 5 · 전문가 · 현재 10차 구현 안내 전체
 
 [English · same level](../en/docs/round10.md#user-content-reading-level-5)
 

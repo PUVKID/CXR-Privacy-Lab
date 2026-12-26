@@ -23,7 +23,9 @@
 
 <a id="reading-level-1"></a>
 
-## LEVEL 1 - Beginner · 배경과 용어부터 읽기
+<div id="level-1---beginner--배경과-용어부터-읽기"></div>
+
+## 레벨 1 · 입문 · 배경과 용어부터 읽기
 
 [English · same level](../en/docs/round5.md#user-content-reading-level-1)
 
@@ -68,7 +70,9 @@
 
 <a id="reading-level-2"></a>
 
-## LEVEL 2 - Explorer · 구성과 조건의 관계
+<div id="level-2---explorer--구성과-조건의-관계"></div>
+
+## 레벨 2 · 초급 · 구성과 조건의 관계
 
 [English · same level](../en/docs/round5.md#user-content-reading-level-2)
 
@@ -106,7 +110,9 @@ COVID는 777 영상·1,534 검증 쌍·508 유효 질의처럼 과제마다 분�
 
 <a id="reading-level-3"></a>
 
-## LEVEL 3 - Practitioner · 실행·점검 절차
+<div id="level-3---practitioner--실행점검-절차"></div>
+
+## 레벨 3 · 중급 · 실행·점검 절차
 
 [English · same level](../en/docs/round5.md#user-content-reading-level-3)
 
@@ -142,7 +148,9 @@ NIH34장과 COVID4장 제외 가 명세에 일치하는지, 검증 쌍과 검색
 
 <a id="reading-level-4"></a>
 
-## LEVEL 4 - Advanced · 설계 경계와 변경 영향
+<div id="level-4---advanced--설계-경계와-변경-영향"></div>
+
+## 레벨 4 · 고급 · 설계 경계와 변경 영향
 
 [English · same level](../en/docs/round5.md#user-content-reading-level-4)
 
@@ -180,7 +188,9 @@ NIH34장과 COVID4장 제외 가 명세에 일치하는지, 검증 쌍과 검색
 
 <a id="reading-level-5"></a>
 
-## LEVEL 5 - Expert · 전체 상세와 근거
+<div id="level-5---expert--전체-상세와-근거"></div>
+
+## 레벨 5 · 전문가 · 전체 상세와 근거
 
 [English · same level](../en/docs/round5.md#user-content-reading-level-5)
 

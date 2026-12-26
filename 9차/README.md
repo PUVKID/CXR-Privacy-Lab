@@ -170,7 +170,9 @@
 
 <a id="reading-level-5"></a>
 
-## LEVEL 5 - Expert · 동결 구현의 전체 설명
+<div id="level-5---expert--동결-구현의-전체-설명"></div>
+
+## 레벨 5 · 전문가 · 동결 구현의 전체 설명
 
 [English · same level](../en/docs/round9.md#user-content-reading-level-5)
 
