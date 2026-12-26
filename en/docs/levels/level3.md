@@ -14,7 +14,8 @@
 2. Read the source validation notes for that revision. Revision 13 reports scoped CPU and synthetic checks; training itself was not started in that saved revision.
 3. If reviewing the revision 14 viewer, distinguish its synthetic adapter and browser interactions from experiments using research data.
 4. If reviewing revision 15, check the listed original dependencies before treating the public utility source as runnable. The original experiment environment and dataset are outside this copy.
-5. Record which result, artifact or state was actually observed. Leave an unmeasured score unmeasured.
+5. In Revision 9, rounding can show 100.0% before the final batch finishes. Check the completed batch count against the total and confirm the recorded job state.
+6. Record which result, artifact or state was actually observed. Leave an unmeasured score unmeasured.
 
 The same-level revision links below identify the requirements and evidence for each public record.
 
