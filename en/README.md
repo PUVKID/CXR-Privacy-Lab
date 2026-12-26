@@ -42,7 +42,7 @@ Revision 13 covers training source and CPU checks. Revision 14 covers the read-o
 
 | Revision | Files | Details | Comparison |
 | :---: | :---: | :---: | :---: |
-| **Round 15** | [Source](../15차/) | [LEVEL 1–5](docs/round15.md) | [Compare](../15차/docs/차수비교.md) |
+| **Round 15** | [Source](../15차/) | [LEVEL 1–5](docs/round15.md) | [Compare (Korean)](../15차/docs/차수비교.md) |
 
 <details>
 <summary><strong>Earlier revision descriptions</strong></summary>
