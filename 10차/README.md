@@ -12,11 +12,11 @@
 
 | 읽기 수준 | 자료 |
 | :--- | :---: |
-| **[LEVEL 1 - Beginner](#user-content-reading-level-1)** | [같은 수준 프로젝트](../docs/읽기안내/레벨1.md) |
-| **[LEVEL 2 - Explorer](#user-content-reading-level-2)** | [같은 수준 프로젝트](../docs/읽기안내/레벨2.md) |
-| **[LEVEL 3 - Practitioner](#user-content-reading-level-3)** | [같은 수준 프로젝트](../docs/읽기안내/레벨3.md) |
-| **[LEVEL 4 - Advanced](#user-content-reading-level-4)** | [같은 수준 프로젝트](../docs/읽기안내/레벨4.md) |
-| **[LEVEL 5 - Expert](#user-content-reading-level-5)** | [같은 수준 프로젝트](../docs/읽기안내/레벨5.md) |
+| **[레벨 1 · 입문](#user-content-reading-level-1)** | [같은 수준 프로젝트](../docs/읽기안내/레벨1.md) |
+| **[레벨 2 · 초급](#user-content-reading-level-2)** | [같은 수준 프로젝트](../docs/읽기안내/레벨2.md) |
+| **[레벨 3 · 중급](#user-content-reading-level-3)** | [같은 수준 프로젝트](../docs/읽기안내/레벨3.md) |
+| **[레벨 4 · 고급](#user-content-reading-level-4)** | [같은 수준 프로젝트](../docs/읽기안내/레벨4.md) |
+| **[레벨 5 · 전문가](#user-content-reading-level-5)** | [같은 수준 프로젝트](../docs/읽기안내/레벨5.md) |
 
 <details open>
 <summary><strong>레벨 1 · 입문 — 목적과 동작부터</strong></summary>
