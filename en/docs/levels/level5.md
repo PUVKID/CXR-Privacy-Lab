@@ -38,4 +38,4 @@ The public contents exclude patient images, lists and model weights. Check the c
 | **Round 14** | Read-only display of saved experiment records | [English](../round14.md#user-content-reading-level-5) · [한국어](../../../14차/docs/차수설명.md#user-content-reading-level-5) |
 | **Round 15** | Integrated manager source and synthetic checks | [English](../round15.md#user-content-reading-level-5) · [한국어](../../../15차/docs/차수설명.md#user-content-reading-level-5) |
 
-[Complete Korean reading guide](../../../docs/읽기안내/레벨5.md) · [Original paper (DOI)](https://doi.org/10.1038/s41598-022-19045-3) · [PubMed record](https://pubmed.ncbi.nlm.nih.gov/36050406/)
+[Complete Korean reading guide](../../../docs/읽기안내/레벨5.md) · [Original paper (DOI)](https://doi.org/10.1038/s41598-022-19045-3) · [PubMed record](https://pubmed.ncbi.nlm.nih.gov/36050406/) · [PMC full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC9434540/)

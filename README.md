@@ -318,7 +318,7 @@ Node.js로 `6차/server.mjs`를 실행하면 로컬 포트 8787에서 대시보�
 
 의료 원영상·영상별 목록·환자 식별자·가중치·실행 로그·개인 지침과 기억은 공개하지 않습니다. 원 저자 코드의 GPL, PML의 MIT 출처와 글꼴 OFL을 보존하며 전체 저장소에 새 포괄 라이선스를 부여하지 않습니다.
 
-- [Packhäuser 등 원 논문](https://doi.org/10.1038/s41598-022-19045-3) · [PubMed 서지](https://pubmed.ncbi.nlm.nih.gov/36050406/)
+- [Packhäuser 등 원 논문](https://doi.org/10.1038/s41598-022-19045-3) · [PubMed 서지](https://pubmed.ncbi.nlm.nih.gov/36050406/) · [PMC 원문](https://pmc.ncbi.nlm.nih.gov/articles/PMC9434540/)
 - [고정한 원 저자 코드](https://github.com/kaipackhaeuser/CXR-Patient-ReID/tree/880168f564afa07936a8d8fb3b868b140ab937d9)
 
 ## 이전 원격 첫 화면 보존

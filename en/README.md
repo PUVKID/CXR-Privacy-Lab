@@ -365,7 +365,7 @@ Original medical images, image-level lists, patient identifiers, weights, execut
 
 The original authors' GPL code, PML's MIT attribution, and the font's OFL are preserved; no new blanket license is assigned to the entire repository.
 
-- [Original paper by Packhäuser et al.](https://doi.org/10.1038/s41598-022-19045-3) · [PubMed record](https://pubmed.ncbi.nlm.nih.gov/36050406/)
+- [Original paper by Packhäuser et al.](https://doi.org/10.1038/s41598-022-19045-3) · [PubMed record](https://pubmed.ncbi.nlm.nih.gov/36050406/) · [PMC full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC9434540/)
 - [Pinned original author code](https://github.com/kaipackhaeuser/CXR-Patient-ReID/tree/880168f564afa07936a8d8fb3b868b140ab937d9)
 
 <a id="이전-원격-첫-화면-보존"></a>

@@ -264,7 +264,7 @@ AMP 비유한 값에서 상태를 복원하고 같은 배치를 재시도하는 
 
 ## 근거
 
-- [Packhäuser 등 원 논문](https://doi.org/10.1038/s41598-022-19045-3) · [PubMed 서지](https://pubmed.ncbi.nlm.nih.gov/36050406/)
+- [Packhäuser 등 원 논문](https://doi.org/10.1038/s41598-022-19045-3) · [PubMed 서지](https://pubmed.ncbi.nlm.nih.gov/36050406/) · [PMC 원문](https://pmc.ncbi.nlm.nih.gov/articles/PMC9434540/)
 - [원 저자 공식 코드](https://github.com/kaipackhaeuser/CXR-Patient-ReID/tree/880168f564afa07936a8d8fb3b868b140ab937d9)
 - [PyTorch 체크포인트 저장 안내](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html)
 

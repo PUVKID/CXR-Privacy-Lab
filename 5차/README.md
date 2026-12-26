@@ -260,7 +260,7 @@ NIH34장과 COVID4장 제외 가 명세에 일치하는지, 검증 쌍과 검색
 
 ## 근거
 
-- [Packhäuser 등 원 논문](https://doi.org/10.1038/s41598-022-19045-3) · [PubMed 서지](https://pubmed.ncbi.nlm.nih.gov/36050406/)
+- [Packhäuser 등 원 논문](https://doi.org/10.1038/s41598-022-19045-3) · [PubMed 서지](https://pubmed.ncbi.nlm.nih.gov/36050406/) · [PMC 원문](https://pmc.ncbi.nlm.nih.gov/articles/PMC9434540/)
 - [원 저자 공식 코드](https://github.com/kaipackhaeuser/CXR-Patient-ReID/tree/880168f564afa07936a8d8fb3b868b140ab937d9)
 - [PyTorch 체크포인트 저장 안내](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html)
 
