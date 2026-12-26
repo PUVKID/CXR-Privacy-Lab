@@ -32,7 +32,7 @@ Read the current run, last observation time and saved completion evidence togeth
 
 ## LEVEL 4 · Advanced
 
-The interface rounds percentage summaries to one decimal place directly from the integer numerator and denominator while preserving the underlying ratio.
+The interface rounds percentage summaries to the nearest 0.1% directly from the integer numerator and denominator, preserving the exact ratio in the saved record. The rounded epoch display can show 100.0% before the last batch finishes. Use the completed and total batch counts for epoch completion, and the recorded status for overall completion or early stopping.
 
 [Same level in Korean](../../9차/README.md#user-content-reading-level-4) · [Previous documented round](round8.md#user-content-reading-level-4) · [Next documented round (10)](round10.md#user-content-reading-level-4)
 
@@ -40,6 +40,6 @@ The interface rounds percentage summaries to one decimal place directly from the
 
 ## LEVEL 5 · Expert
 
-The public record reports 29 Node regressions, syntax checks and coverage of rounding boundaries. Those checks document viewer behavior. Missing evaluation data remain unmeasured.
+The public record reports 29 Node regression checks and syntax checks. Rounding was checked with 2,100 boundary combinations and a separate reproduction case. These checks cover viewer behavior. Missing evaluation data remain unmeasured.
 
 [Same level in Korean](../../9차/README.md#user-content-reading-level-5) · [Previous documented round](round8.md#user-content-reading-level-5) · [Next documented round (10)](round10.md#user-content-reading-level-5)
