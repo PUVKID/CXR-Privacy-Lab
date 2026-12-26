@@ -10,7 +10,7 @@
 
 <!-- portfolio-doc-nav:end -->
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner
 
@@ -24,7 +24,7 @@
 | **Views** | Eight views: overview, conditions, curves, media, evaluation, data, methods and verification | Do not fabricate scores or images |
 | **State** | Separate not-run, completed and awaiting verification | Saved state does not prove process liveness |
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer
 
@@ -38,7 +38,7 @@
 | **Flow** | Check local files → state adapter → GET API → browser | Refresh saved records every three seconds |
 | **Representation** | 41 conditions × verification, retrieval head and full retrieval | Before calibration, show level identifiers and uncalibrated status |
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner
 
@@ -52,7 +52,7 @@
 | **Dependencies** | Node standard library and Python bridge for completed-result seals | Use CXR_DASHBOARD_PYTHON or python on PATH; research dependencies remain separate |
 | **Public tests** | npm test runs synthetic Node adapter tests | Browser tests require installed Playwright and a separate read-only server |
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced
 
@@ -66,7 +66,7 @@
 | **Completion verification** | Validate canonical condition, calibration fingerprint, source, weights, history and result seals | Unverified completion records are not confirmed results |
 | **Cache** | Invalidate verification cache after source or result changes | Exclude mismatched conditions and phase histories |
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert
 

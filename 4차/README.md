@@ -21,7 +21,7 @@
 <details open>
 <summary><strong>레벨 1 · 입문 — 목적과 동작부터</strong></summary>
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 <div id="level-1---beginner--배경과-용어부터-읽기"></div>
 
@@ -68,7 +68,7 @@
 <details>
 <summary><strong>레벨 2 · 초급 — 구성과 연결 원리</strong></summary>
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 <div id="level-2---explorer--구성과-조건의-관계"></div>
 
@@ -108,7 +108,7 @@ NIH 정제 완료는 COVID 검사까지 통과했다는 뜻이 아니므로 뒤�
 <details>
 <summary><strong>레벨 3 · 중급 — 준비·실행·결과 확인</strong></summary>
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 <div id="level-3---practitioner--실행점검-절차"></div>
 
@@ -148,7 +148,7 @@ NIH 원본 112,120장 보존을 확인하고 허용 112,086장 및 환자별·�
 <details>
 <summary><strong>레벨 4 · 고급 — 구현·설계·실패 처리</strong></summary>
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 <div id="level-4---advanced--설계-경계와-변경-영향"></div>
 
@@ -188,7 +188,7 @@ UI 호버 수정의 증거와 준비 실패/후속 학습 여부의 증거를 �
 <details>
 <summary><strong>레벨 5 · 전문가 — 근거·프로토콜·한계 검토</strong></summary>
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 <div id="level-5---expert--전체-상세와-근거"></div>
 

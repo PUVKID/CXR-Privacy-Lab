@@ -4,7 +4,7 @@
 
 [1 Beginner](#user-content-reading-level-1) · [2 Explorer](#user-content-reading-level-2) · [3 Practitioner](#user-content-reading-level-3) · [4 Advanced](#user-content-reading-level-4) · [5 Expert](#user-content-reading-level-5)
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 · Beginner
 
@@ -12,7 +12,7 @@ The third revision introduces a fresh-training path alongside the earlier evalua
 
 [Same level in Korean](../../3차/README.md#user-content-reading-level-1) · [Previous documented round](round2.md#user-content-reading-level-1) · [Next documented round (4)](round4.md#user-content-reading-level-1)
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 · Explorer
 
@@ -20,7 +20,7 @@ The design initializes from ImageNet and separates training records, checkpoints
 
 [Same level in Korean](../../3차/README.md#user-content-reading-level-2) · [Previous documented round](round2.md#user-content-reading-level-2) · [Next documented round (4)](round4.md#user-content-reading-level-2)
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 · Practitioner
 
@@ -28,7 +28,7 @@ Read the sequence in the Korean documentation: prepare and validate inputs, trai
 
 [Same level in Korean](../../3차/README.md#user-content-reading-level-3) · [Previous documented round](round2.md#user-content-reading-level-3) · [Next documented round (4)](round4.md#user-content-reading-level-3)
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 · Advanced
 
@@ -36,7 +36,7 @@ The Windows port uses a newer PyTorch environment and differs in memory handling
 
 [Same level in Korean](../../3차/README.md#user-content-reading-level-4) · [Previous documented round](round2.md#user-content-reading-level-4) · [Next documented round (4)](round4.md#user-content-reading-level-4)
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 · Expert
 

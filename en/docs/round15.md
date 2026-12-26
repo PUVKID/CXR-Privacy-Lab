@@ -8,7 +8,7 @@
 
 <!-- portfolio-doc-nav:end -->
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner
 
@@ -20,7 +20,7 @@
 | **Review ZIP** | Collect source, configuration, logs, inventories and observed state | Not a public-release package |
 | **Research result** | Round 15 remains in progress | No final performance or paper claim |
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer
 
@@ -35,7 +35,7 @@
 
 Automatic recovery respects user pause/stop. Only an explicit recovery-button click preserves the prior intent and requests a new recovery.
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner
 
@@ -52,7 +52,7 @@ This release contains utility source excerpts, not the complete running round 15
 
 It is not standalone without the server and training files. Publication preparation does not launch the manager.
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced
 
@@ -66,7 +66,7 @@ It is not standalone without the server and training files. Publication preparat
 | **Collection** | Do not follow symlinks or junctions; record partial reads and missing files |
 | **Storage** | Check source size plus 1 GiB reserve; write a separate temporary ZIP first |
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert
 

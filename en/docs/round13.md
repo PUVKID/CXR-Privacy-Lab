@@ -10,7 +10,7 @@
 
 <!-- portfolio-doc-nav:end -->
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner
 
@@ -25,7 +25,7 @@ Source validation and actual training results are distinct.
 | **Saved revision** | Repaired source and CPU-scoped validation | No actual training was started in this revision |
 | **Interpretation** | Retain errors and unmeasured states | Missing performance is neither zero nor success |
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer
 
@@ -40,7 +40,7 @@ Source validation and actual training results are distinct.
 | **Retrieval** | Exclude the exact query image index | Removing the first neighbor unconditionally is retained only as an author-style auxiliary comparison |
 | **Separation** | Image separation, patient separation and duplicate checks differ | NIH and COVID results are not pooled into one accuracy |
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner
 
@@ -55,7 +55,7 @@ Source validation and actual training results are distinct.
 | **Resume** | Restore model, optimizer, scheduler, AMP, CBM and RNG for the same condition | Reject other-condition checkpoints and changed source/environment |
 | **Checks** | Distinguish changed-scope CPU and synthetic test evidence | Do not claim a final 48/48 aggregate pass or CUDA success |
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced
 
@@ -70,7 +70,7 @@ Source validation and actual training results are distinct.
 | **Evaluation** | AUC, accuracy, specificity, recall, precision, F1; P@1, mAP@R, R-Precision | Separate valid-query, gallery, patient and singleton denominators |
 | **Failure** | Reject timeouts, child failures, damaged files and mismatched results | Retain the original failure instead of merging it into success |
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert
 
