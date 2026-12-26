@@ -27,7 +27,7 @@
 
 ## 레벨 1 · 입문
 
-[English · same level](../en/docs/round10.md#user-content-reading-level-1)
+[English · same level](../en/docs/round10.md#user-content-reading-level-1) · [다음 · 13차 · 41조건 독립 학습 저장본](../13%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-1)
 
 | 용어 | 쉬운 뜻 | 이번 실험에서 하는 일 |
 | :---: | :--- | :--- |
@@ -58,7 +58,7 @@ Adam·SGD는 모델 수치를 고치는 학습 방법이고 OneCycle은 학습�
 
 ## 레벨 2 · 초급
 
-[English · same level](../en/docs/round10.md#user-content-reading-level-2)
+[English · same level](../en/docs/round10.md#user-content-reading-level-2) · [다음 · 13차 · 41조건 독립 학습 저장본](../13%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-2)
 
 | 입력 | 연결 원리 | 출력 |
 | :--- | :--- | :--- |
@@ -86,7 +86,7 @@ NIH의 학습·검증·시험 역할과 COVID-19의 외부 평가 역할을 구�
 
 ## 레벨 3 · 중급
 
-[English · same level](../en/docs/round10.md#user-content-reading-level-3)
+[English · same level](../en/docs/round10.md#user-content-reading-level-3) · [다음 · 13차 · 41조건 독립 학습 저장본](../13%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-3)
 
 | 순서 | 준비·조작 | 확인 |
 | :---: | :--- | :--- |
@@ -113,7 +113,7 @@ NIH의 학습·검증·시험 역할과 COVID-19의 외부 평가 역할을 구�
 
 ## 레벨 4 · 고급
 
-[English · same level](../en/docs/round10.md#user-content-reading-level-4)
+[English · same level](../en/docs/round10.md#user-content-reading-level-4) · [다음 · 13차 · 41조건 독립 학습 저장본](../13%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-4)
 
 | 경계 | 구현 | 혼입 방지 |
 | :---: | :--- | :--- |
@@ -142,7 +142,7 @@ CXR 동일 프로젝트의 중복 학습·평가는 차단하고 기존 단계�
 
 ## 레벨 5 · 전문가 · 현재 10차 구현 안내 전체
 
-[English · same level](../en/docs/round10.md#user-content-reading-level-5)
+[English · same level](../en/docs/round10.md#user-content-reading-level-5) · [다음 · 13차 · 41조건 독립 학습 저장본](../13%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
 
 [같은 수준 프로젝트](../docs/읽기안내/레벨5.md) · [직전 9차](../9차/README.md#user-content-reading-level-5) · [9차와 초기 10차 비교](이전_차수_비교.md)
 

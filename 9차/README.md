@@ -27,7 +27,7 @@
 
 ## 레벨 1 · 입문
 
-[English · same level](../en/docs/round9.md#user-content-reading-level-1)
+[English · same level](../en/docs/round9.md#user-content-reading-level-1) · [다음 · 10차 새 원본·강도별 독립 학습 안내](../10%EC%B0%A8/README.md#user-content-reading-level-1)
 
 **현재 계산은 7차, 새 진행 화면은 9차입니다.**
 
@@ -70,7 +70,7 @@
 
 ## 레벨 2 · 초급
 
-[English · same level](../en/docs/round9.md#user-content-reading-level-2)
+[English · same level](../en/docs/round9.md#user-content-reading-level-2) · [다음 · 10차 새 원본·강도별 독립 학습 안내](../10%EC%B0%A8/README.md#user-content-reading-level-2)
 
 9차는 7차 계산 결과를 새로 만드는 학습기가 아니라, 기존 기록을 진행률·단계·추세로 연결하는 읽기 전용 화면입니다.
 
@@ -103,7 +103,7 @@
 
 ## 레벨 3 · 중급
 
-[English · same level](../en/docs/round9.md#user-content-reading-level-3)
+[English · same level](../en/docs/round9.md#user-content-reading-level-3) · [다음 · 10차 새 원본·강도별 독립 학습 안내](../10%EC%B0%A8/README.md#user-content-reading-level-3)
 
 **7차 계산을 유지한 채 9차 화면을 여는 절차**입니다. 공개 사본에는 의료 자료·가중치·운영 원문이 없으며 로컬 연구 환경과 연결된 경우에만 실제 관측을 읽을 수 있습니다.
 
@@ -139,7 +139,7 @@
 
 ## 레벨 4 · 고급
 
-[English · same level](../en/docs/round9.md#user-content-reading-level-4)
+[English · same level](../en/docs/round9.md#user-content-reading-level-4) · [다음 · 10차 새 원본·강도별 독립 학습 안내](../10%EC%B0%A8/README.md#user-content-reading-level-4)
 
 9차는 기존 읽기 경계와 상태 판정 위에 **진행 계산·이력 전달·시각화 경계**를 추가합니다.
 
@@ -174,7 +174,7 @@
 
 ## 레벨 5 · 전문가 · 동결 구현의 전체 설명
 
-[English · same level](../en/docs/round9.md#user-content-reading-level-5)
+[English · same level](../en/docs/round9.md#user-content-reading-level-5) · [다음 · 10차 새 원본·강도별 독립 학습 안내](../10%EC%B0%A8/README.md#user-content-reading-level-5)
 
 **다음은 9차 구현자가 동결한 안내의 전체 본문입니다.**
 

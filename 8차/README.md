@@ -27,7 +27,7 @@
 
 ## 레벨 1 · 입문 · 배경과 용어부터 읽기
 
-[English · same level](../en/docs/round8.md#user-content-reading-level-1)
+[English · same level](../en/docs/round8.md#user-content-reading-level-1) · [다음 · 흉부 엑스레이 학습 진행 화면·9차](../9%EC%B0%A8/README.md#user-content-reading-level-1)
 
 | 구분 | 이 차수에서 하는 일 | 처음 읽을 때 확인할 뜻 |
 | :---: | :--- | :--- |
@@ -78,7 +78,7 @@
 
 ## 레벨 2 · 초급 · 구성과 조건의 관계
 
-[English · same level](../en/docs/round8.md#user-content-reading-level-2)
+[English · same level](../en/docs/round8.md#user-content-reading-level-2) · [다음 · 흉부 엑스레이 학습 진행 화면·9차](../9%EC%B0%A8/README.md#user-content-reading-level-2)
 
 | 구성 요소 | 연결되는 자료·조건 | 해석 경계 |
 | :---: | :--- | :--- |
@@ -116,7 +116,7 @@ Windows 가상환경의 실행 전달 프로세스와 실제 Python 자식은 �
 
 ## 레벨 3 · 중급 · 실행·점검 절차
 
-[English · same level](../en/docs/round8.md#user-content-reading-level-3)
+[English · same level](../en/docs/round8.md#user-content-reading-level-3) · [다음 · 흉부 엑스레이 학습 진행 화면·9차](../9%EC%B0%A8/README.md#user-content-reading-level-3)
 
 | 점검 영역 | 해당 차수의 실제 절차·기록 | 진행·보고 조건 |
 | :---: | :--- | :--- |
@@ -156,7 +156,7 @@ NIH/COVID19와 검증/검색을 고르고 원본·블러·모자이크의 원하
 
 ## 레벨 4 · 고급 · 설계 경계와 변경 영향
 
-[English · same level](../en/docs/round8.md#user-content-reading-level-4)
+[English · same level](../en/docs/round8.md#user-content-reading-level-4) · [다음 · 흉부 엑스레이 학습 진행 화면·9차](../9%EC%B0%A8/README.md#user-content-reading-level-4)
 
 | 구현 경계 | 보존하는 계약과 사실 | 변경 영향 |
 | :---: | :--- | :--- |
@@ -196,7 +196,7 @@ JSON/CSV의 UTF8 엄격 해석, JSONL의 LF·256KiB 범위·불완전 꼬리 표
 
 ## 레벨 5 · 전문가 · 전체 상세와 근거
 
-[English · same level](../en/docs/round8.md#user-content-reading-level-5)
+[English · same level](../en/docs/round8.md#user-content-reading-level-5) · [다음 · 흉부 엑스레이 학습 진행 화면·9차](../9%EC%B0%A8/README.md#user-content-reading-level-5)
 
 ## 8차 — 7차 실시간 연결과 실행 분리
 
