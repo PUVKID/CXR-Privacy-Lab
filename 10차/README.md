@@ -19,7 +19,7 @@
 | **[LEVEL 5 - Expert](#user-content-reading-level-5)** | [같은 수준 프로젝트](../docs/읽기안내/레벨5.md) |
 
 <details open>
-<summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
+<summary><strong>레벨 1 · 입문 — 목적과 동작부터</strong></summary>
 
 <div id="reading-level-1"></div>
 
@@ -50,7 +50,7 @@ Adam·SGD는 모델 수치를 고치는 학습 방법이고 OneCycle은 학습�
 </details>
 
 <details>
-<summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
+<summary><strong>레벨 2 · 초급 — 구성과 연결 원리</strong></summary>
 
 <div id="reading-level-2"></div>
 
@@ -78,7 +78,7 @@ NIH의 학습·검증·시험 역할과 COVID-19의 외부 평가 역할을 구�
 </details>
 
 <details>
-<summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
+<summary><strong>레벨 3 · 중급 — 준비·실행·결과 확인</strong></summary>
 
 <div id="reading-level-3"></div>
 
@@ -105,7 +105,7 @@ NIH의 학습·검증·시험 역할과 COVID-19의 외부 평가 역할을 구�
 </details>
 
 <details>
-<summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
+<summary><strong>레벨 4 · 고급 — 구현·설계·실패 처리</strong></summary>
 
 <div id="reading-level-4"></div>
 
@@ -134,7 +134,7 @@ CXR 동일 프로젝트의 중복 학습·평가는 차단하고 기존 단계�
 </details>
 
 <details>
-<summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
+<summary><strong>레벨 5 · 전문가 — 근거·프로토콜·한계 검토</strong></summary>
 
 <div id="reading-level-5"></div>
 

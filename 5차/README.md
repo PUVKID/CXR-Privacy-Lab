@@ -19,7 +19,7 @@
 | **[LEVEL 5 - Expert](../docs/읽기안내/레벨5.md)** | 논문·코드·프로토콜 검토 |
 
 <details open>
-<summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
+<summary><strong>레벨 1 · 입문 — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
 
@@ -66,7 +66,7 @@
 </details>
 
 <details>
-<summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
+<summary><strong>레벨 2 · 초급 — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
 
@@ -106,7 +106,7 @@ COVID는 777 영상·1,534 검증 쌍·508 유효 질의처럼 과제마다 분�
 </details>
 
 <details>
-<summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
+<summary><strong>레벨 3 · 중급 — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
 
@@ -144,7 +144,7 @@ NIH34장과 COVID4장 제외 가 명세에 일치하는지, 검증 쌍과 검색
 </details>
 
 <details>
-<summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
+<summary><strong>레벨 4 · 고급 — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
 
@@ -184,7 +184,7 @@ NIH34장과 COVID4장 제외 가 명세에 일치하는지, 검증 쌍과 검색
 </details>
 
 <details>
-<summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
+<summary><strong>레벨 5 · 전문가 — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
 
