@@ -21,6 +21,8 @@ The same-level revision links below identify the requirements and evidence for e
 
 ## Execution and evidence
 
+To review a saved result, first identify its condition and verification status in round 13, then find the same condition in the round 14 read-only viewer. The saved status does not establish that training is still running. For recovery behavior, consult the round 15 manager and its synthetic checks separately. Those control checks and evaluations on research data answer different questions.
+
 | Revision | Scope | Same-level guide |
 | --- | --- | --- |
 | **Round 1** | Local evaluation controls | [English](../round1.md#user-content-reading-level-3) · [한국어](../../../1차/README.md#user-content-reading-level-3) |
