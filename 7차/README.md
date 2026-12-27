@@ -27,7 +27,7 @@
 
 ## 레벨 1 · 입문 · 배경과 용어부터 읽기
 
-[English · same level](../en/docs/round7.md#user-content-reading-level-1)
+[같은 수준 영어로 읽기](../en/docs/round7.md#user-content-reading-level-1)
 
 | 구분 | 이 차수에서 하는 일 | 처음 읽을 때 확인할 뜻 |
 | :---: | :--- | :--- |
@@ -98,7 +98,7 @@ NIH로 학습·내부 시험을 하고 COVID는 외부 시험으로 남깁니다
 
 ## 레벨 2 · 초급 · 구성과 조건의 관계
 
-[English · same level](../en/docs/round7.md#user-content-reading-level-2)
+[같은 수준 영어로 읽기](../en/docs/round7.md#user-content-reading-level-2)
 
 | 구성 요소 | 연결되는 자료·조건 | 해석 경계 |
 | :---: | :--- | :--- |
@@ -140,7 +140,7 @@ NIH로 학습·내부 시험을 하고 COVID는 외부 시험으로 남깁니다
 
 ## 레벨 3 · 중급 · 실행·점검 절차
 
-[English · same level](../en/docs/round7.md#user-content-reading-level-3)
+[같은 수준 영어로 읽기](../en/docs/round7.md#user-content-reading-level-3)
 
 | 점검 영역 | 해당 차수의 실제 절차·기록 | 진행·보고 조건 |
 | :---: | :--- | :--- |
@@ -182,7 +182,7 @@ NIH로 학습·내부 시험을 하고 COVID는 외부 시험으로 남깁니다
 
 ## 레벨 4 · 고급 · 설계 경계와 변경 영향
 
-[English · same level](../en/docs/round7.md#user-content-reading-level-4)
+[같은 수준 영어로 읽기](../en/docs/round7.md#user-content-reading-level-4)
 
 | 구현 경계 | 보존하는 계약과 사실 | 변경 영향 |
 | :---: | :--- | :--- |
@@ -220,7 +220,7 @@ AMP overflow에서는 native scaler가 optimizer 적용을 생략하며 global_s
 
 ## 레벨 5 · 전문가 · 전체 상세와 근거
 
-[English · same level](../en/docs/round7.md#user-content-reading-level-5)
+[같은 수준 영어로 읽기](../en/docs/round7.md#user-content-reading-level-5)
 
 ## 7차 — 저자 원본 목록 기반 새 학습
 

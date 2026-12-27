@@ -27,7 +27,7 @@
 
 ## 레벨 1 · 입문 · 배경과 용어부터 읽기
 
-[English · same level](../en/docs/round4.md#user-content-reading-level-1)
+[같은 수준 영어로 읽기](../en/docs/round4.md#user-content-reading-level-1)
 
 [11/13시점 원격 설명(보존) · 같은 LEVEL 1](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/4%EC%B0%A8/README.md#reading-level-1) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
@@ -74,7 +74,7 @@
 
 ## 레벨 2 · 초급 · 구성과 조건의 관계
 
-[English · same level](../en/docs/round4.md#user-content-reading-level-2)
+[같은 수준 영어로 읽기](../en/docs/round4.md#user-content-reading-level-2)
 
 [11/13시점 원격 설명(보존) · 같은 LEVEL 2](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/4%EC%B0%A8/README.md#reading-level-2) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
@@ -114,7 +114,7 @@ NIH 정제 완료는 COVID 검사까지 통과했다는 뜻이 아니므로 뒤�
 
 ## 레벨 3 · 중급 · 실행·점검 절차
 
-[English · same level](../en/docs/round4.md#user-content-reading-level-3)
+[같은 수준 영어로 읽기](../en/docs/round4.md#user-content-reading-level-3)
 
 [11/13시점 원격 설명(보존) · 같은 LEVEL 3](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/4%EC%B0%A8/README.md#reading-level-3) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
@@ -154,7 +154,7 @@ NIH 원본 112,120장 보존을 확인하고 허용 112,086장 및 환자별·�
 
 ## 레벨 4 · 고급 · 설계 경계와 변경 영향
 
-[English · same level](../en/docs/round4.md#user-content-reading-level-4)
+[같은 수준 영어로 읽기](../en/docs/round4.md#user-content-reading-level-4)
 
 [11/13시점 원격 설명(보존) · 같은 LEVEL 4](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/4%EC%B0%A8/README.md#reading-level-4) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
@@ -194,7 +194,7 @@ UI 호버 수정의 증거와 준비 실패/후속 학습 여부의 증거를 �
 
 ## 레벨 5 · 전문가 · 전체 상세와 근거
 
-[English · same level](../en/docs/round4.md#user-content-reading-level-5)
+[같은 수준 영어로 읽기](../en/docs/round4.md#user-content-reading-level-5)
 
 [11/13시점 원격 설명(보존) · 같은 LEVEL 5](https://github.com/PUVKID/CXR-Privacy-Lab/blob/2434a1e29533a74b7acc60a6799c8da550c91ac7/4%EC%B0%A8/README.md#reading-level-5) — 당시 6차까지의 설명이며 현재 7·8차 관측과 구분합니다.
 
