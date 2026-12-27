@@ -1,6 +1,6 @@
 # Round 7 · Fresh training with the authors’ lists
 
-[Project overview](../README.md) · [한국어](../../7차/README.md) · [Recorded comparison in Korean](../../7차/이전_차수_비교.md)
+[Project overview](../README.md) · [한국어](../../7차/README.md) · [Recorded comparison in Korean](../../7차/이전_차수_비교.md) · [Validation record (Korean)](../../7차/검증_범위_원본.md) · [Run instructions (Korean)](../../7차/실행_안내_공개본.md) · [Comparison with the original study (Korean)](../../7차/원본_설계_비교.md)
 
 [1 Beginner](#user-content-reading-level-1) · [2 Explorer](#user-content-reading-level-2) · [3 Practitioner](#user-content-reading-level-3) · [4 Advanced](#user-content-reading-level-4) · [5 Expert](#user-content-reading-level-5)
 

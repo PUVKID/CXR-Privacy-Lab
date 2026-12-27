@@ -6,7 +6,7 @@
 
 **읽기 수준** · [1 입문](#user-content-reading-level-1) · [2 초급](#user-content-reading-level-2) · [3 중급](#user-content-reading-level-3) · [4 고급](#user-content-reading-level-4) · [5 전문가](#user-content-reading-level-5)
 
-[English overview](../en/README.md)
+[English · Revision 7](../en/docs/round7.md) · [English overview](../en/README.md)
 
 <!-- portfolio-doc-nav:end -->
 
