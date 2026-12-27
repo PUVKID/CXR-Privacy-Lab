@@ -14,7 +14,7 @@
 
 ## LEVEL 1 - Beginner
 
-[Same level in Korean](../../14차/docs/차수설명.md#user-content-reading-level-1)
+[Same level in Korean](../../14차/docs/차수설명.md#user-content-reading-level-1) · [Previous · 13](round13.md#user-content-reading-level-1) · [Next · 15](round15.md#user-content-reading-level-1)
 
 **The viewer is not an experiment controller.**
 
@@ -28,7 +28,7 @@
 
 ## LEVEL 2 - Explorer
 
-[Same level in Korean](../../14차/docs/차수설명.md#user-content-reading-level-2)
+[Same level in Korean](../../14차/docs/차수설명.md#user-content-reading-level-2) · [Previous · 13](round13.md#user-content-reading-level-2) · [Next · 15](round15.md#user-content-reading-level-2)
 
 **The viewer is not an experiment controller.**
 
@@ -42,7 +42,7 @@
 
 ## LEVEL 3 - Practitioner
 
-[Same level in Korean](../../14차/docs/차수설명.md#user-content-reading-level-3)
+[Same level in Korean](../../14차/docs/차수설명.md#user-content-reading-level-3) · [Previous · 13](round13.md#user-content-reading-level-3) · [Next · 15](round15.md#user-content-reading-level-3)
 
 **The viewer is not an experiment controller.**
 
@@ -56,7 +56,7 @@
 
 ## LEVEL 4 - Advanced
 
-[Same level in Korean](../../14차/docs/차수설명.md#user-content-reading-level-4)
+[Same level in Korean](../../14차/docs/차수설명.md#user-content-reading-level-4) · [Previous · 13](round13.md#user-content-reading-level-4) · [Next · 15](round15.md#user-content-reading-level-4)
 
 **The viewer is not an experiment controller.**
 
@@ -70,7 +70,7 @@
 
 ## LEVEL 5 - Expert
 
-[Same level in Korean](../../14차/docs/차수설명.md#user-content-reading-level-5)
+[Same level in Korean](../../14차/docs/차수설명.md#user-content-reading-level-5) · [Previous · 13](round13.md#user-content-reading-level-5) · [Next · 15](round15.md#user-content-reading-level-5)
 
 **The viewer is not an experiment controller.**
 

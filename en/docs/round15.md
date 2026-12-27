@@ -12,7 +12,7 @@
 
 ## LEVEL 1 - Beginner
 
-[Same level in Korean](../../15차/docs/차수설명.md#user-content-reading-level-1)
+[Same level in Korean](../../15차/docs/차수설명.md#user-content-reading-level-1) · [Previous · 14](round14.md#user-content-reading-level-1)
 
 | Tool | Purpose | Scope |
 | :--- | :--- | :--- |
@@ -24,7 +24,7 @@
 
 ## LEVEL 2 - Explorer
 
-[Same level in Korean](../../15차/docs/차수설명.md#user-content-reading-level-2)
+[Same level in Korean](../../15차/docs/차수설명.md#user-content-reading-level-2) · [Previous · 14](round14.md#user-content-reading-level-2)
 
 | Step | Behavior |
 | ---: | :--- |
@@ -39,7 +39,7 @@ Automatic recovery respects user pause/stop. Only an explicit recovery-button cl
 
 ## LEVEL 3 - Practitioner
 
-[Same level in Korean](../../15차/docs/차수설명.md#user-content-reading-level-3)
+[Same level in Korean](../../15차/docs/차수설명.md#user-content-reading-level-3) · [Previous · 14](round14.md#user-content-reading-level-3)
 
 | Requirement | Contract |
 | :---: | :--- |
@@ -56,7 +56,7 @@ It is not standalone without the server and training files. Publication preparat
 
 ## LEVEL 4 - Advanced
 
-[Same level in Korean](../../15차/docs/차수설명.md#user-content-reading-level-4)
+[Same level in Korean](../../15차/docs/차수설명.md#user-content-reading-level-4) · [Previous · 14](round14.md#user-content-reading-level-4)
 
 | Boundary | Implementation |
 | :--- | :--- |
@@ -70,7 +70,7 @@ It is not standalone without the server and training files. Publication preparat
 
 ## LEVEL 5 - Expert
 
-[Same level in Korean](../../15차/docs/차수설명.md#user-content-reading-level-5)
+[Same level in Korean](../../15차/docs/차수설명.md#user-content-reading-level-5) · [Previous · 14](round14.md#user-content-reading-level-5)
 
 | Evidence and limits | Meaning |
 | :--- | :--- |

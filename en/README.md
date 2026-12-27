@@ -21,6 +21,8 @@
 [한국어](../README.md)
 
 Independent-training source and a read-only viewer for chest-X-ray re-identification.
+[Public revision index](docs/REVISION_INDEX.md)
+
 Revision 13 covers training source and CPU checks. Revision 14 covers the read-only viewer. [Revision 15](docs/round15.md) documents the source for a local Windows management utility. Final research performance for revision 15 remains unverified.
 
 | Reading level | Focus |
